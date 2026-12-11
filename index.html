@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Planejar" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>Planejar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            surface: {
+              950: '#09090b',
+              900: '#121215',
+              850: '#18181b',
+              800: '#27272a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #09090b;
+      color: #fafafa;
+      font-family: 'Inter', system-ui, sans-serif;
+      overscroll-behavior-y: none;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+    .bento-card {
+      background: linear-gradient(180deg, rgba(24,24,27,0.92) 0%, rgba(18,18,21,0.98) 100%);
+      border: 1px solid rgba(39,39,42,0.85);
+      border-radius: 1.25rem;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-24 selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-[#09090b]/85 backdrop-blur-md border-b border-zinc-800/70 px-4 pt-3 pb-2.5">
+    <div class="max-w-lg mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center font-display font-extrabold text-sm text-white">
+          P<span class="text-emerald-400">.</span>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-base tracking-tight text-white leading-none">Planejar</h1>
+          <p id="headerDate" class="text-[11px] text-zinc-400 mt-0.5 capitalize">Sexta, 11 Dez</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span id="offlineBadge" class="hidden text-[10px] font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Offline</span>
+        <button onclick="resetAllDefaults()" title="Restaurar Padrões" class="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Viewport -->
+  <main id="mainViewport" class="max-w-lg mx-auto px-4 pt-4">
+
+    <!-- ==================== VIEW: INÍCIO ==================== -->
+    <section id="view-home" class="space-y-3">
+
+      <!-- Row 1: Patrimônio (4x2 Largo) -->
+      <div onclick="switchTab('portfolio')" class="bento-card p-4 cursor-pointer active:scale-[0.99] transition relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Patrimônio Total</span>
+          <span class="text-[11px] font-medium text-emerald-400 flex items-center gap-1">
+            Carteira <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between gap-2">
+          <div id="homeTotalNetWorth" class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight tabular-nums">R$ 77.250,01</div>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-400 tabular-nums">
+          <span>Saque Seguro (4% a.a.)</span>
+          <span id="homeSafeWithdrawal" class="font-semibold text-emerald-400">R$ 257,50 / mês</span>
+        </div>
+      </div>
+
+      <!-- Row 2: Custo Diário & Dias Restantes -->
+      <div class="grid grid-cols-2 gap-3">
+        <div onclick="switchTab('costs')" class="bento-card p-3.5 cursor-pointer active:scale-[0.99] transition">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 block">Custo Diário</span>
+          <div id="homeDailyCost" class="font-display font-bold text-xl text-white mt-1.5 tabular-nums">R$ 115,00</div>
+          <span id="homeMonthlyCost" class="text-[11px] text-zinc-500 mt-1 block tabular-nums">R$ 3.450,00 / mês</span>
+        </div>
+
+        <div class="bento-card p-3.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 block">Dias Restantes</span>
+          <div id="homeDaysRemaining" class="font-display font-bold text-xl text-emerald-400 mt-1.5 tabular-nums">671 dias</div>
+          <span id="homeRunwayMonths" class="text-[11px] text-zinc-500 mt-1 block tabular-nums">~22,4 meses de caixa</span>
+        </div>
+      </div>
+
+      <!-- Row 3: Dias Vividos & Meta -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bento-card p-3.5 flex flex-col justify-between">
+          <div id="homeDaysLived" class="font-display font-extrabold text-2xl text-white tabular-nums">11.385</div>
+          <span class="text-xs text-zinc-400 mt-1">dias vividos</span>
+        </div>
+
+        <div class="bento-card p-3.5 flex flex-col justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 block">Liberdade (4%)</span>
+          <div id="homeFireProgress" class="font-display font-bold text-xl text-white mt-1 tabular-nums">7,5%</div>
+          <div class="w-full bg-zinc-800 h-1.5 rounded-full mt-2 overflow-hidden">
+            <div id="homeFireBar" class="bg-emerald-500 h-full rounded-full transition-all duration-300" style="width: 7.5%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Peso Atual & Quilômetros -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bento-card p-3.5">
+          <label for="inputBodyWeight" class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 block">Peso Atual (kg)</label>
+          <div class="mt-1.5 flex items-baseline gap-1">
+            <input id="inputBodyWeight" type="number" step="0.1" value="90" oninput="onDietChange()" class="w-full bg-transparent font-display font-bold text-2xl text-white focus:outline-none focus:text-emerald-400 tabular-nums" />
+            <span class="text-xs font-medium text-zinc-500">kg</span>
+          </div>
+          <span class="text-[11px] text-zinc-500 mt-0.5 block">Base dos macros</span>
+        </div>
+
+        <div class="bento-card p-3.5">
+          <label for="inputDailyKm" class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 block">Quilômetros</label>
+          <div class="mt-1.5 flex items-baseline gap-1">
+            <input id="inputDailyKm" type="number" step="1" value="0" oninput="saveState()" class="w-full bg-transparent font-display font-bold text-2xl text-white focus:outline-none focus:text-emerald-400 tabular-nums" />
+            <span class="text-xs font-medium text-zinc-500">km</span>
+          </div>
+          <span class="text-[11px] text-zinc-500 mt-0.5 block">Registro diário</span>
+        </div>
+      </div>
+
+      <!-- Row 5: Calorias Diárias & Quadro 3 (Provisório) -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bento-card p-3.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 block">Calorias Diárias</span>
+          <div id="homeDailyCalories" class="font-display font-extrabold text-2xl text-amber-400 mt-1.5 tabular-nums">3.172 kcal</div>
+          <span class="text-[11px] text-zinc-500 mt-0.5 block">Meta calculada</span>
+        </div>
+
+        <div class="bento-card p-3.5">
+          <input id="inputBox3Title" type="text" value="Aporte Mensal" oninput="saveState()" class="w-full bg-transparent text-[11px] font-semibold uppercase tracking-wider text-zinc-400 focus:outline-none focus:text-white" />
+          <div class="mt-1.5 flex items-baseline gap-1">
+            <span class="text-xs font-medium text-zinc-500">R$</span>
+            <input id="inputBox3Val" type="number" step="50" value="2500" oninput="saveState()" class="w-full bg-transparent font-display font-bold text-2xl text-white focus:outline-none focus:text-emerald-400 tabular-nums" />
+          </div>
+          <span class="text-[11px] text-zinc-500 mt-0.5 block">Quadro editável</span>
+        </div>
+      </div>
+
+      <!-- Row 6: Planejamento de Dieta (Largura Total) -->
+      <div class="bento-card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 block">Planejamento de Dieta</span>
+            <span class="text-[11px] text-zinc-500">-13g carbo/semana (12 semanas)</span>
+          </div>
+          <!-- Seletor de Semana -->
+          <div class="flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 rounded-xl px-2 py-1">
+            <button onclick="changeDietWeek(-1)" class="w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center text-xs font-bold active:scale-90 transition">◀</button>
+            <span id="dietWeekLabel" class="text-xs font-bold text-emerald-400 px-1.5 tabular-nums">Sem 1/12</span>
+            <button onclick="changeDietWeek(1)" class="w-6 h-6 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center text-xs font-bold active:scale-90 transition">▶</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 tabular-nums">
+          <!-- Proteína -->
+          <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-xl p-2.5 text-center">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-rose-400 block">Proteína</span>
+            <div class="mt-1 flex items-baseline justify-center gap-0.5">
+              <input id="inputMacroProt" type="number" value="198" oninput="recalcCaloriesFromInputs()" class="w-12 text-center bg-transparent font-display font-bold text-lg text-white focus:outline-none" />
+              <span class="text-[11px] text-zinc-500">g</span>
+            </div>
+            <span id="protKcalSub" class="text-[10px] text-zinc-500 block mt-0.5">792 kcal</span>
+          </div>
+
+          <!-- Carboidrato -->
+          <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-xl p-2.5 text-center">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-sky-400 block">Carbo</span>
+            <div class="mt-1 flex items-baseline justify-center gap-0.5">
+              <input id="inputMacroCarb" type="number" value="433" oninput="recalcCaloriesFromInputs()" class="w-12 text-center bg-transparent font-display font-bold text-lg text-white focus:outline-none" />
+              <span class="text-[11px] text-zinc-500">g</span>
+            </div>
+            <span id="carbKcalSub" class="text-[10px] text-zinc-500 block mt-0.5">1.732 kcal</span>
+          </div>
+
+          <!-- Gordura -->
+          <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-xl p-2.5 text-center">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-amber-400 block">Gordura</span>
+            <div class="mt-1 flex items-baseline justify-center gap-0.5">
+              <input id="inputMacroFat" type="number" value="72" oninput="recalcCaloriesFromInputs()" class="w-12 text-center bg-transparent font-display font-bold text-lg text-white focus:outline-none" />
+              <span class="text-[11px] text-zinc-500">g</span>
+            </div>
+            <span id="fatKcalSub" class="text-[10px] text-zinc-500 block mt-0.5">648 kcal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: PATRIMÔNIO ==================== -->
+    <section id="view-portfolio" class="hidden space-y-4">
+      <div class="bento-card p-5 text-center">
+        <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Patrimônio Consolidado</span>
+        <div id="portHeroValue" class="font-display font-extrabold text-[44px] sm:text-[48px] text-white tracking-tight mt-2 tabular-nums leading-none">
+          R$ 77.250,01
+        </div>
+        <div class="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-300 tabular-nums">
+          <span>Renda Passiva (4%):</span>
+          <strong id="portHeroMonthly">R$ 257,50/mês</strong>
+        </div>
+      </div>
+
+      <!-- Lista de Ativos (Sem Gráfico de Pizza) -->
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Alocação de Ativos</h2>
+        <button onclick="addAssetPrompt()" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">+ Adicionar Ativo</button>
+      </div>
+
+      <div id="assetListContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== VIEW: CUSTOS ==================== -->
+    <section id="view-costs" class="hidden space-y-4">
+      <div class="bento-card p-4 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Custo de Vida Mensal</span>
+          <div id="costsTotalMonthly" class="font-display font-extrabold text-2xl text-white mt-1 tabular-nums">R$ 3.450,00</div>
+        </div>
+        <div class="text-right">
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Por Dia</span>
+          <div id="costsTotalDaily" class="font-display font-bold text-xl text-emerald-400 mt-1 tabular-nums">R$ 115,00</div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Despesas Fixas & Variáveis</h2>
+        <button onclick="addExpensePrompt()" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">+ Nova Despesa</button>
+      </div>
+
+      <div id="expenseListContainer" class="space-y-2"></div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#09090b]/90 backdrop-blur-lg border-t border-zinc-800/80 px-6 py-2">
+    <div class="max-w-lg mx-auto grid grid-cols-3 gap-2">
+      <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-400 font-semibold transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span class="text-[11px]">Início</span>
+      </button>
+
+      <button onclick="switchTab('portfolio')" id="nav-portfolio" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-500 hover:text-zinc-300 font-medium transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[11px]">Patrimônio</span>
+      </button>
+
+      <button onclick="switchTab('costs')" id="nav-costs" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-500 hover:text-zinc-300 font-medium transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        <span class="text-[11px]">Custos</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'planejar_state_v1';
+
+    const DEFAULT_STATE = {
+      bodyWeight: 90,
+      dailyKm: 0,
+      dietWeek: 1,
+      baseCarbWeek1: 433,
+      box3Title: 'Aporte Mensal',
+      box3Val: 2500,
+      assets: [
+        { id: 'v3aa', ticker: 'V3AA', name: 'Vanguard ESG Global All Cap', qty: 463.50006, price: 100.00, targetPct: 60 },
+        { id: 'b5p211', ticker: 'B5P211', name: 'ETF IMA-B5 P2 Tesouro IPCA+', qty: 154.50002, price: 100.00, targetPct: 20 },
+        { id: 'ib01', ticker: 'IB01', name: 'iShares $ Treasury Bond 0-1yr', qty: 154.50002, price: 100.00, targetPct: 20 }
+      ],
+      expenses: [
+        { id: 'exp1', name: 'Moradia & Contas', amount: 1450 },
+        { id: 'exp2', name: 'Alimentação & Dieta', amount: 1100 },
+        { id: 'exp3', name: 'Transporte & Saúde', amount: 550 },
+        { id: 'exp4', name: 'Lazer & Assinaturas', amount: 350 }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      state.bodyWeight = parseFloat(document.getElementById('inputBodyWeight').value) || 0;
+      state.dailyKm = parseFloat(document.getElementById('inputDailyKm').value) || 0;
+      state.box3Title = document.getElementById('inputBox3Title').value || 'Quadro 3';
+      state.box3Val = parseFloat(document.getElementById('inputBox3Val').value) || 0;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function resetAllDefaults() {
+      if (!confirm('Restaurar valores originais do Planejar?')) return;
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      syncInputsFromState();
+      onDietChange();
+      renderAll();
+    }
+
+    function formatBRL(val) {
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function syncInputsFromState() {
+      document.getElementById('inputBodyWeight').value = state.bodyWeight;
+      document.getElementById('inputDailyKm').value = state.dailyKm;
+      document.getElementById('inputBox3Title').value = state.box3Title;
+      document.getElementById('inputBox3Val').value = state.box3Val;
+    }
+
+    function changeDietWeek(delta) {
+      state.dietWeek = Math.min(12, Math.max(1, (state.dietWeek || 1) + delta));
+      onDietChange();
+    }
+
+    function onDietChange() {
+      const weight = parseFloat(document.getElementById('inputBodyWeight').value) || 0;
+      state.bodyWeight = weight;
+      const week = state.dietWeek || 1;
+
+      const prot = Math.round(weight * 2.2);
+      const fat = Math.round(weight * 0.8);
+      const carb = Math.max(0, (state.baseCarbWeek1 || 433) - ((week - 1) * 13));
+
+      document.getElementById('dietWeekLabel').textContent = `Sem ${week}/12`;
+      document.getElementById('inputMacroProt').value = prot;
+      document.getElementById('inputMacroCarb').value = carb;
+      document.getElementById('inputMacroFat').value = fat;
+
+      recalcCaloriesFromInputs();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function recalcCaloriesFromInputs() {
+      const prot = parseFloat(document.getElementById('inputMacroProt').value) || 0;
+      const carb = parseFloat(document.getElementById('inputMacroCarb').value) || 0;
+      const fat = parseFloat(document.getElementById('inputMacroFat').value) || 0;
+
+      const protKcal = Math.round(prot * 4);
+      const carbKcal = Math.round(carb * 4);
+      const fatKcal = Math.round(fat * 9);
+      const totalKcal = protKcal + carbKcal + fatKcal;
+
+      document.getElementById('protKcalSub').textContent = `${protKcal.toLocaleString('pt-BR')} kcal`;
+      document.getElementById('carbKcalSub').textContent = `${carbKcal.toLocaleString('pt-BR')} kcal`;
+      document.getElementById('fatKcalSub').textContent = `${fatKcal.toLocaleString('pt-BR')} kcal`;
+      document.getElementById('homeDailyCalories').textContent = `${totalKcal.toLocaleString('pt-BR')} kcal`;
+    }
+
+    function renderAll() {
+      // Data atual no cabeçalho e dias vividos (nascimento: 10/10/1995)
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short' });
+      document.getElementById('headerDate').textContent = dateStr.replace('.', '');
+
+      const birth = new Date(1995, 9, 10);
+      const daysLived = Math.floor((now - birth) / (1000 * 60 * 60 * 24));
+      document.getElementById('homeDaysLived').textContent = daysLived.toLocaleString('pt-BR');
+
+      // Patrimônio
+      const totalNetWorth = state.assets.reduce((acc, a) => acc + (a.qty * a.price), 0);
+      const safeMonthly = (totalNetWorth * 0.04) / 12;
+
+      document.getElementById('homeTotalNetWorth').textContent = formatBRL(totalNetWorth);
+      document.getElementById('homeSafeWithdrawal').textContent = `${formatBRL(safeMonthly)} / mês`;
+      document.getElementById('portHeroValue').textContent = formatBRL(totalNetWorth);
+      document.getElementById('portHeroMonthly').textContent = `${formatBRL(safeMonthly)}/mês`;
+
+      // Custos
+      const monthlyCost = state.expenses.reduce((acc, e) => acc + e.amount, 0);
+      const dailyCost = monthlyCost / 30;
+      const daysRemaining = dailyCost > 0 ? Math.floor(totalNetWorth / dailyCost) : 0;
+      const monthsRemaining = monthlyCost > 0 ? (totalNetWorth / monthlyCost) : 0;
+
+      document.getElementById('homeDailyCost').textContent = formatBRL(dailyCost);
+      document.getElementById('homeMonthlyCost').textContent = `${formatBRL(monthlyCost)} / mês`;
+      document.getElementById('homeDaysRemaining').textContent = `${daysRemaining.toLocaleString('pt-BR')} dias`;
+      document.getElementById('homeRunwayMonths').textContent = `~${monthsRemaining.toFixed(1).replace('.', ',')} meses de caixa`;
+
+      document.getElementById('costsTotalMonthly').textContent = formatBRL(monthlyCost);
+      document.getElementById('costsTotalDaily').textContent = formatBRL(dailyCost);
+
+      // Meta FIRE (Custo mensal * 300)
+      const fireTarget = monthlyCost * 300;
+      const firePct = fireTarget > 0 ? Math.min(100, (totalNetWorth / fireTarget) * 100) : 0;
+      document.getElementById('homeFireProgress').textContent = `${firePct.toFixed(1).replace('.', ',')}%`;
+      document.getElementById('homeFireBar').style.width = `${firePct}%`;
+
+      renderAssets(totalNetWorth);
+      renderExpenses();
+    }
+
+    function renderAssets(totalNetWorth) {
+      const container = document.getElementById('assetListContainer');
+      container.innerHTML = state.assets.map((asset, idx) => {
+        const value = asset.qty * asset.price;
+        const pct = totalNetWorth > 0 ? (value / totalNetWorth) * 100 : 0;
+        return `
+          <div class="bento-card p-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-display font-bold text-sm text-white">${asset.ticker}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 tabular-nums">${pct.toFixed(1).replace('.', ',')}%</span>
+                </div>
+                <span class="text-[11px] text-zinc-400 block mt-0.5">${asset.name}</span>
+              </div>
+              <div class="text-right tabular-nums">
+                <div class="font-display font-bold text-base text-white">${formatBRL(value)}</div>
+                <button onclick="editAssetValue(${idx})" class="text-[11px] text-zinc-400 hover:text-emerald-400 underline mt-0.5">Editar valor</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function editAssetValue(idx) {
+      const asset = state.assets[idx];
+      const currentTotal = (asset.qty * asset.price).toFixed(2);
+      const input = prompt(`Novo valor total em R$ para ${asset.ticker}:`, currentTotal);
+      if (input === null) return;
+      const newVal = parseFloat(input.replace(',', '.'));
+      if (!isNaN(newVal) && newVal >= 0) {
+        asset.qty = newVal / asset.price;
+        saveState();
+      }
+    }
+
+    function addAssetPrompt() {
+      const ticker = prompt('Código do ativo (ex: IVVB11):');
+      if (!ticker) return;
+      const valStr = prompt(`Valor total investido em ${ticker.toUpperCase()} (R$):`, '1000');
+      const val = parseFloat((valStr || '0').replace(',', '.'));
+      if (isNaN(val) || val < 0) return;
+      state.assets.push({
+        id: 'asset_' + Date.now(),
+        ticker: ticker.toUpperCase().trim(),
+        name: 'Ativo personalizado',
+        qty: val / 100,
+        price: 100
+      });
+      saveState();
+    }
+
+    function renderExpenses() {
+      const container = document.getElementById('expenseListContainer');
+      container.innerHTML = state.expenses.map((exp, idx) => `
+        <div class="bento-card p-3.5 flex items-center justify-between">
+          <span class="text-sm font-medium text-zinc-200">${exp.name}</span>
+          <div class="flex items-center gap-3 tabular-nums">
+            <button onclick="editExpense(${idx})" class="font-display font-bold text-sm text-white hover:text-emerald-400">${formatBRL(exp.amount)}</button>
+            <button onclick="removeExpense(${idx})" class="text-zinc-600 hover:text-rose-400 text-xs">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function editExpense(idx) {
+      const exp = state.expenses[idx];
+      const valStr = prompt(`Valor mensal para ${exp.name} (R$):`, exp.amount);
+      if (valStr === null) return;
+      const val = parseFloat(valStr.replace(',', '.'));
+      if (!isNaN(val) && val >= 0) {
+        exp.amount = val;
+        saveState();
+      }
+    }
+
+    function addExpensePrompt() {
+      const name = prompt('Nome da despesa:');
+      if (!name) return;
+      const valStr = prompt('Valor mensal (R$):', '200');
+      const val = parseFloat((valStr || '0').replace(',', '.'));
+      if (isNaN(val) || val < 0) return;
+      state.expenses.push({ id: 'exp_' + Date.now(), name: name.trim(), amount: val });
+      saveState();
+    }
+
+    function removeExpense(idx) {
+      state.expenses.splice(idx, 1);
+      saveState();
+    }
+
+    function switchTab(tab) {
+      ['home', 'portfolio', 'costs'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          btn.classList.remove('text-zinc-500');
+          btn.classList.add('text-emerald-400', 'font-semibold');
+        } else {
+          btn.classList.add('text-zinc-500');
+          btn.classList.remove('text-emerald-400', 'font-semibold');
+        }
+      });
+    }
+
+    // Registro do Service Worker PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('online', () => document.getElementById('offlineBadge').classList.add('hidden'));
+    window.addEventListener('offline', () => document.getElementById('offlineBadge').classList.remove('hidden'));
+
+    // Inicialização
+    syncInputsFromState();
+    onDietChange();
+    renderAll();
+  </script>
+</body>
+</html>
