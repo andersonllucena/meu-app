@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f4f5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Planejar" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>Planejar — plan.fin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body {
+      background-color: #f4f4f5;
+      color: #09090b;
+      font-family: 'Inter', system-ui, sans-serif;
+      overscroll-behavior-y: none;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 1.25rem;
+      box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.04);
+    }
+    .card-dark {
+      background: linear-gradient(145deg, #18181b 0%, #09090b 100%);
+      border: 1px solid #27272a;
+      border-radius: 1.25rem;
+      color: #fafafa;
+      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.22);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-24 selection:bg-emerald-500/20 selection:text-emerald-900">
+
+  <!-- Cabeçalho Fixo -->
+  <header class="sticky top-0 z-30 bg-[#f4f4f5]/90 backdrop-blur-md border-b border-zinc-200/80 px-3.5 pt-3 pb-2.5">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-zinc-950 flex items-center justify-center font-display font-extrabold text-sm text-white shrink-0">
+          P<span class="text-emerald-400">.</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-display font-bold text-sm tracking-tight text-zinc-950 leading-none">Planejar</h1>
+            <span id="persistBadge" title="Armazenamento protegido contra limpeza automática" class="hidden text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">PROTEGIDO</span>
+          </div>
+          <p id="headerDate" class="text-[11px] text-zinc-500 mt-0.5 capitalize">Sexta, 11 Dez</p>
+        </div>
+      </div>
+
+      <!-- Controles de Moeda + Backup Rápido -->
+      <div class="flex items-center gap-1.5">
+        <!-- Seletor BRL / USD -->
+        <button onclick="toggleCurrency()" id="btnCurrencyToggle" class="px-2.5 py-1.5 rounded-xl bg-white border border-zinc-200 text-[11px] font-bold text-zinc-800 hover:bg-zinc-50 active:scale-95 transition tabular-nums">
+          BRL
+        </button>
+
+        <!-- Botão Exportar Backup (1 toque) -->
+        <button onclick="exportBackupFile()" title="Salvar Backup (.json) no celular" class="px-2.5 py-1.5 rounded-xl bg-zinc-950 text-white text-[11px] font-semibold flex items-center gap-1 hover:bg-zinc-800 active:scale-95 transition shadow-sm">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Backup</span>
+        </button>
+
+        <!-- Botão Restaurar Backup -->
+        <button onclick="triggerImportBackup()" title="Restaurar arquivo de backup" class="p-1.5 rounded-xl bg-white border border-zinc-200 text-zinc-600 hover:text-zinc-950 active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+        </button>
+        <input type="file" id="importBackupInput" accept=".json,application/json" class="hidden" onchange="handleImportBackup(event)" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast de Confirmação -->
+  <div id="toastBanner" class="fixed top-16 inset-x-4 z-50 max-w-lg mx-auto hidden">
+    <div id="toastContent" class="px-4 py-2.5 rounded-xl bg-zinc-950 text-white text-xs font-medium shadow-lg border border-zinc-800 flex items-center justify-between">
+      <span id="toastText">Backup salvo com sucesso!</span>
+      <span class="text-emerald-400 font-bold">OK</span>
+    </div>
+  </div>
+
+  <!-- Viewport Principal -->
+  <main class="max-w-lg mx-auto px-3.5 pt-3.5">
+
+    <!-- ==================== ABA 1: INÍCIO ==================== -->
+    <section id="view-home" class="space-y-3">
+
+      <!-- Quadro 1: Patrimônio (4x2 Largo) -->
+      <div onclick="switchTab('portfolio')" class="card-dark p-4 cursor-pointer active:scale-[0.99] transition">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Patrimônio Total</span>
+          <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-0.5">
+            Ver carteira <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+        <div class="mt-2">
+          <div id="homeTotalNetWorth" class="font-display font-extrabold text-[34px] sm:text-[38px] text-white tracking-tight leading-none tabular-nums">
+            R$ 77.250,01
+          </div>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400 tabular-nums">
+          <span>Saque Seguro (4% a.a.)</span>
+          <span id="homeSafeWithdrawal" class="font-semibold text-emerald-400">R$ 257,50 / mês</span>
+        </div>
+      </div>
+
+      <!-- Quadro 2: Custo Diário & Dias Restantes -->
+      <div class="grid grid-cols-2 gap-3">
+        <div onclick="switchTab('costs')" class="card p-3.5 cursor-pointer active:scale-[0.99] transition">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 block">Custo Diário</span>
+          <div id="homeDailyCost" class="font-display font-extrabold text-xl text-zinc-950 mt-1.5 tabular-nums">R$ 115,00</div>
+          <span id="homeMonthlyCost" class="text-[11px] text-zinc-500 mt-1 block tabular-nums">R$ 3.450,00 / mês</span>
+        </div>
+
+        <div class="card p-3.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 block">Dias Restantes</span>
+          <div id="homeDaysRemaining" class="font-display font-extrabold text-xl text-emerald-600 mt-1.5 tabular-nums">671 dias</div>
+          <span id="homeRunwayMonths" class="text-[11px] text-zinc-500 mt-1 block tabular-nums">~22,4 meses de caixa</span>
+        </div>
+      </div>
+
+      <!-- Quadro 3: Dias Vividos & Aposentadoria -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="card p-3.5 flex flex-col justify-between">
+          <div id="homeDaysLived" class="font-display font-extrabold text-2xl text-zinc-950 tabular-nums">11.385</div>
+          <span class="text-xs text-zinc-500 mt-1">dias vividos</span>
+        </div>
+
+        <div class="card p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Aposentadoria</span>
+            <span id="homeFirePct" class="text-xs font-bold text-emerald-600 tabular-nums">7,5%</span>
+          </div>
+          <div id="homeFireTarget" class="font-display font-bold text-base text-zinc-950 mt-1 tabular-nums">R$ 1.035.000</div>
+          <div class="w-full bg-zinc-200 h-1.5 rounded-full mt-2 overflow-hidden">
+            <div id="homeFireBar" class="bg-emerald-600 h-full rounded-full transition-all duration-300" style="width: 7.5%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quadro 4: Rodízio SP & Peso Atual -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="card p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Rodízio SP</span>
+            <span id="rodizioStatusBadge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-700">HOJE</span>
+          </div>
+          <div class="mt-1.5 flex items-center justify-between">
+            <span class="text-[11px] text-zinc-500">Final:</span>
+            <select id="selectPlateEnd" onchange="saveState()" class="bg-zinc-100 border border-zinc-200 rounded-lg px-2 py-0.5 text-xs font-bold text-zinc-900 focus:outline-none">
+              <option value="1-2">1 e 2 (Seg)</option>
+              <option value="3-4">3 e 4 (Ter)</option>
+              <option value="5-6">5 e 6 (Qua)</option>
+              <option value="7-8">7 e 8 (Qui)</option>
+              <option value="9-0" selected>9 e 0 (Sex)</option>
+            </select>
+          </div>
+          <span id="rodizioWarningText" class="text-[11px] text-rose-600 font-medium mt-1.5 block">Restrito 7h–10h / 17h–20h</span>
+        </div>
+
+        <div class="card p-3.5">
+          <label for="inputBodyWeight" class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 block">Peso Atual</label>
+          <div class="mt-1.5 flex items-baseline gap-1">
+            <input id="inputBodyWeight" type="number" step="0.1" value="90" oninput="onBodyMetricsChange()" class="w-full bg-transparent font-display font-extrabold text-2xl text-zinc-950 focus:outline-none focus:text-emerald-600 tabular-nums" />
+            <span class="text-xs font-semibold text-zinc-400">kg</span>
+          </div>
+          <span class="text-[11px] text-zinc-500 mt-0.5 block">Recalcula macros</span>
+        </div>
+      </div>
+
+      <!-- Quadro 5: Quilômetros & Calorias Diárias -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="card p-3.5">
+          <label for="inputDailyKm" class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 block">Quilômetros</label>
+          <div class="mt-1.5 flex items-baseline gap-1">
+            <input id="inputDailyKm" type="number" step="1" value="0" oninput="saveState()" class="w-full bg-transparent font-display font-extrabold text-2xl text-zinc-950 focus:outline-none focus:text-emerald-600 tabular-nums" />
+            <span class="text-xs font-semibold text-zinc-400">km</span>
+          </div>
+          <span class="text-[11px] text-zinc-500 mt-0.5 block">Rodagem / meta</span>
+        </div>
+
+        <div class="card p-3.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 block">Calorias Diárias</span>
+          <div id="homeDailyCalories" class="font-display font-extrabold text-2xl text-amber-600 mt-1.5 tabular-nums">3.172 kcal</div>
+          <span class="text-[11px] text-zinc-500 mt-0.5 block">P×4 + C×4 + G×9</span>
+        </div>
+      </div>
+
+      <!-- Quadro 6: Dieta (12 Semanas Automáticas) -->
+      <div class="card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 block">Dieta • Macros Diários</span>
+            <span class="text-[11px] text-zinc-400">Prot 2,2g/kg • Gord 0,8g/kg • Carbo -13g/sem</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-zinc-100 border border-zinc-200 rounded-xl px-2 py-1">
+            <button onclick="changeDietWeek(-1)" class="w-6 h-6 rounded-lg bg-white border border-zinc-200 text-zinc-800 flex items-center justify-center text-xs font-bold active:scale-90 transition">◀</button>
+            <span id="dietWeekLabel" class="text-xs font-bold text-emerald-700 px-1.5 tabular-nums">Sem 1/12</span>
+            <button onclick="changeDietWeek(1)" class="w-6 h-6 rounded-lg bg-white border border-zinc-200 text-zinc-800 flex items-center justify-center text-xs font-bold active:scale-90 transition">▶</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 tabular-nums">
+          <div class="bg-zinc-50 border border-zinc-200/80 rounded-xl p-2.5 text-center">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-rose-600 block">Proteína</span>
+            <div class="mt-1 flex items-baseline justify-center gap-0.5">
+              <input id="inputMacroProt" type="number" value="198" oninput="recalcCaloriesOnly()" class="w-12 text-center bg-transparent font-display font-extrabold text-lg text-zinc-950 focus:outline-none" />
+              <span class="text-[11px] text-zinc-500">g</span>
+            </div>
+            <span id="protKcalSub" class="text-[10px] text-zinc-500 block mt-0.5">792 kcal</span>
+          </div>
+
+          <div class="bg-zinc-50 border border-zinc-200/80 rounded-xl p-2.5 text-center">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-600 block">Carbo</span>
+            <div class="mt-1 flex items-baseline justify-center gap-0.5">
+              <input id="inputMacroCarb" type="number" value="433" oninput="recalcCaloriesOnly()" class="w-12 text-center bg-transparent font-display font-extrabold text-lg text-zinc-950 focus:outline-none" />
+              <span class="text-[11px] text-zinc-500">g</span>
+            </div>
+            <span id="carbKcalSub" class="text-[10px] text-zinc-500 block mt-0.5">1.732 kcal</span>
+          </div>
+
+          <div class="bg-zinc-50 border border-zinc-200/80 rounded-xl p-2.5 text-center">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 block">Gordura</span>
+            <div class="mt-1 flex items-baseline justify-center gap-0.5">
+              <input id="inputMacroFat" type="number" value="72" oninput="recalcCaloriesOnly()" class="w-12 text-center bg-transparent font-display font-extrabold text-lg text-zinc-950 focus:outline-none" />
+              <span class="text-[11px] text-zinc-500">g</span>
+            </div>
+            <span id="fatKcalSub" class="text-[10px] text-zinc-500 block mt-0.5">648 kcal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quadro 7: Fluxo de Caixa Resumido -->
+      <div onclick="switchTab('cashflow')" class="card p-3.5 flex items-center justify-between cursor-pointer active:scale-[0.99] transition">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 block">Saldo em Contas (Fluxo)</span>
+          <div id="homeCashBalance" class="font-display font-extrabold text-lg text-zinc-950 mt-0.5 tabular-nums">R$ 4.850,00</div>
+        </div>
+        <span class="text-xs font-semibold text-emerald-600 flex items-center gap-0.5">
+          Nubank / Inter <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: CUSTO DE VIDA & INFLAÇÃO PESSOAL ==================== -->
+    <section id="view-costs" class="hidden space-y-4">
+      <div class="card p-4 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 block">Custo Mensal Total</span>
+          <div id="costsTotalMonthly" class="font-display font-extrabold text-2xl text-zinc-950 mt-1 tabular-nums">R$ 3.450,00</div>
+        </div>
+        <div class="text-right">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 block">Custo por Dia</span>
+          <div id="costsTotalDaily" class="font-display font-extrabold text-xl text-emerald-600 mt-1 tabular-nums">R$ 115,00</div>
+        </div>
+      </div>
+
+      <!-- Categorias Mensais -->
+      <div>
+        <div class="flex items-center justify-between px-1 mb-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-600">Orçamento Mensal por Categoria</h2>
+          <button onclick="addExpensePrompt()" class="text-xs font-bold text-emerald-600 hover:text-emerald-700">+ Categoria</button>
+        </div>
+        <div id="expenseListContainer" class="space-y-2"></div>
+      </div>
+
+      <!-- Rastreador de Inflação Pessoal (Alimentos, Procedimentos Médicos, etc.) -->
+      <div class="pt-2">
+        <div class="flex items-center justify-between px-1 mb-2">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-600">Inflação Pessoal & Paridade</h2>
+            <p class="text-[11px] text-zinc-500">Alimentos, exames, procedimentos e serviços</p>
+          </div>
+          <button onclick="addInflationItemPrompt()" class="px-2.5 py-1 rounded-lg bg-zinc-950 text-white text-xs font-semibold active:scale-95 transition">+ Item</button>
+        </div>
+
+        <!-- Filtro de Categoria da Inflação -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2">
+          <button onclick="setInflationFilter('Todos')" id="flt-Todos" class="px-3 py-1 rounded-full text-xs font-semibold bg-zinc-950 text-white shrink-0">Todos</button>
+          <button onclick="setInflationFilter('Alimentos')" id="flt-Alimentos" class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-zinc-200 text-zinc-600 shrink-0">Alimentos</button>
+          <button onclick="setInflationFilter('Médico')" id="flt-Médico" class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-zinc-200 text-zinc-600 shrink-0">Médico / Saúde</button>
+          <button onclick="setInflationFilter('Serviços')" id="flt-Serviços" class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-zinc-200 text-zinc-600 shrink-0">Serviços / Outros</button>
+        </div>
+
+        <div id="inflationListContainer" class="space-y-2 mt-1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: PATRIMÔNIO ==================== -->
+    <section id="view-portfolio" class="hidden space-y-4">
+      <div class="card-dark p-5 text-center">
+        <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Patrimônio Consolidado</span>
+        <div id="portHeroValue" class="font-display font-extrabold text-[44px] sm:text-[48px] text-white tracking-tight mt-2 tabular-nums leading-none">
+          R$ 77.250,01
+        </div>
+        <div class="mt-3 grid grid-cols-3 gap-2 pt-3 border-t border-zinc-800 text-center tabular-nums">
+          <div>
+            <span class="text-[10px] text-zinc-400 block">Anual (4%)</span>
+            <strong id="portSafeAnnual" class="text-xs text-emerald-400">R$ 3.090,00</strong>
+          </div>
+          <div>
+            <span class="text-[10px] text-zinc-400 block">Mensal</span>
+            <strong id="portSafeMonthly" class="text-xs text-emerald-400">R$ 257,50</strong>
+          </div>
+          <div>
+            <span class="text-[10px] text-zinc-400 block">Diário</span>
+            <strong id="portSafeDaily" class="text-xs text-emerald-400">R$ 8,58</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de Ativos (60% V3AA / 20% B5P211 / 20% IB01, sem gráfico de pizza) -->
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-600">Alocação da Carteira</h2>
+        <button onclick="addAssetPrompt()" class="text-xs font-bold text-emerald-600 hover:text-emerald-700">+ Novo Ativo</button>
+      </div>
+
+      <div id="assetListContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== ABA 4: FLUXO DE CAIXA ==================== -->
+    <section id="view-cashflow" class="hidden space-y-4">
+      <div class="card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-zinc-600">Contas Bancárias</span>
+          <span id="cfTotalAccounts" class="font-display font-extrabold text-lg text-zinc-950 tabular-nums">R$ 4.850,00</span>
+        </div>
+        <div id="bankAccountsContainer" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-600">Lançamentos Recentes</h2>
+        <button onclick="addTransactionPrompt()" class="px-2.5 py-1 rounded-lg bg-zinc-950 text-white text-xs font-semibold active:scale-95 transition">+ Lançar</button>
+      </div>
+
+      <div id="transactionsContainer" class="space-y-2"></div>
+    </section>
+
+    <!-- ==================== ABA 5: AGENDA SEMANAL ==================== -->
+    <section id="view-agenda" class="hidden space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-600">Rotina & Compromissos</h2>
+          <p class="text-[11px] text-zinc-500">Treino, dança, estudos e oficina</p>
+        </div>
+        <button onclick="addAgendaPrompt()" class="px-2.5 py-1 rounded-lg bg-zinc-950 text-white text-xs font-semibold active:scale-95 transition">+ Tarefa</button>
+      </div>
+
+      <div id="agendaContainer" class="space-y-2.5"></div>
+    </section>
+
+  </main>
+
+  <!-- Navegação Inferior (5 Abas Originais) -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-lg border-t border-zinc-200 px-2 py-1.5">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
+      <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center py-1 rounded-xl text-emerald-600 font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span class="text-[10px]">Início</span>
+      </button>
+
+      <button onclick="switchTab('costs')" id="nav-costs" class="flex flex-col items-center justify-center py-1 rounded-xl text-zinc-400 hover:text-zinc-700 font-medium transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        <span class="text-[10px]">Custos</span>
+      </button>
+
+      <button onclick="switchTab('portfolio')" id="nav-portfolio" class="flex flex-col items-center justify-center py-1 rounded-xl text-zinc-400 hover:text-zinc-700 font-medium transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[10px]">Patrimônio</span>
+      </button>
+
+      <button onclick="switchTab('cashflow')" id="nav-cashflow" class="flex flex-col items-center justify-center py-1 rounded-xl text-zinc-400 hover:text-zinc-700 font-medium transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+        <span class="text-[10px]">Fluxo</span>
+      </button>
+
+      <button onclick="switchTab('agenda')" id="nav-agenda" class="flex flex-col items-center justify-center py-1 rounded-xl text-zinc-400 hover:text-zinc-700 font-medium transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[10px]">Agenda</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'planejar_planfin_v3';
+
+    const DEFAULT_STATE = {
+      currency: 'BRL',
+      usdRate: 5.73,
+      bodyWeight: 90,
+      dailyKm: 0,
+      dietWeek: 1,
+      baseCarbWeek1: 433,
+      plateEnd: '9-0',
+      assets: [
+        { id: 'v3aa', ticker: 'V3AA', name: 'Vanguard ESG Global All Cap', qty: 463.50006, price: 100.00 },
+        { id: 'b5p211', ticker: 'B5P211', name: 'ETF IMA-B5 P2 Tesouro IPCA+', qty: 154.50002, price: 100.00 },
+        { id: 'ib01', ticker: 'IB01', name: 'iShares $ Treasury Bond 0-1yr', qty: 154.50002, price: 100.00 }
+      ],
+      expenses: [
+        { id: 'exp1', name: 'Moradia & Contas', amount: 1450 },
+        { id: 'exp2', name: 'Alimentação & Dieta', amount: 1100 },
+        { id: 'exp3', name: 'Transporte & Veículo', amount: 550 },
+        { id: 'exp4', name: 'Saúde, Treino & Lazer', amount: 350 }
+      ],
+      inflationItems: [
+        { id: 'inf1', category: 'Alimentos', name: 'Patinho / Alcatra (kg)', basePrice: 38.90, currentPrice: 44.90, updatedAt: '2026-12' },
+        { id: 'inf2', category: 'Alimentos', name: 'Ovos Brancos (cartela 30)', basePrice: 18.00, currentPrice: 21.50, updatedAt: '2026-12' },
+        { id: 'inf3', category: 'Alimentos', name: 'Canela Bovina / Caldo de Osso (kg)', basePrice: 22.00, currentPrice: 25.90, updatedAt: '2026-12' },
+        { id: 'inf4', category: 'Médico', name: 'Hemograma + Perfil Lipídico / Hormonal', basePrice: 180.00, currentPrice: 220.00, updatedAt: '2026-12' },
+        { id: 'inf5', category: 'Médico', name: 'Consulta / Limpeza Odontológica', basePrice: 250.00, currentPrice: 290.00, updatedAt: '2026-12' }
+      ],
+      accounts: [
+        { id: 'acc1', name: 'Nubank', balance: 3200.00 },
+        { id: 'acc2', name: 'Inter', balance: 1650.00 }
+      ],
+      transactions: [
+        { id: 'tx1', title: 'Repasse Uber / Particular', amount: 420.00, type: 'in', account: 'Nubank' },
+        { id: 'tx2', title: 'Compra Dieta & Açougue', amount: -185.00, type: 'out', account: 'Inter' }
+      ],
+      agenda: [
+        { id: 'ag1', day: 'Seg / Qua / Sex', title: 'Musculação (Agachamento + Superiores)', done: false },
+        { id: 'ag2', day: 'Ter / Qui', title: 'Boxe + Cardio Esteira 45 min', done: false },
+        { id: 'ag3', day: '4x Semana', title: 'Aula de Dança de Salão', done: false },
+        { id: 'ag4', day: 'Sábado', title: 'Gestão Financeira FGV & Idiomas (Russo/Alemão)', done: false }
+      ]
+    };
+
+    let state = loadState();
+    let activeInflationFilter = 'Todos';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      state.bodyWeight = parseFloat(document.getElementById('inputBodyWeight').value) || 0;
+      state.dailyKm = parseFloat(document.getElementById('inputDailyKm').value) || 0;
+      state.plateEnd = document.getElementById('selectPlateEnd').value;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    // ==================== BACKUP & RESTAURAÇÃO 1-TOQUE ====================
+    function exportBackupFile() {
+      try {
+        const payload = {
+          app: 'Planejar (plan.fin)',
+          exportedAt: new Date().toISOString(),
+          version: 3,
+          data: state
+        };
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const dateTag = new Date().toISOString().slice(0, 10);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `planejar-backup-${dateTag}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Backup salvo: planejar-backup-${dateTag}.json`);
+      } catch (err) {
+        alert('Erro ao gerar arquivo de backup: ' + err.message);
+      }
+    }
+
+    function triggerImportBackup() {
+      document.getElementById('importBackupInput').click();
+    }
+
+    function handleImportBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const restoredData = parsed.data ? parsed.data : parsed;
+          if (!restoredData || typeof restoredData !== 'object') {
+            throw new Error('Formato de backup inválido.');
+          }
+          state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...restoredData };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          syncInputsFromState();
+          onBodyMetricsChange();
+          renderAll();
+          showToast('Todos os dados foram restaurados do backup!');
+        } catch (err) {
+          alert('Não foi possível ler este arquivo de backup: ' + err.message);
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // Solicita armazenamento persistente ao Android/Chrome para não limpar dados sozinho
+    async function requestPersistentStorage() {
+      if (navigator.storage && navigator.storage.persist) {
+        try {
+          const isPersisted = await navigator.storage.persist();
+          if (isPersisted) {
+            document.getElementById('persistBadge').classList.remove('hidden');
+          }
+        } catch (e) {}
+      }
+    }
+
+    function toggleCurrency() {
+      if (state.currency === 'BRL') {
+        state.currency = 'USD';
+      } else {
+        state.currency = 'BRL';
+      }
+      saveState();
+    }
+
+    function formatMoney(brlVal) {
+      if (state.currency === 'USD') {
+        const usdVal = brlVal / (state.usdRate || 5.73);
+        return usdVal.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+      }
+      return brlVal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function syncInputsFromState() {
+      document.getElementById('inputBodyWeight').value = state.bodyWeight;
+      document.getElementById('inputDailyKm').value = state.dailyKm;
+      document.getElementById('selectPlateEnd').value = state.plateEnd || '9-0';
+    }
+
+    function changeDietWeek(delta) {
+      state.dietWeek = Math.min(12, Math.max(1, (state.dietWeek || 1) + delta));
+      onBodyMetricsChange();
+    }
+
+    function onBodyMetricsChange() {
+      const weight = parseFloat(document.getElementById('inputBodyWeight').value) || 0;
+      state.bodyWeight = weight;
+      const week = state.dietWeek || 1;
+
+      const prot = Math.round(weight * 2.2);
+      const fat = Math.round(weight * 0.8);
+      const carb = Math.max(0, (state.baseCarbWeek1 || 433) - ((week - 1) * 13));
+
+      document.getElementById('dietWeekLabel').textContent = `Sem ${week}/12`;
+      document.getElementById('inputMacroProt').value = prot;
+      document.getElementById('inputMacroCarb').value = carb;
+      document.getElementById('inputMacroFat').value = fat;
+
+      recalcCaloriesOnly();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function recalcCaloriesOnly() {
+      const prot = parseFloat(document.getElementById('inputMacroProt').value) || 0;
+      const carb = parseFloat(document.getElementById('inputMacroCarb').value) || 0;
+      const fat = parseFloat(document.getElementById('inputMacroFat').value) || 0;
+
+      const protKcal = Math.round(prot * 4);
+      const carbKcal = Math.round(carb * 4);
+      const fatKcal = Math.round(fat * 9);
+      const totalKcal = protKcal + carbKcal + fatKcal;
+
+      document.getElementById('protKcalSub').textContent = `${protKcal.toLocaleString('pt-BR')} kcal`;
+      document.getElementById('carbKcalSub').textContent = `${carbKcal.toLocaleString('pt-BR')} kcal`;
+      document.getElementById('fatKcalSub').textContent = `${fatKcal.toLocaleString('pt-BR')} kcal`;
+      document.getElementById('homeDailyCalories').textContent = `${totalKcal.toLocaleString('pt-BR')} kcal`;
+    }
+
+    function updateRodizioStatus(now) {
+      const dayOfWeek = now.getDay();
+      const plateMap = { '1-2': 1, '3-4': 2, '5-6': 3, '7-8': 4, '9-0': 5 };
+      const restrictedDay = plateMap[state.plateEnd] || 5;
+      const badge = document.getElementById('rodizioStatusBadge');
+      const warn = document.getElementById('rodizioWarningText');
+
+      if (dayOfWeek === restrictedDay) {
+        badge.textContent = 'RODÍZIO';
+        badge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700';
+        warn.textContent = 'Restrito 7h–10h e 17h–20h';
+        warn.className = 'text-[11px] text-rose-600 font-semibold mt-1.5 block';
+      } else {
+        badge.textContent = 'LIBERADO';
+        badge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700';
+        warn.textContent = 'Circulação livre hoje em SP';
+        warn.className = 'text-[11px] text-emerald-600 font-medium mt-1.5 block';
+      }
+    }
+
+    function renderAll() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short' });
+      document.getElementById('headerDate').textContent = dateStr.replace('.', '');
+
+      document.getElementById('btnCurrencyToggle').textContent = state.currency === 'USD'
+        ? `USD (R$ ${(state.usdRate || 5.73).toFixed(2).replace('.', ',')})`
+        : 'BRL';
+
+      // Dias vividos (10/10/1995)
+      const birth = new Date(1995, 9, 10);
+      const daysLived = Math.floor((now - birth) / (1000 * 60 * 60 * 24));
+      document.getElementById('homeDaysLived').textContent = daysLived.toLocaleString('pt-BR');
+
+      updateRodizioStatus(now);
+
+      // Patrimônio
+      const totalNetWorth = state.assets.reduce((acc, a) => acc + (a.qty * a.price), 0);
+      const safeAnnual = totalNetWorth * 0.04;
+      const safeMonthly = safeAnnual / 12;
+      const safeDaily = safeAnnual / 365;
+
+      document.getElementById('homeTotalNetWorth').textContent = formatMoney(totalNetWorth);
+      document.getElementById('homeSafeWithdrawal').textContent = `${formatMoney(safeMonthly)} / mês`;
+
+      document.getElementById('portHeroValue').textContent = formatMoney(totalNetWorth);
+      document.getElementById('portSafeAnnual').textContent = formatMoney(safeAnnual);
+      document.getElementById('portSafeMonthly').textContent = formatMoney(safeMonthly);
+      document.getElementById('portSafeDaily').textContent = formatMoney(safeDaily);
+
+      // Custos & Aposentadoria
+      const monthlyCost = state.expenses.reduce((acc, e) => acc + e.amount, 0);
+      const dailyCost = monthlyCost / 30;
+      const daysRemaining = dailyCost > 0 ? Math.floor(totalNetWorth / dailyCost) : 0;
+      const monthsRemaining = monthlyCost > 0 ? (totalNetWorth / monthlyCost) : 0;
+
+      document.getElementById('homeDailyCost').textContent = formatMoney(dailyCost);
+      document.getElementById('homeMonthlyCost').textContent = `${formatMoney(monthlyCost)} / mês`;
+      document.getElementById('homeDaysRemaining').textContent = `${daysRemaining.toLocaleString('pt-BR')} dias`;
+      document.getElementById('homeRunwayMonths').textContent = `~${monthsRemaining.toFixed(1).replace('.', ',')} meses de caixa`;
+
+      document.getElementById('costsTotalMonthly').textContent = formatMoney(monthlyCost);
+      document.getElementById('costsTotalDaily').textContent = formatMoney(dailyCost);
+
+      const fireTarget = monthlyCost * 300;
+      const firePct = fireTarget > 0 ? Math.min(100, (totalNetWorth / fireTarget) * 100) : 0;
+      document.getElementById('homeFireTarget').textContent = formatMoney(fireTarget);
+      document.getElementById('homeFirePct').textContent = `${firePct.toFixed(1).replace('.', ',')}%`;
+      document.getElementById('homeFireBar').style.width = `${firePct}%`;
+
+      // Contas
+      const totalCash = state.accounts.reduce((acc, c) => acc + c.balance, 0);
+      document.getElementById('homeCashBalance').textContent = formatMoney(totalCash);
+      document.getElementById('cfTotalAccounts').textContent = formatMoney(totalCash);
+
+      renderAssets(totalNetWorth);
+      renderExpenses();
+      renderInflationItems();
+      renderCashflow();
+      renderAgenda();
+    }
+
+    // ==================== CARTEIRA ====================
+    function renderAssets(totalNetWorth) {
+      const container = document.getElementById('assetListContainer');
+      container.innerHTML = state.assets.map((asset, idx) => {
+        const value = asset.qty * asset.price;
+        const pct = totalNetWorth > 0 ? (value / totalNetWorth) * 100 : 0;
+        return `
+          <div class="card p-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-display font-bold text-sm text-zinc-950">${asset.ticker}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 tabular-nums">${pct.toFixed(1).replace('.', ',')}%</span>
+                </div>
+                <span class="text-[11px] text-zinc-500 block mt-0.5">${asset.name}</span>
+              </div>
+              <div class="text-right tabular-nums">
+                <div class="font-display font-bold text-base text-zinc-950">${formatMoney(value)}</div>
+                <div class="flex items-center justify-end gap-2 mt-0.5">
+                  <button onclick="editAssetValue(${idx})" class="text-[11px] font-medium text-zinc-500 hover:text-emerald-600 underline">Editar</button>
+                  <button onclick="removeAsset(${idx})" class="text-[11px] text-zinc-400 hover:text-rose-600">Remover</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function editAssetValue(idx) {
+      const asset = state.assets[idx];
+      const currentTotal = (asset.qty * asset.price).toFixed(2);
+      const input = prompt(`Novo valor total em R$ para ${asset.ticker}:`, currentTotal);
+      if (input === null) return;
+      const newVal = parseFloat(input.replace(',', '.'));
+      if (!isNaN(newVal) && newVal >= 0) {
+        asset.qty = newVal / asset.price;
+        saveState();
+      }
+    }
+
+    function removeAsset(idx) {
+      if (!confirm(`Remover ${state.assets[idx].ticker}?`)) return;
+      state.assets.splice(idx, 1);
+      saveState();
+    }
+
+    function addAssetPrompt() {
+      const ticker = prompt('Código do ativo (ex: IVVB11):');
+      if (!ticker) return;
+      const valStr = prompt(`Valor total em ${ticker.toUpperCase()} (R$):`, '1000');
+      const val = parseFloat((valStr || '0').replace(',', '.'));
+      if (isNaN(val) || val < 0) return;
+      state.assets.push({ id: 'asset_' + Date.now(), ticker: ticker.toUpperCase().trim(), name: 'Ativo personalizado', qty: val / 100, price: 100 });
+      saveState();
+    }
+
+    // ==================== CUSTOS & INFLAÇÃO PESSOAL ====================
+    function renderExpenses() {
+      const container = document.getElementById('expenseListContainer');
+      container.innerHTML = state.expenses.map((exp, idx) => `
+        <div class="card p-3 flex items-center justify-between">
+          <span class="text-sm font-medium text-zinc-800">${exp.name}</span>
+          <div class="flex items-center gap-3 tabular-nums">
+            <button onclick="editExpense(${idx})" class="font-display font-bold text-sm text-zinc-950 hover:text-emerald-600">${formatMoney(exp.amount)}</button>
+            <button onclick="removeExpense(${idx})" class="text-zinc-400 hover:text-rose-600 text-xs">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function editExpense(idx) {
+      const exp = state.expenses[idx];
+      const valStr = prompt(`Valor mensal para ${exp.name} (R$):`, exp.amount);
+      if (valStr === null) return;
+      const val = parseFloat(valStr.replace(',', '.'));
+      if (!isNaN(val) && val >= 0) {
+        exp.amount = val;
+        saveState();
+      }
+    }
+
+    function addExpensePrompt() {
+      const name = prompt('Nome da categoria:');
+      if (!name) return;
+      const valStr = prompt('Valor mensal (R$):', '200');
+      const val = parseFloat((valStr || '0').replace(',', '.'));
+      if (isNaN(val) || val < 0) return;
+      state.expenses.push({ id: 'exp_' + Date.now(), name: name.trim(), amount: val });
+      saveState();
+    }
+
+    function removeExpense(idx) {
+      state.expenses.splice(idx, 1);
+      saveState();
+    }
+
+    function setInflationFilter(cat) {
+      activeInflationFilter = cat;
+      ['Todos', 'Alimentos', 'Médico', 'Serviços'].forEach(c => {
+        const btn = document.getElementById(`flt-${c}`);
+        if (c === cat) {
+          btn.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-zinc-950 text-white shrink-0';
+        } else {
+          btn.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-white border border-zinc-200 text-zinc-600 shrink-0';
+        }
+      });
+      renderInflationItems();
+    }
+
+    function renderInflationItems() {
+      const container = document.getElementById('inflationListContainer');
+      const items = state.inflationItems.filter(it => activeInflationFilter === 'Todos' || it.category === activeInflationFilter);
+      if (items.length === 0) {
+        container.innerHTML = `<div class="card p-4 text-center text-xs text-zinc-400">Nenhum item nesta categoria. Toque em "+ Item" para cadastrar.</div>`;
+        return;
+      }
+      container.innerHTML = items.map(item => {
+        const realIdx = state.inflationItems.findIndex(x => x.id === item.id);
+        const diffPct = item.basePrice > 0 ? ((item.currentPrice - item.basePrice) / item.basePrice) * 100 : 0;
+        const badgeColor = diffPct > 0 ? 'bg-rose-100 text-rose-700' : (diffPct < 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-zinc-100 text-zinc-600');
+        const sign = diffPct > 0 ? '+' : '';
+        return `
+          <div class="card p-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-600">${item.category}</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${badgeColor} tabular-nums">${sign}${diffPct.toFixed(1).replace('.', ',')}%</span>
+                </div>
+                <div class="font-semibold text-sm text-zinc-900 mt-1">${item.name}</div>
+                <span class="text-[11px] text-zinc-400 tabular-nums">Ref. inicial: ${formatMoney(item.basePrice)}</span>
+              </div>
+              <div class="text-right tabular-nums shrink-0">
+                <div class="font-display font-extrabold text-base text-zinc-950">${formatMoney(item.currentPrice)}</div>
+                <div class="flex items-center justify-end gap-2 mt-1">
+                  <button onclick="updateInflationPrice(${realIdx})" class="text-[11px] font-semibold text-emerald-600 underline">Atualizar</button>
+                  <button onclick="removeInflationItem(${realIdx})" class="text-[11px] text-zinc-400 hover:text-rose-600">✕</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addInflationItemPrompt() {
+      const catInput = prompt('Categoria (Alimentos, Médico ou Serviços):', 'Alimentos');
+      if (!catInput) return;
+      const normalizedCat = catInput.toLowerCase().includes('med') ? 'Médico' : (catInput.toLowerCase().includes('serv') ? 'Serviços' : 'Alimentos');
+      const name = prompt('Nome do alimento, exame ou procedimento:');
+      if (!name) return;
+      const baseStr = prompt('Preço de referência anterior (R$):', '50');
+      const basePrice = parseFloat((baseStr || '0').replace(',', '.'));
+      const currStr = prompt('Preço atual hoje (R$):', baseStr || '50');
+      const currentPrice = parseFloat((currStr || '0').replace(',', '.'));
+      if (isNaN(basePrice) || isNaN(currentPrice)) return;
+      state.inflationItems.unshift({
+        id: 'inf_' + Date.now(),
+        category: normalizedCat,
+        name: name.trim(),
+        basePrice,
+        currentPrice,
+        updatedAt: new Date().toISOString().slice(0, 7)
+      });
+      saveState();
+    }
+
+    function updateInflationPrice(idx) {
+      const item = state.inflationItems[idx];
+      const currStr = prompt(`Novo preço atual para "${item.name}" (R$):`, item.currentPrice);
+      if (currStr === null) return;
+      const val = parseFloat(currStr.replace(',', '.'));
+      if (!isNaN(val) && val >= 0) {
+        item.currentPrice = val;
+        item.updatedAt = new Date().toISOString().slice(0, 7);
+        saveState();
+      }
+    }
+
+    function removeInflationItem(idx) {
+      if (!confirm(`Remover "${state.inflationItems[idx].name}"?`)) return;
+      state.inflationItems.splice(idx, 1);
+      saveState();
+    }
+
+    // ==================== FLUXO DE CAIXA ====================
+    function renderCashflow() {
+      const accContainer = document.getElementById('bankAccountsContainer');
+      accContainer.innerHTML = state.accounts.map((acc, idx) => `
+        <div onclick="editAccountBalance(${idx})" class="bg-zinc-50 border border-zinc-200 rounded-xl p-3 cursor-pointer active:scale-95 transition">
+          <span class="text-xs font-semibold text-zinc-500 block">${acc.name}</span>
+          <div class="font-display font-bold text-base text-zinc-950 mt-1 tabular-nums">${formatMoney(acc.balance)}</div>
+        </div>
+      `).join('');
+
+      const txContainer = document.getElementById('transactionsContainer');
+      txContainer.innerHTML = state.transactions.map((tx, idx) => `
+        <div class="card p-3 flex items-center justify-between">
+          <div>
+            <div class="text-sm font-medium text-zinc-900">${tx.title}</div>
+            <span class="text-[11px] text-zinc-400">${tx.account}</span>
+          </div>
+          <div class="flex items-center gap-2.5 tabular-nums">
+            <span class="font-display font-bold text-sm ${tx.amount >= 0 ? 'text-emerald-600' : 'text-rose-600'}">
+              ${tx.amount >= 0 ? '+' : ''}${formatMoney(tx.amount)}
+            </span>
+            <button onclick="removeTransaction(${idx})" class="text-zinc-400 hover:text-rose-600 text-xs">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function editAccountBalance(idx) {
+      const acc = state.accounts[idx];
+      const str = prompt(`Saldo atual em ${acc.name} (R$):`, acc.balance);
+      if (str === null) return;
+      const val = parseFloat(str.replace(',', '.'));
+      if (!isNaN(val)) {
+        acc.balance = val;
+        saveState();
+      }
+    }
+
+    function addTransactionPrompt() {
+      const title = prompt('Descrição do lançamento:');
+      if (!title) return;
+      const valStr = prompt('Valor (use negativo para saída, ex: -120):', '100');
+      const val = parseFloat((valStr || '0').replace(',', '.'));
+      if (isNaN(val)) return;
+      const account = prompt('Conta (Nubank ou Inter):', 'Nubank') || 'Nubank';
+      state.transactions.unshift({ id: 'tx_' + Date.now(), title: title.trim(), amount: val, type: val >= 0 ? 'in' : 'out', account: account.trim() });
+      const accObj = state.accounts.find(a => a.name.toLowerCase() === account.trim().toLowerCase());
+      if (accObj) accObj.balance += val;
+      saveState();
+    }
+
+    function removeTransaction(idx) {
+      state.transactions.splice(idx, 1);
+      saveState();
+    }
+
+    // ==================== AGENDA ====================
+    function renderAgenda() {
+      const container = document.getElementById('agendaContainer');
+      container.innerHTML = state.agenda.map((item, idx) => `
+        <div onclick="toggleAgenda(${idx})" class="card p-3.5 flex items-center justify-between cursor-pointer active:scale-[0.99] transition">
+          <div class="flex items-center gap-3">
+            <div class="w-5 h-5 rounded-md border ${item.done ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-zinc-300 bg-white'} flex items-center justify-center text-xs font-bold">
+              ${item.done ? '✓' : ''}
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block">${item.day}</span>
+              <span class="text-sm font-medium ${item.done ? 'line-through text-zinc-400' : 'text-zinc-900'}">${item.title}</span>
+            </div>
+          </div>
+          <button onclick="event.stopPropagation(); removeAgenda(${idx})" class="text-zinc-400 hover:text-rose-600 text-xs px-1">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleAgenda(idx) {
+      state.agenda[idx].done = !state.agenda[idx].done;
+      saveState();
+    }
+
+    function addAgendaPrompt() {
+      const day = prompt('Dia ou frequência (ex: Segunda, Diário):', 'Diário');
+      if (!day) return;
+      const title = prompt('Atividade:');
+      if (!title) return;
+      state.agenda.push({ id: 'ag_' + Date.now(), day: day.trim(), title: title.trim(), done: false });
+      saveState();
+    }
+
+    function removeAgenda(idx) {
+      state.agenda.splice(idx, 1);
+      saveState();
+    }
+
+    function switchTab(tab) {
+      ['home', 'costs', 'portfolio', 'cashflow', 'agenda'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          btn.classList.remove('text-zinc-400', 'font-medium');
+          btn.classList.add('text-emerald-600', 'font-bold');
+        } else {
+          btn.classList.add('text-zinc-400', 'font-medium');
+          btn.classList.remove('text-emerald-600', 'font-bold');
+        }
+      });
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    requestPersistentStorage();
+    syncInputsFromState();
+    onBodyMetricsChange();
+    renderAll();
+  </script>
+</body>
+</html>
