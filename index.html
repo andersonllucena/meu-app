@@ -66,7 +66,7 @@
         margin: 3vh 0;
         border-radius: 36px;
         border: 1px solid #D8DCE2;
-        box-shadow: 0 25px 60px -15px rgba(17, 18, 20, 0.16);
+        box-shadow: 0 24px 60px rgba(17, 18, 20, 0.14);
         overflow: hidden;
       }
     }
@@ -75,37 +75,35 @@
       flex: 1;
       overflow-y: auto;
       overflow-x: hidden;
-      padding-bottom: 112px;
+      padding-bottom: 108px;
       scrollbar-width: none;
     }
     .app-scroll::-webkit-scrollbar {
       display: none;
     }
 
-    .glass-card {
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(226, 229, 234, 0.9);
-      border-radius: 24px;
-      box-shadow: 0 4px 16px rgba(17, 18, 20, 0.06);
+    .hero-card {
+      background: linear-gradient(145deg, #181A1F 0%, #0F1013 100%);
+      border-radius: 28px;
+      box-shadow: 0 14px 30px rgba(17, 18, 20, 0.16);
     }
 
-    .hero-card {
-      background: linear-gradient(145deg, #111214 0%, #1E2024 100%);
-      border-radius: 28px;
-      box-shadow: 0 14px 32px -10px rgba(17, 18, 20, 0.28);
+    .glass-card {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(226, 229, 234, 0.85);
+      border-radius: 24px;
+      box-shadow: 0 4px 16px rgba(17, 18, 20, 0.03);
     }
 
     .key-btn {
-      background: #F4F5F7;
+      background-color: #F4F5F7;
       border: 1px solid #E2E5EA;
       color: #111214;
-      transition: transform 0.08s ease, background-color 0.12s ease;
-      user-select: none;
+      transition: transform 0.08s ease, background-color 0.1s ease;
     }
     .key-btn:active {
-      transform: scale(0.93);
-      background: #E2E5EA;
+      transform: scale(0.95);
+      background-color: #E2E5EA;
     }
 
     @keyframes spinOnce {
@@ -113,59 +111,86 @@
       to { transform: rotate(360deg); }
     }
     .spin-refresh {
-      animation: spinOnce 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: spinOnce 0.55s ease-in-out;
     }
   </style>
 </head>
 <body>
+  <div class="app-shell">
+    <!-- ===================================================================== -->
+    <!-- TOP HEADER                                                            -->
+    <!-- ===================================================================== -->
+    <header class="px-4 pt-4 pb-2 flex items-center justify-between gap-2 relative z-40 shrink-0">
+      <button type="button" onclick="openProfileModal()" title="Meu Perfil" aria-label="Meu Perfil" class="flex items-center shrink-0 active:scale-95 transition-transform">
+        <div class="w-10 h-10 rounded-full bg-[#111214] text-white flex items-center justify-center overflow-hidden shrink-0 border border-zinc-200/80 shadow-2xs">
+          <img id="headerProfileAvatar" src="" alt="" class="hidden w-full h-full object-cover" />
+          <svg id="headerProfileFallback" class="w-5 h-5 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+        </div>
+      </button>
 
-  <div class="app-shell" id="app">
-    <!-- TOP BAR -->
-    <header class="sticky top-0 z-30 backdrop-blur-xl bg-white/90 px-5 pt-4 pb-2 flex items-center justify-between gap-2 border-b border-zinc-200/60">
-      <div class="flex items-center gap-2.5 min-w-0">
-      <!-- Currency Switcher & Backup Controls -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" onclick="exportPlanfinBackup()" title="Baixar backup (.json)" class="flex items-center gap-1 px-2.5 h-9 rounded-full bg-[#111214] text-white text-[11px] font-bold transition-transform active:scale-95">
-          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <!-- Backup / Restaurar -->
+        <button type="button" onclick="exportPlanfinBackup()" title="Exportar Backup" aria-label="Exportar Backup" class="w-8 h-8 rounded-full bg-white border border-zinc-200/80 text-zinc-600 hover:text-[#111214] flex items-center justify-center shadow-2xs active:scale-95 transition-transform">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
           </svg>
-          <span>Backup</span>
         </button>
 
-        <button type="button" onclick="triggerPlanfinRestore()" title="Restaurar backup (.json)" aria-label="Restaurar backup" class="w-9 h-9 rounded-full bg-[#ECEEF1] text-[#111214] flex items-center justify-center transition-transform active:scale-95">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <button type="button" onclick="triggerPlanfinRestore()" title="Restaurar Backup" aria-label="Restaurar Backup" class="w-8 h-8 rounded-full bg-white border border-zinc-200/80 text-zinc-600 hover:text-[#111214] flex items-center justify-center shadow-2xs active:scale-95 transition-transform">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
           </svg>
         </button>
-        <input type="file" id="planfinRestoreInput" accept=".json,application/json" class="hidden" onchange="handlePlanfinRestore(event)" />
+        <input id="planfinRestoreInput" type="file" accept="application/json" onchange="handlePlanfinRestore(event)" class="hidden" />
 
-        <div class="relative shrink-0">
-          <button type="button" id="currencyPillBtn" onclick="toggleCurrencyDropdown()" class="flex items-center gap-1.5 px-3.5 h-9 rounded-full bg-[#ECEEF1] transition-all font-bold text-xs tabular-nums text-[#111214]">
+        <!-- Sync Manual -->
+        <button type="button" onclick="manualSyncState()" title="Salvar agora" aria-label="Salvar agora" class="w-8 h-8 rounded-full bg-white border border-zinc-200/80 text-zinc-600 hover:text-[#111214] flex items-center justify-center shadow-2xs active:scale-95 transition-transform">
+          <svg id="headerRefreshIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+
+        <!-- Seletor de Moeda -->
+        <div class="relative">
+          <button type="button" id="currencyPillBtn" onclick="toggleCurrencyDropdown()" class="px-3 py-1.5 rounded-full bg-[#111214] text-white text-xs font-extrabold flex items-center gap-1 shadow-xs active:scale-95 transition-transform">
             <span id="currencyPillLabel">BRL</span>
-            <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            <span class="text-[9px] text-zinc-400">▼</span>
           </button>
 
-          <div id="currencyDropdown" class="hidden absolute right-0 mt-2 w-52 bg-white border border-zinc-200 rounded-2xl p-1.5 z-40 shadow-xl">
-            <button type="button" onclick="setCurrency('BRL')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F4F5F7] transition-colors text-left">
-              <div>
-                <div class="text-xs font-bold text-[#111214]">Real (BRL)</div>
-                <div class="text-[10px] text-zinc-500">Moeda base</div>
-              </div>
-              <span id="check-BRL" class="text-[#111214] text-xs font-bold">●</span>
+          <div id="currencyDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white border border-zinc-200 rounded-2xl shadow-xl p-1.5 z-50 text-xs">
+            <button type="button" onclick="setCurrency('BRL')" class="w-full px-3 py-2 rounded-xl hover:bg-[#F4F5F7] flex items-center justify-between font-bold text-[#111214]">
+              <span>🇧🇷 Real (BRL)</span>
+              <span id="check-BRL" class="text-emerald-600">✓</span>
             </button>
-            <button type="button" onclick="setCurrency('USD')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F4F5F7] transition-colors text-left">
+            <button type="button" onclick="setCurrency('USD')" class="w-full px-3 py-2 rounded-xl hover:bg-[#F4F5F7] flex items-center justify-between font-bold text-[#111214]">
               <div>
-                <div class="text-xs font-bold text-[#111214]">Dólar (USD)</div>
-                <div id="dropUsdRate" class="text-[10px] text-zinc-500 tabular-nums">R$ 5,73</div>
+                <span class="block text-left">🇺🇸 Dólar (USD)</span>
+                <span id="dropUsdRate" class="text-[10px] font-semibold text-zinc-400 block text-left">R$ 5,73</span>
               </div>
-              <span id="check-USD" class="hidden text-blue-600 text-xs font-bold">●</span>
+              <span id="check-USD" class="hidden text-emerald-600">✓</span>
             </button>
-            <button type="button" onclick="setCurrency('SATS')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F4F5F7] transition-colors text-left">
+            <button type="button" onclick="setCurrency('CHF')" class="w-full px-3 py-2 rounded-xl hover:bg-[#F4F5F7] flex items-center justify-between font-bold text-[#111214]">
               <div>
-                <div class="text-xs font-bold text-[#111214]">Satoshis (Sats)</div>
-                <div id="dropBtcRate" class="text-[10px] text-zinc-500 tabular-nums">BTC R$ 271.960</div>
+                <span class="block text-left">🇨🇭 Franco (CHF)</span>
+                <span id="dropChfRate" class="text-[10px] font-semibold text-zinc-400 block text-left">R$ 6,45</span>
               </div>
-              <span id="check-SATS" class="hidden text-amber-600 text-xs font-bold">●</span>
+              <span id="check-CHF" class="hidden text-emerald-600">✓</span>
+            </button>
+            <button type="button" onclick="setCurrency('NOK')" class="w-full px-3 py-2 rounded-xl hover:bg-[#F4F5F7] flex items-center justify-between font-bold text-[#111214]">
+              <div>
+                <span class="block text-left">🇳🇴 Coroa (NOK)</span>
+                <span id="dropNokRate" class="text-[10px] font-semibold text-zinc-400 block text-left">R$ 0,52</span>
+              </div>
+              <span id="check-NOK" class="hidden text-emerald-600">✓</span>
+            </button>
+            <button type="button" onclick="setCurrency('SATS')" class="w-full px-3 py-2 rounded-xl hover:bg-[#F4F5F7] flex items-center justify-between font-bold text-[#111214]">
+              <div>
+                <span class="block text-left">₿ Satoshis</span>
+                <span id="dropBtcRate" class="text-[10px] font-semibold text-zinc-400 block text-left">BTC R$ 271.960</span>
+              </div>
+              <span id="check-SATS" class="hidden text-emerald-600">✓</span>
             </button>
           </div>
         </div>
@@ -186,59 +211,62 @@
       <section id="view-home" class="relative space-y-3 pb-6">
         <!-- Subtle Background Image -->
         <div class="pointer-events-none absolute -inset-x-4 -top-4 h-72 overflow-hidden opacity-20 z-0">
-          <img id="homeBgImage" src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1080&q=90" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+          <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1080&q=90" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'" />
           <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#F4F5F7]/70 to-[#F4F5F7]"></div>
         </div>
 
-        <!-- Bento Row 1: Patrimônio & Custo Diário -->
-        <div class="relative z-10 grid grid-cols-2 gap-3 tabular-nums">
-          <div onclick="switchTab('allweather')" class="hero-card p-4 text-white flex flex-col justify-between min-h-[108px] cursor-pointer active:scale-[0.98] transition-transform">
+        <!-- Bento Row 1: Patrimônio em destaque (largura total centralizada) -->
+        <div class="relative z-10 tabular-nums">
+          <div onclick="switchTab('allweather')" class="hero-card p-4 text-white flex flex-col items-center justify-center text-center min-h-[112px] w-full cursor-pointer active:scale-[0.98] transition-transform">
             <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Patrimônio</span>
-            <div id="homeNetWorthValue" class="font-display font-extrabold text-xl text-white tracking-tight mt-2 truncate">
-              R$ 112.476,50
+            <div id="homeNetWorthValue" class="font-display font-extrabold text-2xl text-white tracking-tight mt-1.5">
+              R$ 112.477
             </div>
-            <span class="text-[10px] font-medium text-zinc-400 mt-1">ver carteira →</span>
-          </div>
-
-          <div onclick="switchTab('brazilcost')" class="glass-card p-4 flex flex-col justify-between min-h-[108px] cursor-pointer active:scale-[0.98] transition-transform">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Custo Diário</span>
-            <div id="homeDailyCostValue" class="font-display font-extrabold text-xl text-[#111214] tracking-tight mt-2 truncate">
-              R$ 137,21
-            </div>
-            <span class="text-[10px] font-medium text-zinc-400 mt-1 leading-tight">de faturamento<br>diário</span>
+            <span class="text-[10px] font-medium text-zinc-400 mt-1.5">ver carteira →</span>
           </div>
         </div>
 
-        <!-- Bento Row 2: Dias Restantes & Dias Vividos -->
-        <div class="relative z-10 grid grid-cols-2 gap-3 tabular-nums">
-          <div onclick="document.getElementById('lifeConfigDrawer').classList.toggle('hidden')" class="glass-card p-4 flex flex-col items-center justify-center text-center min-h-[116px] cursor-pointer active:scale-[0.98] transition-transform">
+        <!-- Bento Row 2: Custo Diário & Dias Restantes -->
+        <div class="relative z-10 grid grid-cols-2 gap-2.5 tabular-nums">
+          <div onclick="switchTab('brazilcost')" class="glass-card p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Custo Diário</span>
+            <div id="homeDailyCostValue" class="font-display font-extrabold text-xl text-[#111214] tracking-tight truncate">
+              R$ 138
+            </div>
+            <span class="text-[10px] font-medium text-zinc-400 mt-1 leading-tight">de faturamento diário</span>
+          </div>
+
+          <div onclick="document.getElementById('lifeConfigDrawer').classList.toggle('hidden')" class="glass-card p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
             <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Dias Restantes</span>
             <div id="lifeDaysRemaining" class="font-display font-extrabold text-2xl text-[#111214] leading-none">
               25.140
             </div>
             <span id="lifePctLived" class="text-[10px] font-bold text-zinc-400 mt-1.5">31% vivido</span>
           </div>
-
-          <div onclick="document.getElementById('lifeConfigDrawer').classList.toggle('hidden')" class="glass-card p-4 flex flex-col items-center justify-center text-center min-h-[116px] cursor-pointer active:scale-[0.98] transition-transform">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Trajetória</span>
-            <div id="lifeDaysLived" class="font-display font-extrabold text-base text-[#111214] leading-tight">
-              11.385 dias<br>vividos
-            </div>
-            <span class="text-[10px] font-medium text-zinc-400 mt-1">configurar vida</span>
-          </div>
         </div>
 
-        <!-- Bento Row 3: Aposentadoria & Rodízio SP -->
-        <div class="relative z-10 grid grid-cols-2 gap-3 tabular-nums">
-          <div onclick="document.getElementById('lifeConfigDrawer').classList.toggle('hidden')" class="glass-card p-4 flex flex-col items-center justify-center text-center min-h-[116px] cursor-pointer active:scale-[0.98] transition-transform">
+        <!-- Bento Row 3: Trajetória & Aposentadoria -->
+        <div class="relative z-10 grid grid-cols-2 gap-2.5 tabular-nums">
+          <div onclick="document.getElementById('lifeConfigDrawer').classList.toggle('hidden')" class="glass-card p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Trajetória</span>
+            <div id="lifeDaysLived" class="font-display font-extrabold text-2xl text-[#111214] leading-none">
+              11.385
+            </div>
+            <span class="text-[10px] font-medium text-zinc-400 mt-1.5">dias vividos</span>
+          </div>
+
+          <div onclick="document.getElementById('lifeConfigDrawer').classList.toggle('hidden')" class="glass-card p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
             <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Aposentadoria</span>
-            <div id="retireYearsRemaining" class="font-display font-extrabold text-3xl text-[#111214] leading-none">
+            <div id="retireYearsRemaining" class="font-display font-extrabold text-2xl text-[#111214] leading-none">
               14 anos
             </div>
             <span class="text-[10px] font-medium text-zinc-400 mt-1.5">horizonte alvo</span>
           </div>
+        </div>
 
-          <div onclick="document.getElementById('inputCarPlateDigit').focus()" class="glass-card p-4 flex flex-col items-center justify-center text-center min-h-[116px] cursor-pointer active:scale-[0.98] transition-transform">
+        <!-- Bento Row 4: Final Placa & Peso Atual -->
+        <div class="relative z-10 grid grid-cols-2 gap-2.5 tabular-nums">
+          <div onclick="document.getElementById('inputCarPlateDigit').focus()" class="glass-card p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
             <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Final Placa</span>
             <input
               id="inputCarPlateDigit"
@@ -247,15 +275,12 @@
               inputmode="numeric"
               placeholder="00"
               oninput="onCarPlateChange()"
-              class="w-16 bg-transparent text-center font-display font-extrabold text-3xl text-[#111214] placeholder-zinc-400 leading-none focus:outline-none tabular-nums"
+              class="w-16 bg-transparent text-center font-display font-extrabold text-2xl text-[#111214] placeholder-zinc-400 leading-none focus:outline-none tabular-nums"
             />
             <span id="carRodizioDayLabel" class="text-[10px] font-bold text-zinc-500 mt-1.5">Rodízio: Sexta</span>
           </div>
-        </div>
 
-        <!-- Bento Row 4: Peso Atual & Quilômetros (lado a lado) -->
-        <div class="relative z-10 grid grid-cols-2 gap-3 tabular-nums">
-          <div onclick="document.getElementById('inputBodyWeight').focus()" class="glass-card rounded-3xl p-4 flex flex-col items-center justify-center text-center min-h-[116px] cursor-pointer active:scale-[0.98] transition-transform">
+          <div onclick="document.getElementById('inputBodyWeight').focus()" class="glass-card rounded-3xl p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
             <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Peso Atual</span>
             <div class="flex items-baseline justify-center gap-1">
               <input
@@ -264,14 +289,17 @@
                 inputmode="numeric"
                 placeholder="80"
                 oninput="onBodyMetricsChange()"
-                class="w-16 bg-transparent text-center font-display font-extrabold text-3xl text-[#111214] placeholder-zinc-400 leading-none focus:outline-none tabular-nums"
+                class="w-14 bg-transparent text-center font-display font-extrabold text-2xl text-[#111214] placeholder-zinc-400 leading-none focus:outline-none tabular-nums"
               />
               <span class="text-xs font-extrabold text-zinc-500">kg</span>
             </div>
             <span class="text-[10px] font-medium text-zinc-400 mt-1.5">toque para editar</span>
           </div>
+        </div>
 
-          <div onclick="document.getElementById('inputCustomBox1Val').focus()" class="glass-card rounded-3xl p-4 flex flex-col items-center justify-center text-center min-h-[116px] cursor-pointer active:scale-[0.98] transition-transform">
+        <!-- Bento Row 5: Quilômetros & Passos na Esteira -->
+        <div class="relative z-10 grid grid-cols-2 gap-2.5 tabular-nums">
+          <div onclick="document.getElementById('inputCustomBox1Val').focus()" class="glass-card rounded-3xl p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
             <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Quilômetros</span>
             <div class="flex items-baseline justify-center gap-1">
               <input
@@ -280,53 +308,43 @@
                 inputmode="numeric"
                 placeholder="0"
                 oninput="onCustomBoxesChange()"
-                class="w-16 bg-transparent text-center font-display font-extrabold text-3xl text-[#111214] placeholder-zinc-400 leading-none focus:outline-none tabular-nums"
+                class="w-14 bg-transparent text-center font-display font-extrabold text-2xl text-[#111214] placeholder-zinc-400 leading-none focus:outline-none tabular-nums"
               />
               <span class="text-xs font-extrabold text-zinc-500">km</span>
             </div>
             <span class="text-[10px] font-medium text-zinc-400 mt-1.5">na esteira</span>
           </div>
+
+          <div class="glass-card rounded-3xl p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Passos na Esteira</span>
+            <div class="flex items-baseline justify-center gap-1">
+              <span id="treadmillStepsVal" class="font-display font-extrabold text-2xl text-[#111214] leading-none tabular-nums">0</span>
+            </div>
+            <span id="treadmillStepsSub" class="text-[10px] font-medium text-zinc-400 mt-1.5">a 7 km/h • 0 min</span>
+          </div>
         </div>
 
-        <!-- Bento Row 5: Calorias Diárias & Quadro 3 Provisório (lado a lado) -->
-        <div class="relative z-10 grid grid-cols-2 gap-3 tabular-nums">
-          <div class="glass-card rounded-3xl p-4 flex flex-col items-center justify-center text-center min-h-[116px]">
+        <!-- Bento Row 6: Calorias Diárias & Saldo em Contas -->
+        <div class="relative z-10 grid grid-cols-2 gap-2.5 tabular-nums">
+          <div class="glass-card rounded-3xl p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0">
             <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Calorias Diárias</span>
             <div class="flex items-baseline justify-center gap-1">
-              <span id="dailyCaloriesVal" class="font-display font-extrabold text-3xl text-[#111214] leading-none tabular-nums">3.012</span>
+              <span id="dailyCaloriesVal" class="font-display font-extrabold text-2xl text-[#111214] leading-none tabular-nums">3.012</span>
               <span class="text-xs font-extrabold text-zinc-500">kcal</span>
             </div>
             <span class="text-[10px] font-medium text-zinc-400 mt-1.5">P×4 + C×4 + G×9</span>
           </div>
 
-          <div onclick="document.getElementById('inputCustomBox3Val').focus()" class="glass-card rounded-3xl p-4 flex flex-col items-center justify-center text-center min-h-[116px] cursor-pointer active:scale-[0.98] transition-transform">
-            <input
-              id="inputCustomBox3Title"
-              type="text"
-              placeholder="QUADRO 3"
-              onclick="event.stopPropagation()"
-              oninput="onCustomBoxesChange()"
-              class="w-full bg-transparent text-center text-[10px] font-bold uppercase tracking-wider text-zinc-500 placeholder-zinc-400 mb-1 focus:outline-none"
-            />
-            <input
-              id="inputCustomBox3Val"
-              type="text"
-              placeholder="0"
-              oninput="onCustomBoxesChange()"
-              class="w-full bg-transparent text-center font-display font-extrabold text-3xl text-[#111214] placeholder-zinc-400 leading-none focus:outline-none tabular-nums"
-            />
-            <input
-              id="inputCustomBox3Sub"
-              type="text"
-              placeholder="quadro provisório"
-              onclick="event.stopPropagation()"
-              oninput="onCustomBoxesChange()"
-              class="w-full bg-transparent text-center text-[10px] font-medium text-zinc-400 placeholder-zinc-400 mt-1.5 focus:outline-none"
-            />
+          <div onclick="switchTab('cashflow')" class="glass-card rounded-3xl p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Saldo em Contas</span>
+            <div id="homeCashBalanceValue" class="font-display font-extrabold text-xl text-[#111214] tracking-tight truncate">
+              R$ 9.650
+            </div>
+            <span class="text-[10px] font-medium text-zinc-400 mt-1.5">fluxo de caixa →</span>
           </div>
         </div>
 
-        <!-- Bento Row 6: Dieta & Macros (Bloco largo ocupando toda a largura embaixo) -->
+        <!-- Bento Row 7: Dieta & Macros (Bloco largo ocupando toda a largura embaixo) -->
         <div class="relative z-10 glass-card rounded-3xl p-4 space-y-3 tabular-nums">
           <div class="flex items-center justify-between">
             <div>
@@ -991,6 +1009,47 @@
       </div>
     </div>
 
+    <!-- ===================================================================== -->
+    <!-- MODAL 7: MEU PERFIL (FOTO, NOME E DATA DE NASCIMENTO)                 -->
+    <!-- ===================================================================== -->
+    <div id="profileModal" class="hidden fixed inset-0 z-50 flex items-end justify-center">
+      <div onclick="closeModal('profileModal')" class="fixed inset-0 bg-zinc-950/40 backdrop-blur-xs"></div>
+      <div class="relative w-full max-w-[440px] bg-white border-t border-[#E2E5EA] rounded-t-[32px] p-6 pb-8 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
+        <div class="w-10 h-1 bg-zinc-300 rounded-full mx-auto mb-4"></div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display font-extrabold text-lg text-zinc-900">Meu Perfil</h3>
+          <button type="button" onclick="closeModal('profileModal')" class="w-8 h-8 rounded-full bg-zinc-100 text-zinc-600 flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+
+        <div class="flex flex-col items-center mb-5">
+          <div onclick="document.getElementById('profilePhotoInput').click()" class="relative w-24 h-24 rounded-full bg-[#F4F5F7] border-2 border-[#E2E5EA] flex items-center justify-center overflow-hidden cursor-pointer shadow-xs group">
+            <img id="modalProfileAvatar" src="" alt="" class="hidden w-full h-full object-cover" />
+            <svg id="modalProfileFallback" class="w-10 h-10 text-zinc-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            <div class="absolute inset-x-0 bottom-0 bg-black/60 text-white text-[10px] font-bold text-center py-1">Foto</div>
+          </div>
+          <input id="profilePhotoInput" type="file" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="hidden" />
+          <button type="button" id="removeProfilePhotoBtn" onclick="removeProfilePhoto()" class="hidden mt-2 text-[11px] font-bold text-rose-600">Remover foto</button>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Seu Nome</label>
+            <input id="profileNameInput" type="text" placeholder="Ex.: Lucas" class="w-full px-4 py-3 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-sm font-bold text-zinc-900 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Data de Nascimento</label>
+            <input id="profileBirthDateInput" type="date" class="w-full px-4 py-3 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-sm font-bold text-zinc-900 tabular-nums focus:outline-none" />
+          </div>
+        </div>
+
+        <button type="button" onclick="saveProfileData()" class="w-full mt-6 py-3.5 rounded-full bg-[#111214] text-white font-extrabold text-sm">
+          Salvar Perfil
+        </button>
+      </div>
+    </div>
+
   </div>
 
   <script>
@@ -1033,7 +1092,11 @@
     let state = {
       activeTab: "home",
       currency: "BRL",
-      rates: { usdToBrl: 5.73, btcToBrl: 271960.00 },
+      rates: { usdToBrl: 5.73, chfToBrl: 6.45, nokToBrl: 0.52, btcToBrl: 271960.00 },
+      profile: {
+        name: "",
+        photo: ""
+      },
       life: {
         birthDate: "1995-10-10",
         expectancyAge: 100,
@@ -1133,6 +1196,7 @@
             ...state,
             ...parsed,
             rates: { ...state.rates, ...(parsed.rates || {}) },
+            profile: { ...state.profile, ...(parsed.profile || {}) },
             life: { ...state.life, ...(parsed.life || {}) },
             car: { ...state.car, ...(parsed.car || {}) },
             body: {
@@ -1255,29 +1319,63 @@
     function formatCurrency(brlVal) {
       const val = Number(brlVal) || 0;
       if (state.currency === "USD") {
-        const usd = val / (state.rates.usdToBrl || 5.73);
-        return "US$ " + usd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const usd = Math.ceil(val / (state.rates.usdToBrl || 5.73));
+        return "US$ " + usd.toLocaleString("en-US", { maximumFractionDigits: 0 });
+      }
+      if (state.currency === "CHF") {
+        const chf = Math.ceil(val / (state.rates.chfToBrl || 6.45));
+        return "CHF " + chf.toLocaleString("de-CH", { maximumFractionDigits: 0 });
+      }
+      if (state.currency === "NOK") {
+        const nok = Math.ceil(val / (state.rates.nokToBrl || 0.52));
+        return "kr " + nok.toLocaleString("nb-NO", { maximumFractionDigits: 0 });
       }
       if (state.currency === "SATS") {
         const btcPrice = state.rates.btcToBrl || 271960;
-        const sats = Math.round((val / btcPrice) * SATS_PER_BTC);
-        return sats.toLocaleString("pt-BR") + " sats";
+        const sats = Math.ceil((val / btcPrice) * SATS_PER_BTC);
+        return sats.toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + " sats";
       }
-      return "R$ " + val.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const roundedBrl = Math.ceil(val);
+      return "R$ " + roundedBrl.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
     }
 
     function formatNumberOnly(brlVal) {
       const val = Number(brlVal) || 0;
       if (state.currency === "USD") {
-        const usd = val / (state.rates.usdToBrl || 5.73);
-        return usd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const usd = Math.ceil(val / (state.rates.usdToBrl || 5.73));
+        return usd.toLocaleString("en-US", { maximumFractionDigits: 0 });
+      }
+      if (state.currency === "CHF") {
+        const chf = Math.ceil(val / (state.rates.chfToBrl || 6.45));
+        return chf.toLocaleString("de-CH", { maximumFractionDigits: 0 });
+      }
+      if (state.currency === "NOK") {
+        const nok = Math.ceil(val / (state.rates.nokToBrl || 0.52));
+        return nok.toLocaleString("nb-NO", { maximumFractionDigits: 0 });
       }
       if (state.currency === "SATS") {
         const btcPrice = state.rates.btcToBrl || 271960;
-        const sats = Math.round((val / btcPrice) * SATS_PER_BTC);
-        return sats.toLocaleString("pt-BR");
+        const sats = Math.ceil((val / btcPrice) * SATS_PER_BTC);
+        return sats.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
       }
-      return val.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const roundedBrl = Math.ceil(val);
+      return roundedBrl.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+    }
+
+    async function fetchLiveExchangeRates() {
+      try {
+        const res = await fetch("https://economia.awesomeapi.com.br/last/USD-BRL,CHF-BRL,NOK-BRL,BTC-BRL");
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.USDBRL && data.USDBRL.bid) state.rates.usdToBrl = parseFloat(data.USDBRL.bid);
+        if (data.CHFBRL && data.CHFBRL.bid) state.rates.chfToBrl = parseFloat(data.CHFBRL.bid);
+        if (data.NOKBRL && data.NOKBRL.bid) state.rates.nokToBrl = parseFloat(data.NOKBRL.bid);
+        if (data.BTCBRL && data.BTCBRL.bid) state.rates.btcToBrl = parseFloat(data.BTCBRL.bid);
+        saveState();
+        renderAll();
+      } catch (e) {
+        // Mantém a última cotação salva caso esteja offline
+      }
     }
 
     function toggleCurrencyDropdown() {
@@ -1293,31 +1391,24 @@
       renderAll();
     }
 
-    function closeModal(modalId) {
-      const el = document.getElementById(modalId);
+    function closeModal(id) {
+      const el = document.getElementById(id);
       if (el) el.classList.add("hidden");
     }
 
     function switchTab(tabId) {
       state.activeTab = tabId;
-      saveState();
-
-      const views = ["home", "brazilcost", "allweather", "cashflow", "agenda"];
-      views.forEach(v => {
-        const sec = document.getElementById("view-" + v);
-        if (sec) sec.classList.toggle("hidden", v !== tabId);
-
-        const navBtn = document.getElementById("nav-" + v);
-        if (navBtn) {
-          navBtn.className = v === tabId
+      ["home", "brazilcost", "allweather", "cashflow", "agenda"].forEach(id => {
+        const view = document.getElementById("view-" + id);
+        if (view) view.classList.toggle("hidden", id !== tabId);
+        const btn = document.getElementById("nav-" + id);
+        if (btn) {
+          btn.className = id === tabId
             ? "nav-btn w-11 h-11 rounded-full bg-[#111214] text-white flex items-center justify-center transition-all"
             : "nav-btn w-11 h-11 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all";
         }
       });
-
-      const viewport = document.getElementById("mainViewport");
-      if (viewport) viewport.scrollTop = 0;
-
+      saveState();
       renderAll();
     }
 
@@ -1326,18 +1417,42 @@
     }
 
     function getDailyCostTotalBRL() {
-      return (state.items || []).reduce((sum, it) => {
-        const days = Math.max(1, Number(it.days) || 30);
-        return sum + ((Number(it.priceBRL) || 0) / days);
-      }, 0);
+      return (state.items || []).reduce((sum, it) => sum + ((Number(it.priceBRL) || 0) / Math.max(1, Number(it.days) || 30)), 0);
     }
 
     function getBaseDailyCostTotalBRL() {
-      return (state.items || []).reduce((sum, it) => {
-        const days = Math.max(1, Number(it.days) || 30);
-        const base = Number(it.lastPriceBRL) > 0 ? Number(it.lastPriceBRL) : Number(it.priceBRL) || 0;
-        return sum + (base / days);
-      }, 0);
+      return (state.items || []).reduce((sum, it) => sum + ((Number(it.lastPriceBRL) || Number(it.priceBRL) || 0) / Math.max(1, Number(it.days) || 30)), 0);
+    }
+
+    function updateRodizioLabel(digitsStr) {
+      const lbl = document.getElementById("carRodizioDayLabel");
+      if (!lbl) return;
+      const clean = String(digitsStr || "").replace(/\D/g, "");
+      if (!clean) {
+        lbl.textContent = "Rodízio: —";
+        lbl.className = "text-[10px] font-bold text-zinc-500 mt-1.5";
+        return;
+      }
+      const lastDigit = Number(clean.slice(-1));
+      const map = {
+        1: { name: "Segunda", dow: 1 },
+        2: { name: "Segunda", dow: 1 },
+        3: { name: "Terça", dow: 2 },
+        4: { name: "Terça", dow: 2 },
+        5: { name: "Quarta", dow: 3 },
+        6: { name: "Quarta", dow: 3 },
+        7: { name: "Quinta", dow: 4 },
+        8: { name: "Quinta", dow: 4 },
+        9: { name: "Sexta", dow: 5 },
+        0: { name: "Sexta", dow: 5 }
+      };
+      const info = map[lastDigit];
+      const todayDow = new Date().getDay();
+      const isToday = info && info.dow === todayDow;
+      lbl.textContent = `Rodízio: ${info.name}`;
+      lbl.className = isToday
+        ? "text-[10px] font-extrabold text-rose-600 mt-1.5"
+        : "text-[10px] font-bold text-zinc-500 mt-1.5";
     }
 
     function renderHome() {
@@ -1347,86 +1462,90 @@
       const dcEl = document.getElementById("homeDailyCostValue");
       if (dcEl) dcEl.textContent = formatCurrency(getDailyCostTotalBRL());
 
-      // Vida & Datas
-      const birthStr = state.life.birthDate || "1995-10-10";
-      const birth = new Date(birthStr + "T00:00:00");
-      const now = new Date();
-      const expAge = Number(state.life.expectancyAge) || 100;
-      const endLife = new Date(birth.getFullYear() + expAge, birth.getMonth(), birth.getDate());
-
-      const msPerDay = 1000 * 60 * 60 * 24;
-      const daysLived = Math.max(0, Math.floor((now - birth) / msPerDay));
-      const daysRemaining = Math.max(0, Math.floor((endLife - now) / msPerDay));
-      const totalLifeDays = Math.max(1, daysLived + daysRemaining);
-      const pctLived = Math.min(100, Math.round((daysLived / totalLifeDays) * 100));
-
-      const livedEl = document.getElementById("lifeDaysLived");
-      if (livedEl) livedEl.innerHTML = `${daysLived.toLocaleString("pt-BR")} dias<br>vividos`;
-      const remEl = document.getElementById("lifeDaysRemaining");
-      if (remEl) remEl.textContent = daysRemaining.toLocaleString("pt-BR");
-      const pctEl = document.getElementById("lifePctLived");
-      if (pctEl) pctEl.textContent = `${pctLived}% vivido`;
-
-      const retYear = Number(state.life.retirementYear) || 2040;
-      const yearsLeft = Math.max(0, retYear - now.getFullYear());
-      const retEl = document.getElementById("retireYearsRemaining");
-      if (retEl) retEl.textContent = `${yearsLeft} anos`;
-
-      // Placa / Rodízio
-      const plateInp = document.getElementById("inputCarPlateDigit");
-      if (plateInp && document.activeElement !== plateInp) {
-        plateInp.value = state.car.plateDigits || "00";
+      const cbEl = document.getElementById("homeCashBalanceValue");
+      if (cbEl) {
+        const cashTotal = (state.cashflow?.accounts || []).reduce((s, a) => s + (Number(a.balanceBRL) || 0), 0);
+        cbEl.textContent = formatCurrency(cashTotal);
       }
+
+      const birth = new Date((state.life.birthDate || "1995-10-10") + "T00:00:00");
+      const now = new Date();
+      const livedMs = Math.max(0, now - birth);
+      const livedDays = Math.floor(livedMs / (1000 * 60 * 60 * 24));
+      const endDate = new Date(birth);
+      endDate.setFullYear(birth.getFullYear() + (Number(state.life.expectancyAge) || 100));
+      const totalDays = Math.max(1, Math.floor((endDate - birth) / (1000 * 60 * 60 * 24)));
+      const remDays = Math.max(0, totalDays - livedDays);
+      const pctLived = Math.min(100, Math.ceil((livedDays / totalDays) * 100));
+      const retireYears = Math.max(0, (Number(state.life.retirementYear) || 2040) - now.getFullYear());
+
+      const dlEl = document.getElementById("lifeDaysLived");
+      if (dlEl) dlEl.textContent = livedDays.toLocaleString("pt-BR");
+      const drEl = document.getElementById("lifeDaysRemaining");
+      if (drEl) drEl.textContent = remDays.toLocaleString("pt-BR");
+      const plEl = document.getElementById("lifePctLived");
+      if (plEl) plEl.textContent = `${pctLived}% vivido`;
+      const ryEl = document.getElementById("retireYearsRemaining");
+      if (ryEl) ryEl.textContent = `${retireYears} anos`;
+
       updateRodizioLabel(state.car.plateDigits || "00");
 
-      // Peso, Km, Quadro 3 & Dieta
       const wInp = document.getElementById("inputBodyWeight");
       if (wInp && document.activeElement !== wInp) wInp.value = state.body.weightKg || "80";
 
       const kmInp = document.getElementById("inputCustomBox1Val");
       if (kmInp && document.activeElement !== kmInp) kmInp.value = state.customBoxes.box1Val || "0";
+      updateTreadmillStepsDisplay();
 
-      const b3Title = document.getElementById("inputCustomBox3Title");
-      if (b3Title && document.activeElement !== b3Title) b3Title.value = state.customBoxes.box3Title || "QUADRO 3";
-      const b3Val = document.getElementById("inputCustomBox3Val");
-      if (b3Val && document.activeElement !== b3Val) b3Val.value = state.customBoxes.box3Val || "0";
-      const b3Sub = document.getElementById("inputCustomBox3Sub");
-      if (b3Sub && document.activeElement !== b3Sub) b3Sub.value = state.customBoxes.box3Sub || "quadro provisório";
-
-      const week = Math.min(12, Math.max(1, Number(state.body.dietWeek) || 1));
-      const wkLabel = document.getElementById("dietWeekLabel");
-      if (wkLabel) wkLabel.textContent = `Sem ${week}/12`;
+      const wkLbl = document.getElementById("dietWeekLabel");
+      if (wkLbl) wkLbl.textContent = `Sem ${state.body.dietWeek || 1}/12`;
 
       const pInp = document.getElementById("inputMacroProtein");
-      if (pInp && document.activeElement !== pInp) pInp.value = state.body.proteinG || "176";
       const cInp = document.getElementById("inputMacroCarbs");
-      if (cInp && document.activeElement !== cInp) cInp.value = state.body.carbsG || "433";
       const fInp = document.getElementById("inputMacroFat");
+      if (pInp && document.activeElement !== pInp) pInp.value = state.body.proteinG || "176";
+      if (cInp && document.activeElement !== cInp) cInp.value = state.body.carbsG || "433";
       if (fInp && document.activeElement !== fInp) fInp.value = state.body.fatG || "64";
-
       updateCaloriesDisplay();
-    }
-
-    function updateRodizioLabel(digits) {
-      const clean = String(digits || "0").replace(/\D/g, "");
-      const last = clean.length > 0 ? clean[clean.length - 1] : "0";
-      const map = {
-        "1": "Segunda", "2": "Segunda",
-        "3": "Terça", "4": "Terça",
-        "5": "Quarta", "6": "Quarta",
-        "7": "Quinta", "8": "Quinta",
-        "9": "Sexta", "0": "Sexta"
-      };
-      const lbl = document.getElementById("carRodizioDayLabel");
-      if (lbl) lbl.textContent = `Rodízio: ${map[last] || "Sexta"}`;
     }
 
     function onCarPlateChange() {
       const inp = document.getElementById("inputCarPlateDigit");
       if (!inp) return;
-      state.car.plateDigits = inp.value;
-      updateRodizioLabel(inp.value);
+      state.car.plateDigits = inp.value.replace(/\D/g, "").slice(0, 2);
+      inp.value = state.car.plateDigits;
+      updateRodizioLabel(state.car.plateDigits);
       saveState();
+    }
+
+    function onCustomBoxesChange() {
+      const kmInp = document.getElementById("inputCustomBox1Val");
+      if (kmInp) {
+        state.customBoxes.box1Val = kmInp.value.replace(/[^\d.,]/g, "");
+      }
+      updateTreadmillStepsDisplay();
+      saveState();
+    }
+
+    function updateTreadmillStepsDisplay() {
+      const km = parseFloat(String(state.customBoxes.box1Val || "0").replace(",", ".")) || 0;
+      const steps = Math.ceil(km * 1243);
+      const mins = Math.ceil((km / 7) * 60);
+      const stepsEl = document.getElementById("treadmillStepsVal");
+      const subEl = document.getElementById("treadmillStepsSub");
+      if (stepsEl) stepsEl.textContent = steps.toLocaleString("pt-BR");
+      if (subEl) subEl.textContent = `a 7 km/h • ${mins} min`;
+    }
+
+    function changeDietWeek(delta) {
+      const next = Math.min(12, Math.max(1, (Number(state.body.dietWeek) || 1) + delta));
+      state.body.dietWeek = next;
+      const weight = parseFloat(String(state.body.weightKg || "80").replace(",", ".")) || 80;
+      state.body.proteinG = String(Math.ceil(weight * 2.2));
+      state.body.fatG = String(Math.ceil(weight * 0.8));
+      state.body.carbsG = String(Math.max(0, (Number(state.body.baseCarbsG) || 433) - (next - 1) * 13));
+      saveState();
+      renderHome();
     }
 
     function onBodyMetricsChange() {
@@ -1436,74 +1555,39 @@
       const fInp = document.getElementById("inputMacroFat");
 
       if (wInp && document.activeElement === wInp) {
-        const w = parseFloat(wInp.value.replace(",", ".")) || 0;
-        state.body.weightKg = wInp.value;
-        if (w > 0) {
-          const p = Math.round(w * 2.2);
-          const f = Math.round(w * 0.8);
-          state.body.proteinG = String(p);
-          state.body.fatG = String(f);
-          if (pInp) pInp.value = String(p);
-          if (fInp) fInp.value = String(f);
-        }
+        state.body.weightKg = wInp.value.replace(/[^\d.,]/g, "");
+        const w = parseFloat(state.body.weightKg.replace(",", ".")) || 0;
+        const wk = Number(state.body.dietWeek) || 1;
+        state.body.proteinG = String(Math.ceil(w * 2.2));
+        state.body.fatG = String(Math.ceil(w * 0.8));
+        state.body.carbsG = String(Math.max(0, (Number(state.body.baseCarbsG) || 433) - (wk - 1) * 13));
+        if (pInp) pInp.value = state.body.proteinG;
+        if (cInp) cInp.value = state.body.carbsG;
+        if (fInp) fInp.value = state.body.fatG;
       } else {
-        if (pInp) state.body.proteinG = pInp.value;
-        if (cInp) {
-          state.body.carbsG = cInp.value;
-          const week = Math.min(12, Math.max(1, Number(state.body.dietWeek) || 1));
-          const cNum = parseFloat(cInp.value.replace(",", ".")) || 0;
-          state.body.baseCarbsG = cNum + (week - 1) * 13;
-        }
-        if (fInp) state.body.fatG = fInp.value;
+        if (pInp) state.body.proteinG = pInp.value.replace(/\D/g, "");
+        if (cInp) state.body.carbsG = cInp.value.replace(/\D/g, "");
+        if (fInp) state.body.fatG = fInp.value.replace(/\D/g, "");
       }
-
-      updateCaloriesDisplay();
-      saveState();
-    }
-
-    function changeDietWeek(delta) {
-      const nextWeek = Math.min(12, Math.max(1, (Number(state.body.dietWeek) || 1) + delta));
-      state.body.dietWeek = nextWeek;
-      const baseC = Number(state.body.baseCarbsG) || 433;
-      const newCarbs = Math.max(0, Math.round(baseC - (nextWeek - 1) * 13));
-      state.body.carbsG = String(newCarbs);
-
-      const wkLabel = document.getElementById("dietWeekLabel");
-      if (wkLabel) wkLabel.textContent = `Sem ${nextWeek}/12`;
-      const cInp = document.getElementById("inputMacroCarbs");
-      if (cInp) cInp.value = String(newCarbs);
-
       updateCaloriesDisplay();
       saveState();
     }
 
     function updateCaloriesDisplay() {
-      const p = parseFloat(String(state.body.proteinG || "0").replace(",", ".")) || 0;
-      const c = parseFloat(String(state.body.carbsG || "0").replace(",", ".")) || 0;
-      const f = parseFloat(String(state.body.fatG || "0").replace(",", ".")) || 0;
-      const kcal = Math.round(p * 4 + c * 4 + f * 9);
-      const el = document.getElementById("dailyCaloriesVal");
-      if (el) el.textContent = kcal.toLocaleString("pt-BR");
-    }
-
-    function onCustomBoxesChange() {
-      const b1 = document.getElementById("inputCustomBox1Val");
-      if (b1) state.customBoxes.box1Val = b1.value;
-      const b3t = document.getElementById("inputCustomBox3Title");
-      if (b3t) state.customBoxes.box3Title = b3t.value;
-      const b3v = document.getElementById("inputCustomBox3Val");
-      if (b3v) state.customBoxes.box3Val = b3v.value;
-      const b3s = document.getElementById("inputCustomBox3Sub");
-      if (b3s) state.customBoxes.box3Sub = b3s.value;
-      saveState();
+      const p = parseFloat(state.body.proteinG) || 0;
+      const c = parseFloat(state.body.carbsG) || 0;
+      const f = parseFloat(state.body.fatG) || 0;
+      const kcal = Math.ceil(p * 4 + c * 4 + f * 9);
+      const calEl = document.getElementById("dailyCaloriesVal");
+      if (calEl) calEl.textContent = kcal.toLocaleString("pt-BR");
     }
 
     function onLifeInputChange() {
       const bd = document.getElementById("inputBirthDate");
-      if (bd && bd.value) state.life.birthDate = bd.value;
       const ry = document.getElementById("inputRetirementYear");
+      if (bd && bd.value) state.life.birthDate = bd.value;
       if (ry && ry.value) state.life.retirementYear = Number(ry.value) || 2040;
-      updateExpTag();
+      setLifeExpectancy(state.life.expectancyAge || 100);
       saveState();
       renderHome();
     }
@@ -1519,37 +1603,166 @@
     }
 
     function setLifeExpectancy(age) {
-      state.life.expectancyAge = age;
+      state.life.expectancyAge = Number(age) || 100;
+      const birth = new Date((state.life.birthDate || "1995-10-10") + "T00:00:00");
+      const targetYear = birth.getFullYear() + state.life.expectancyAge;
+      const tag = document.getElementById("expValueTag");
+      if (tag) tag.textContent = `${state.life.expectancyAge} anos (até ${targetYear})`;
+
       document.querySelectorAll(".exp-pill").forEach(btn => {
-        const isSel = Number(btn.getAttribute("data-exp")) === age;
+        const isSel = Number(btn.getAttribute("data-exp")) === state.life.expectancyAge;
         btn.className = isSel
           ? "exp-pill py-1.5 rounded-full text-xs font-bold bg-[#111214] text-white"
           : "exp-pill py-1.5 rounded-full text-xs font-bold bg-[#F4F5F7] text-zinc-600";
       });
-      updateExpTag();
       saveState();
       renderHome();
     }
 
-    function updateExpTag() {
-      const birthYear = Number((state.life.birthDate || "1995-10-10").slice(0, 4)) || 1995;
-      const age = Number(state.life.expectancyAge) || 100;
-      const tag = document.getElementById("expValueTag");
-      if (tag) tag.textContent = `${age} anos (até ${birthYear + age})`;
+    // =========================================================================
+    // PERFIL DO USUÁRIO (FOTO, NOME E DATA DE NASCIMENTO)
+    // =========================================================================
+    let tempProfilePhoto = "";
+
+    function openProfileModal() {
+      tempProfilePhoto = state.profile?.photo || "";
+      const nameInp = document.getElementById("profileNameInput");
+      const bdInp = document.getElementById("profileBirthDateInput");
+      if (nameInp) nameInp.value = state.profile?.name || "";
+      if (bdInp) bdInp.value = state.life?.birthDate || "1995-10-10";
+      updateModalAvatarPreview(tempProfilePhoto);
+      document.getElementById("profileModal").classList.remove("hidden");
     }
 
-    function setChartType(type) {
-      state.chartType = type;
-      const bBar = document.getElementById("btnChartBar");
-      const bPie = document.getElementById("btnChartPie");
-      if (bBar && bPie) {
-        if (type === "bar") {
-          bBar.className = "px-2.5 py-1 rounded-full bg-[#111214] text-white transition-all";
-          bPie.className = "px-2 py-1 rounded-full text-zinc-500 hover:text-[#111214] transition-all flex items-center justify-center";
+    function updateModalAvatarPreview(dataUrl) {
+      const img = document.getElementById("modalProfileAvatar");
+      const fb = document.getElementById("modalProfileFallback");
+      const rmBtn = document.getElementById("removeProfilePhotoBtn");
+      if (dataUrl) {
+        if (img) { img.src = dataUrl; img.classList.remove("hidden"); }
+        if (fb) fb.classList.add("hidden");
+        if (rmBtn) rmBtn.classList.remove("hidden");
+      } else {
+        if (img) { img.src = ""; img.classList.add("hidden"); }
+        if (fb) fb.classList.remove("hidden");
+        if (rmBtn) rmBtn.classList.add("hidden");
+      }
+    }
+
+    function handleProfilePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const size = 240;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          tempProfilePhoto = canvas.toDataURL("image/jpeg", 0.85);
+          updateModalAvatarPreview(tempProfilePhoto);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function removeProfilePhoto() {
+      tempProfilePhoto = "";
+      updateModalAvatarPreview("");
+    }
+
+    function saveProfileData() {
+      const nameVal = (document.getElementById("profileNameInput")?.value || "").trim();
+      const bdVal = document.getElementById("profileBirthDateInput")?.value || state.life.birthDate;
+      state.profile = {
+        name: nameVal,
+        photo: tempProfilePhoto
+      };
+      if (bdVal) {
+        state.life.birthDate = bdVal;
+        const lifeBd = document.getElementById("inputBirthDate");
+        if (lifeBd) lifeBd.value = bdVal;
+        setLifeExpectancy(state.life.expectancyAge || 100);
+      }
+      saveState();
+      closeModal("profileModal");
+      renderAll();
+      showToast("Perfil atualizado");
+    }
+
+    function renderProfileHeader() {
+      const nameEl = document.getElementById("headerProfileName");
+      const avatarImg = document.getElementById("headerProfileAvatar");
+      const avatarFb = document.getElementById("headerProfileFallback");
+
+      const displayName = (state.profile?.name || "").trim();
+      if (nameEl) {
+        if (displayName) {
+          nameEl.textContent = displayName;
+          nameEl.className = "font-display text-lg font-extrabold tracking-tight text-[#111214] truncate";
         } else {
-          bPie.className = "px-2.5 py-1 rounded-full bg-[#111214] text-white transition-all flex items-center justify-center";
-          bBar.className = "px-2 py-1 rounded-full text-zinc-500 hover:text-[#111214] transition-all";
+          nameEl.textContent = "PLANEJAR";
+          nameEl.className = "font-stencil-dream text-xl font-extrabold tracking-tight text-[#111214] truncate";
         }
+      }
+
+      const photo = state.profile?.photo || "";
+      if (photo) {
+        if (avatarImg) { avatarImg.src = photo; avatarImg.classList.remove("hidden"); }
+        if (avatarFb) avatarFb.classList.add("hidden");
+      } else {
+        if (avatarImg) { avatarImg.src = ""; avatarImg.classList.add("hidden"); }
+        if (avatarFb) avatarFb.classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // HEADER & GLOBAL RENDER
+    // =========================================================================
+    function renderHeaderCurrency() {
+      const pill = document.getElementById("currencyPillLabel");
+      if (pill) pill.textContent = state.currency;
+
+      ["BRL", "USD", "CHF", "NOK", "SATS"].forEach(c => {
+        const chk = document.getElementById("check-" + c);
+        if (chk) chk.classList.toggle("hidden", state.currency !== c);
+      });
+
+      const dropUsd = document.getElementById("dropUsdRate");
+      if (dropUsd) dropUsd.textContent = `R$ ${(state.rates.usdToBrl || 5.73).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      const dropChf = document.getElementById("dropChfRate");
+      if (dropChf) dropChf.textContent = `R$ ${(state.rates.chfToBrl || 6.45).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      const dropNok = document.getElementById("dropNokRate");
+      if (dropNok) dropNok.textContent = `R$ ${(state.rates.nokToBrl || 0.52).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      const dropBtc = document.getElementById("dropBtcRate");
+      if (dropBtc) dropBtc.textContent = `BTC R$ ${Math.ceil(state.rates.btcToBrl || 271960).toLocaleString("pt-BR", { maximumFractionDigits: 0 })}`;
+    }
+
+    // =========================================================================
+    // TAB 2: CUSTO DE VIDA & INFLAÇÃO PESSOAL
+    // =========================================================================
+    function setChartType(type) {
+      state.chartType = type === "pie" ? "pie" : "bar";
+      const btnBar = document.getElementById("btnChartBar");
+      const btnPie = document.getElementById("btnChartPie");
+      if (btnBar && btnPie) {
+        btnBar.className = state.chartType === "bar"
+          ? "px-2.5 py-1 rounded-full bg-[#111214] text-white transition-all"
+          : "px-2.5 py-1 rounded-full text-zinc-500 hover:text-[#111214] transition-all";
+        btnPie.className = state.chartType === "pie"
+          ? "px-2 py-1 rounded-full bg-[#111214] text-white transition-all flex items-center justify-center"
+          : "px-2 py-1 rounded-full text-zinc-500 hover:text-[#111214] transition-all flex items-center justify-center";
       }
       saveState();
       renderBrazilCost();
@@ -1564,117 +1777,123 @@
     function renderBrazilCost() {
       const dailyBRL = getDailyCostTotalBRL();
       const baseDailyBRL = getBaseDailyCostTotalBRL();
-      const monthlyBRL = dailyBRL * 30;
-      const yearlyBRL = dailyBRL * 365;
+      const inflationPct = baseDailyBRL > 0 ? ((dailyBRL - baseDailyBRL) / baseDailyBRL) * 100 : 0;
 
-      const hPref = document.getElementById("heroPrefix");
-      const hSuff = document.getElementById("heroSuffix");
-      const hVal = document.getElementById("heroDailyValue");
-      if (hPref && hSuff && hVal) {
-        if (state.currency === "BRL") {
-          hPref.classList.remove("hidden");
-          hPref.textContent = "R$";
-          hSuff.classList.add("hidden");
-        } else if (state.currency === "USD") {
-          hPref.classList.remove("hidden");
-          hPref.textContent = "US$";
-          hSuff.classList.add("hidden");
-        } else {
-          hPref.classList.add("hidden");
-          hSuff.classList.remove("hidden");
-        }
-        hVal.textContent = formatNumberOnly(dailyBRL);
+      const prefixMap = { BRL: "R$", USD: "US$", CHF: "CHF", NOK: "kr", SATS: "" };
+      const pEl = document.getElementById("heroPrefix");
+      const sEl = document.getElementById("heroSuffix");
+      const vEl = document.getElementById("heroDailyValue");
+      if (pEl) {
+        pEl.textContent = prefixMap[state.currency] || "R$";
+        pEl.classList.toggle("hidden", state.currency === "SATS");
       }
+      if (sEl) sEl.classList.toggle("hidden", state.currency !== "SATS");
+      if (vEl) vEl.textContent = formatNumberOnly(dailyBRL);
 
       const mEl = document.getElementById("heroMonthlyValue");
-      if (mEl) mEl.textContent = formatCurrency(monthlyBRL);
       const yEl = document.getElementById("heroYearlyValue");
-      if (yEl) yEl.textContent = formatCurrency(yearlyBRL);
+      if (mEl) mEl.textContent = formatCurrency(Math.ceil(dailyBRL) * 30);
+      if (yEl) yEl.textContent = formatCurrency(Math.ceil(dailyBRL) * 365);
 
-      const infPct = baseDailyBRL > 0 ? ((dailyBRL - baseDailyBRL) / baseDailyBRL) * 100 : 0;
-      const totInfEl = document.getElementById("chartHorizonTotal");
-      if (totInfEl) {
-        totInfEl.textContent = `${infPct >= 0 ? "+" : ""}${infPct.toFixed(2).replace(".", ",")}%`;
-        totInfEl.className = `font-display font-extrabold text-base tabular-nums truncate block ${infPct > 0 ? "text-rose-600" : "text-emerald-700"}`;
+      const horEl = document.getElementById("chartHorizonTotal");
+      const eyeEl = document.getElementById("bcChartEyebrow");
+      const footEl = document.getElementById("inflationChartFooter");
+      if (eyeEl) {
+        eyeEl.textContent = state.chartType === "pie" ? "distribuição por categoria" : "paridade de poder de compra";
+      }
+      if (horEl) {
+        const roundedInf = Math.ceil(inflationPct);
+        const sign = roundedInf > 0 ? "+" : "";
+        horEl.textContent = `${sign}${roundedInf}%`;
+        horEl.className = roundedInf > 0
+          ? "font-display font-extrabold text-base text-rose-600 tabular-nums truncate block"
+          : "font-display font-extrabold text-base text-emerald-700 tabular-nums truncate block";
+      }
+      if (footEl) {
+        footEl.innerHTML = `<span>custo base 10 de outubro de 2025</span><span class="font-bold text-[#111214]">${formatCurrency(baseDailyBRL)}/dia</span>`;
       }
 
-      renderBrazilCostChart(infPct);
+      renderBrazilCostChart(dailyBRL, baseDailyBRL);
 
-      const catContainer = document.getElementById("categoryChips");
-      if (!catContainer) return;
-
-      const realCats = state.categories.filter(c => c.id !== "all");
-      catContainer.innerHTML = realCats.map(cat => {
-        const catItems = state.items.filter(it => it.catId === cat.id);
+      const container = document.getElementById("categoryChips");
+      if (!container) return;
+      const cats = (state.categories || []).filter(c => c.id !== "all");
+      container.innerHTML = cats.map(cat => {
+        const catItems = (state.items || []).filter(it => it.catId === cat.id);
         const catDaily = catItems.reduce((s, it) => s + ((Number(it.priceBRL) || 0) / Math.max(1, Number(it.days) || 30)), 0);
-        const sharePct = dailyBRL > 0 ? (catDaily / dailyBRL) * 100 : 0;
         const isOpen = state.selectedCatId === cat.id;
+        const itemsHtml = isOpen
+          ? `<div class="mt-3 pt-3 border-t border-zinc-100 space-y-2">
+              ${catItems.length === 0
+                ? `<p class="text-xs text-zinc-400 text-center py-2">Nenhum item nesta categoria</p>`
+                : catItems.map(it => {
+                    const itDaily = (Number(it.priceBRL) || 0) / Math.max(1, Number(it.days) || 30);
+                    const itBase = Number(it.lastPriceBRL) || Number(it.priceBRL) || 0;
+                    const itDiff = itBase > 0 ? Math.ceil((((Number(it.priceBRL) || 0) - itBase) / itBase) * 100) : 0;
+                    return `
+                      <div onclick="event.stopPropagation(); openEditItemModal('${it.id}')" class="bg-[#F4F5F7] rounded-2xl p-3 flex items-center justify-between gap-2 cursor-pointer active:scale-[0.99]">
+                        <div class="min-w-0">
+                          <div class="text-xs font-bold text-[#111214] truncate">${it.name}</div>
+                          <div class="text-[10px] font-semibold text-zinc-500 mt-0.5 tabular-nums">${formatCurrency(it.priceBRL)} • a cada ${it.days}d (${itDiff > 0 ? "+" : ""}${itDiff}%)</div>
+                        </div>
+                        <div class="text-right shrink-0">
+                          <div class="font-display font-extrabold text-xs text-[#111214] tabular-nums">${formatCurrency(itDaily)}/dia</div>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+            </div>`
+          : "";
 
         return `
-          <div class="glass-card overflow-hidden">
-            <div onclick="toggleCostCategory('${cat.id}')" class="p-3.5 flex items-center justify-between gap-2.5 cursor-pointer">
+          <div onclick="toggleCostCategory('${cat.id}')" class="glass-card p-3.5 cursor-pointer transition-all">
+            <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-9 h-9 rounded-2xl bg-[#F4F5F7] flex items-center justify-center text-base shrink-0">${cat.icon}</span>
+                <span class="w-8 h-8 rounded-xl bg-[#F4F5F7] flex items-center justify-center text-sm shrink-0">${cat.icon || "📁"}</span>
                 <div class="min-w-0">
-                  <div class="font-display font-extrabold text-xs text-[#111214] truncate">${cat.name}</div>
-                  <div class="text-[10px] font-bold text-zinc-400 tabular-nums">${sharePct.toFixed(0)}% • ${catItems.length} ${catItems.length === 1 ? "item" : "itens"}</div>
+                  <div class="text-xs font-extrabold text-[#111214] truncate">${cat.name}</div>
+                  <div class="text-[10px] font-semibold text-zinc-400">${catItems.length} ${catItems.length === 1 ? "item" : "itens"}</div>
                 </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0 tabular-nums">
-                <div class="text-right">
-                  <div class="font-display font-extrabold text-xs text-[#111214]">${formatCurrency(catDaily)}/dia</div>
-                  <div class="text-[10px] text-zinc-400">${formatCurrency(catDaily * 30)}/mês</div>
-                </div>
-                <span class="text-zinc-400 text-xs">${isOpen ? "▲" : "▼"}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="font-display font-extrabold text-xs text-[#111214] tabular-nums">${formatCurrency(catDaily)}/dia</span>
+                <span class="text-[10px] text-zinc-400">${isOpen ? "▲" : "▼"}</span>
               </div>
             </div>
-            ${isOpen ? `
-              <div class="px-3.5 pb-3.5 pt-2 border-t border-zinc-100 space-y-2">
-                ${catItems.length === 0 ? `<p class="text-xs text-zinc-400">Nenhum item cadastrado nesta categoria.</p>` : catItems.map(it => {
-                  const itDaily = (Number(it.priceBRL) || 0) / Math.max(1, Number(it.days) || 30);
-                  const itVar = (Number(it.lastPriceBRL) || 0) > 0 ? (((Number(it.priceBRL) - Number(it.lastPriceBRL)) / Number(it.lastPriceBRL)) * 100) : 0;
-                  return `
-                    <div onclick="openEditItemModal('${it.id}')" class="bg-[#F4F5F7] px-3 py-2.5 rounded-2xl flex items-center justify-between gap-2 cursor-pointer active:scale-[0.99]">
-                      <div class="min-w-0">
-                        <div class="text-xs font-bold text-[#111214] truncate">${it.name}</div>
-                        <div class="text-[10px] text-zinc-500 tabular-nums">${formatCurrency(it.priceBRL)} a cada ${it.days}d • <span class="${itVar > 0 ? 'text-rose-600 font-bold' : 'text-emerald-700 font-bold'}">${itVar >= 0 ? '+' : ''}${itVar.toFixed(1)}%</span></div>
-                      </div>
-                      <div class="font-display font-extrabold text-xs text-[#111214] shrink-0 tabular-nums">${formatCurrency(itDaily)}/d</div>
-                    </div>
-                  `;
-                }).join("")}
-                <button type="button" onclick="openNewItemModal('${cat.id}')" class="w-full py-2 rounded-xl border border-dashed border-zinc-300 text-[11px] font-bold text-zinc-600 hover:text-[#111214]">+ Adicionar em ${cat.name}</button>
-              </div>
-            ` : ""}
+            ${itemsHtml}
           </div>
         `;
       }).join("");
     }
 
-    function renderBrazilCostChart(infPct) {
+    function renderBrazilCostChart(dailyBRL, baseDailyBRL) {
       const canvas = document.getElementById("brazilCostCanvas");
       if (!canvas || typeof Chart === "undefined") return;
       if (brazilCostChart) {
         brazilCostChart.destroy();
         brazilCostChart = null;
       }
-
       const ctx = canvas.getContext("2d");
       if (state.chartType === "pie") {
-        const realCats = state.categories.filter(c => c.id !== "all");
-        const labels = realCats.map(c => c.name);
-        const data = realCats.map(c =>
-          state.items
-            .filter(it => it.catId === c.id)
-            .reduce((s, it) => s + ((Number(it.priceBRL) || 0) / Math.max(1, Number(it.days) || 30)), 0)
-        );
-        const colors = realCats.map(c => c.color || "#111214");
-
+        const cats = (state.categories || []).filter(c => c.id !== "all");
+        const labels = [];
+        const values = [];
+        const colors = [];
+        cats.forEach(cat => {
+          const sum = (state.items || [])
+            .filter(it => it.catId === cat.id)
+            .reduce((s, it) => s + ((Number(it.priceBRL) || 0) / Math.max(1, Number(it.days) || 30)), 0);
+          if (sum > 0) {
+            labels.push(cat.name);
+            values.push(Math.ceil(sum));
+            colors.push(cat.color || "#111214");
+          }
+        });
         brazilCostChart = new Chart(ctx, {
           type: "doughnut",
           data: {
             labels,
-            datasets: [{ data, backgroundColor: colors, borderWidth: 0 }]
+            datasets: [{ data: values, backgroundColor: colors, borderWidth: 0 }]
           },
           options: {
             responsive: true,
@@ -1689,12 +1908,12 @@
         brazilCostChart = new Chart(ctx, {
           type: "bar",
           data: {
-            labels: ["IPCA Est.", "Poder de Compra", "Câmbio USD"],
+            labels: ["Base 10/10/25", "Custo Atual"],
             datasets: [{
-              data: [11.2, Math.max(0, Number(infPct.toFixed(2))), 4.8],
-              backgroundColor: ["#111214", "#EF4444", "#2563EB"],
-              borderRadius: 8,
-              barThickness: 28
+              data: [Math.ceil(baseDailyBRL), Math.ceil(dailyBRL)],
+              backgroundColor: ["#A1A1AA", "#111214"],
+              borderRadius: 12,
+              barThickness: 44
             }]
           },
           options: {
@@ -1702,15 +1921,22 @@
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-              x: { grid: { display: false }, ticks: { font: { size: 10, weight: "bold" } } },
-              y: { beginAtZero: true, ticks: { callback: v => v + "%", font: { size: 10 } } }
+              x: { grid: { display: false }, ticks: { font: { size: 11, weight: "bold" } } },
+              y: { grid: { color: "rgba(0,0,0,0.05)" }, ticks: { font: { size: 10 } } }
             }
           }
         });
       }
     }
 
-    function openNewItemModal(preselectedCatId) {
+    function populateItemCategorySelect(selectedId) {
+      const sel = document.getElementById("itemCatSelect");
+      if (!sel) return;
+      const cats = (state.categories || []).filter(c => c.id !== "all");
+      sel.innerHTML = cats.map(c => `<option value="${c.id}" ${c.id === selectedId ? "selected" : ""}>${c.icon || "📁"} ${c.name}</option>`).join("");
+    }
+
+    function openNewItemModal() {
       editingItemId = null;
       keypadMode = "current";
       currentCents = 0;
@@ -1720,59 +1946,52 @@
       document.getElementById("itemDaysSelect").value = "30";
       document.getElementById("itemCheckDateInput").value = "2025-10-10";
       document.getElementById("deleteItemBtn").classList.add("hidden");
-      const targetCat = preselectedCatId || (state.selectedCatId && state.selectedCatId !== "all" ? state.selectedCatId : "alimentacao");
-      populateCategorySelect(targetCat);
+      populateItemCategorySelect(state.selectedCatId || "alimentacao");
       setKeypadPriceMode("current");
       document.getElementById("keypadModal").classList.remove("hidden");
     }
 
-    function openEditItemModal(id) {
-      const it = state.items.find(x => x.id === id);
+    function openEditItemModal(itemId) {
+      const it = (state.items || []).find(x => x.id === itemId);
       if (!it) return;
-      editingItemId = id;
+      editingItemId = it.id;
       keypadMode = "current";
       currentCents = Math.round((Number(it.priceBRL) || 0) * 100);
-      lastCents = Math.round((Number(it.lastPriceBRL || it.priceBRL) || 0) * 100);
+      lastCents = Math.round((Number(it.lastPriceBRL) || Number(it.priceBRL) || 0) * 100);
       document.getElementById("keypadModalTitle").textContent = "Editar compromisso";
-      document.getElementById("itemNameInput").value = it.name;
-      populateCategorySelect(it.catId);
+      document.getElementById("itemNameInput").value = it.name || "";
       document.getElementById("itemDaysSelect").value = String(it.days || 30);
       document.getElementById("itemCheckDateInput").value = it.checkDate || "2025-10-10";
       document.getElementById("deleteItemBtn").classList.remove("hidden");
+      populateItemCategorySelect(it.catId || "alimentacao");
       setKeypadPriceMode("current");
       document.getElementById("keypadModal").classList.remove("hidden");
-    }
-
-    function populateCategorySelect(selectedId) {
-      const sel = document.getElementById("itemCatSelect");
-      if (!sel) return;
-      sel.innerHTML = state.categories
-        .filter(c => c.id !== "all")
-        .map(c => `<option value="${c.id}" ${c.id === selectedId ? "selected" : ""}>${c.icon} ${c.name}</option>`)
-        .join("");
     }
 
     function setKeypadPriceMode(mode) {
       keypadMode = mode;
-      const bCur = document.getElementById("bcPriceMode-current");
-      const bLast = document.getElementById("bcPriceMode-last");
-      if (mode === "current") {
-        bCur.className = "py-2 px-2 rounded-xl bg-zinc-900 text-white transition-all";
-        bLast.className = "py-2 px-2 rounded-xl text-zinc-500 hover:text-zinc-900 transition-all";
-        document.getElementById("keypadModeLabel").textContent = "Preço Atual (Hoje)";
-      } else {
-        bLast.className = "py-2 px-2 rounded-xl bg-zinc-900 text-white transition-all";
-        bCur.className = "py-2 px-2 rounded-xl text-zinc-500 hover:text-zinc-900 transition-all";
-        document.getElementById("keypadModeLabel").textContent = "Preço em 10/10/2025";
+      const btnCur = document.getElementById("bcPriceMode-current");
+      const btnLast = document.getElementById("bcPriceMode-last");
+      const lbl = document.getElementById("keypadModeLabel");
+      if (btnCur && btnLast) {
+        btnCur.className = mode === "current"
+          ? "py-2 px-2 rounded-xl bg-zinc-900 text-white transition-all"
+          : "py-2 px-2 rounded-xl text-zinc-500 hover:text-zinc-900 transition-all";
+        btnLast.className = mode === "last"
+          ? "py-2 px-2 rounded-xl bg-zinc-900 text-white transition-all"
+          : "py-2 px-2 rounded-xl text-zinc-500 hover:text-zinc-900 transition-all";
       }
+      if (lbl) lbl.textContent = mode === "current" ? "Preço Atual (Hoje)" : "Preço em 10/10/2025";
       updateKeypadPreview();
     }
 
-    function pressKey(k) {
+    function pressKey(digit) {
+      const mult = digit === "00" ? 100 : 10;
+      const add = digit === "00" ? 0 : Number(digit);
       if (keypadMode === "current") {
-        currentCents = Math.min(999999999, Number(String(currentCents) + k));
+        currentCents = Math.min(999999999, currentCents * mult + add);
       } else {
-        lastCents = Math.min(999999999, Number(String(lastCents) + k));
+        lastCents = Math.min(999999999, lastCents * mult + add);
       }
       updateKeypadPreview();
     }
@@ -1788,50 +2007,58 @@
 
     function updateKeypadPreview() {
       const activeCents = keypadMode === "current" ? currentCents : lastCents;
-      const val = activeCents / 100;
-      document.getElementById("keypadDisplay").textContent = val.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const disp = document.getElementById("keypadDisplay");
+      if (disp) disp.textContent = (activeCents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-      const curVal = currentCents / 100;
-      const lstVal = lastCents > 0 ? lastCents / 100 : curVal;
-      const days = Math.max(1, parseInt(document.getElementById("itemDaysSelect").value, 10) || 30);
-      const daily = curVal / days;
-      document.getElementById("keypadDailyPreview").textContent = `Impacto diário: R$ ${daily.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / dia`;
+      const days = Math.max(1, Number(document.getElementById("itemDaysSelect")?.value) || 30);
+      const curBRL = currentCents / 100;
+      const lastBRL = lastCents > 0 ? lastCents / 100 : curBRL;
+      const daily = curBRL / days;
+      const prevEl = document.getElementById("keypadDailyPreview");
+      if (prevEl) prevEl.textContent = `Impacto diário: ${formatCurrency(daily)} / dia`;
 
-      const pct = lstVal > 0 ? ((curVal - lstVal) / lstVal) * 100 : 0;
-      document.getElementById("itemHistoryPctBadge").textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`;
-      document.getElementById("itemLastPriceSummary").textContent = `R$ ${lstVal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      document.getElementById("itemCurrentPriceSummary").textContent = `R$ ${curVal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      const pct = lastBRL > 0 ? Math.ceil(((curBRL - lastBRL) / lastBRL) * 100) : 0;
+      const badge = document.getElementById("itemHistoryPctBadge");
+      const lSum = document.getElementById("itemLastPriceSummary");
+      const cSum = document.getElementById("itemCurrentPriceSummary");
+      if (badge) badge.textContent = `${pct > 0 ? "+" : ""}${pct}%`;
+      if (lSum) lSum.textContent = formatCurrency(lastBRL);
+      if (cSum) cSum.textContent = formatCurrency(curBRL);
     }
 
     function saveKeypadItem() {
-      const name = (document.getElementById("itemNameInput").value || "").trim() || "Compromisso";
-      const catId = document.getElementById("itemCatSelect").value || "alimentacao";
-      const days = Math.max(1, parseInt(document.getElementById("itemDaysSelect").value, 10) || 30);
-      const checkDate = document.getElementById("itemCheckDateInput").value || "2025-10-10";
+      const name = (document.getElementById("itemNameInput")?.value || "").trim() || "Novo Item";
+      const catId = document.getElementById("itemCatSelect")?.value || "alimentacao";
+      const days = Math.max(1, Number(document.getElementById("itemDaysSelect")?.value) || 30);
+      const checkDate = document.getElementById("itemCheckDateInput")?.value || "2025-10-10";
       const priceBRL = currentCents / 100;
       const lastPriceBRL = lastCents > 0 ? lastCents / 100 : priceBRL;
 
       if (editingItemId) {
-        const idx = state.items.findIndex(x => x.id === editingItemId);
-        if (idx >= 0) state.items[idx] = { ...state.items[idx], name, catId, days, checkDate, priceBRL, lastPriceBRL };
+        state.items = state.items.map(it => it.id === editingItemId ? { ...it, name, catId, priceBRL, lastPriceBRL, days, checkDate } : it);
       } else {
-        state.items.push({ id: "item_" + Date.now(), name, catId, days, checkDate, priceBRL, lastPriceBRL });
+        state.items.push({ id: "item_" + Date.now(), name, catId, priceBRL, lastPriceBRL, days, checkDate });
       }
+      state.selectedCatId = catId;
       saveState();
       closeModal("keypadModal");
       renderAll();
+      showToast("Compromisso salvo");
     }
 
     function deleteEditingItem() {
       if (!editingItemId) return;
-      state.items = state.items.filter(x => x.id !== editingItemId);
+      state.items = state.items.filter(it => it.id !== editingItemId);
       saveState();
       closeModal("keypadModal");
       renderAll();
+      showToast("Item removido");
     }
 
     function openNewCategoryModal() {
       document.getElementById("newCatNameInput").value = "";
+      selectedNewCatIcon = "📁";
+      selectedNewCatColor = "#0EA5E9";
       document.getElementById("newCategoryModal").classList.remove("hidden");
     }
 
@@ -1850,95 +2077,104 @@
     }
 
     function saveNewCategory() {
-      const name = (document.getElementById("newCatNameInput").value || "").trim();
+      const name = (document.getElementById("newCatNameInput")?.value || "").trim();
       if (!name) return;
-      state.categories.push({
-        id: "cat_" + Date.now(),
-        name,
-        icon: selectedNewCatIcon,
-        color: selectedNewCatColor
-      });
+      const newId = "cat_" + Date.now();
+      state.categories.push({ id: newId, name, icon: selectedNewCatIcon, color: selectedNewCatColor });
+      state.selectedCatId = newId;
       saveState();
       closeModal("newCategoryModal");
-      renderBrazilCost();
+      renderAll();
+      showToast("Categoria criada");
+    }
+
+    // =========================================================================
+    // TAB 3: PATRIMÔNIO (PORTFÓLIO & SAQUE SEGURO)
+    // =========================================================================
+    let expandedAssetId = null;
+
+    function toggleAssetExpand(assetId) {
+      expandedAssetId = expandedAssetId === assetId ? null : assetId;
+      renderPortfolio();
     }
 
     function renderPortfolio() {
       const totalBRL = getPortfolioTotalBRL();
-      const pPref = document.getElementById("portHeroPrefix");
-      const pSuff = document.getElementById("portHeroSuffix");
-      const pVal = document.getElementById("portHeroValue");
-      if (pPref && pSuff && pVal) {
-        if (state.currency === "BRL") {
-          pPref.classList.remove("hidden");
-          pPref.textContent = "R$";
-          pSuff.classList.add("hidden");
-        } else if (state.currency === "USD") {
-          pPref.classList.remove("hidden");
-          pPref.textContent = "US$";
-          pSuff.classList.add("hidden");
-        } else {
-          pPref.classList.add("hidden");
-          pSuff.classList.remove("hidden");
-        }
-        pVal.textContent = formatNumberOnly(totalBRL);
+      const prefixMap = { BRL: "R$", USD: "US$", CHF: "CHF", NOK: "kr", SATS: "" };
+      const pEl = document.getElementById("portHeroPrefix");
+      const sEl = document.getElementById("portHeroSuffix");
+      const vEl = document.getElementById("portHeroValue");
+      if (pEl) {
+        pEl.textContent = prefixMap[state.currency] || "R$";
+        pEl.classList.toggle("hidden", state.currency === "SATS");
       }
+      if (sEl) sEl.classList.toggle("hidden", state.currency !== "SATS");
+      if (vEl) vEl.textContent = formatNumberOnly(totalBRL);
 
-      const annualSWR = totalBRL * 0.05;
-      const monthlySWR = annualSWR / 12;
-      const dailySWR = annualSWR / 365;
+      const annualSwr = totalBRL * 0.05;
+      const annEl = document.getElementById("swrPortAnnualVal");
+      const monEl = document.getElementById("swrPortMonthlyVal");
+      const dayEl = document.getElementById("swrPortDailyVal");
+      if (annEl) annEl.textContent = formatCurrency(annualSwr);
+      if (monEl) monEl.textContent = formatCurrency(annualSwr / 12);
+      if (dayEl) dayEl.textContent = formatCurrency(annualSwr / 365);
 
-      const aEl = document.getElementById("swrPortAnnualVal");
-      if (aEl) aEl.textContent = formatCurrency(annualSWR);
-      const mEl = document.getElementById("swrPortMonthlyVal");
-      if (mEl) mEl.textContent = formatCurrency(monthlySWR);
-      const dEl = document.getElementById("swrPortDailyVal");
-      if (dEl) dEl.textContent = formatCurrency(dailySWR);
-
-      const listEl = document.getElementById("assetsListContainer");
-      if (listEl) {
-        listEl.innerHTML = state.assets.map(a => {
-          const valBRL = (Number(a.priceBRL) || 0) * (Number(a.qty) || 0);
-          const curPct = totalBRL > 0 ? (valBRL / totalBRL) * 100 : 0;
-          const varPct = a.basePriceBRL > 0 ? ((a.priceBRL - a.basePriceBRL) / a.basePriceBRL) * 100 : 0;
-          return `
-            <div onclick="openAssetEditModal('${a.id}')" class="glass-card p-4 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition-transform">
+      const container = document.getElementById("assetsListContainer");
+      if (!container) return;
+      container.innerHTML = (state.assets || []).map(a => {
+        const positionBRL = (Number(a.priceBRL) || 0) * (Number(a.qty) || 0);
+        const pct = totalBRL > 0 ? Math.ceil((positionBRL / totalBRL) * 100) : 0;
+        const isOpen = expandedAssetId === a.id;
+        return `
+          <div onclick="toggleAssetExpand('${a.id}')" class="glass-card p-4 cursor-pointer transition-all">
+            <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
-                <span class="w-10 h-10 rounded-2xl bg-[#F4F5F7] flex items-center justify-center text-lg shrink-0">${a.icon}</span>
+                <span class="w-10 h-10 rounded-2xl bg-[#F4F5F7] flex items-center justify-center text-lg shrink-0">${a.icon || "📈"}</span>
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5">
                     <span class="font-display font-extrabold text-sm text-[#111214]">${a.ticker}</span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${curPct.toFixed(1)}%</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${pct}%</span>
                   </div>
-                  <div class="text-[11px] text-zinc-500 truncate">${a.name}</div>
+                  <div class="text-[11px] font-medium text-zinc-400 truncate">${a.name}</div>
                 </div>
               </div>
-              <div class="text-right shrink-0 tabular-nums">
-                <div class="font-display font-extrabold text-sm text-[#111214]">${formatCurrency(valBRL)}</div>
-                <div class="text-[11px] font-bold ${varPct >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${varPct >= 0 ? '+' : ''}${varPct.toFixed(1)}%</div>
+              <div class="text-right shrink-0">
+                <div class="font-display font-extrabold text-sm text-[#111214] tabular-nums">${formatCurrency(positionBRL)}</div>
+                <div class="text-[10px] font-bold text-zinc-400">Alvo ${a.targetPct || 0}%</div>
               </div>
             </div>
-          `;
-        }).join("");
-      }
+            ${isOpen ? `
+              <div class="mt-3 pt-3 border-t border-zinc-100 flex items-center justify-between text-xs tabular-nums">
+                <div class="text-zinc-500">
+                  <span>Cotas: <strong class="text-[#111214]">${Math.ceil(Number(a.qty) || 0).toLocaleString("pt-BR", { maximumFractionDigits: 0 })}</strong></span>
+                  <span class="mx-1.5">•</span>
+                  <span>Preço: <strong class="text-[#111214]">${formatCurrency(a.priceBRL)}</strong></span>
+                </div>
+                <button type="button" onclick="event.stopPropagation(); openAssetEditModal('${a.id}')" class="px-3.5 py-1.5 rounded-full bg-[#111214] text-white font-bold text-[11px]">
+                  Editar
+                </button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
     }
 
-    function openAssetEditModal(id) {
-      const a = state.assets.find(x => x.id === id);
+    function openAssetEditModal(assetId) {
+      const a = (state.assets || []).find(x => x.id === assetId);
       if (!a) return;
-      editingAssetId = id;
-      document.getElementById("editAssetIcon").textContent = a.icon;
+      editingAssetId = a.id;
+      document.getElementById("editAssetIcon").textContent = a.icon || "📈";
       document.getElementById("editAssetTicker").textContent = a.ticker;
-      document.getElementById("editAssetJurBadge").textContent = a.jurisdiction;
+      document.getElementById("editAssetJurBadge").textContent = a.jurisdiction || "Brasil";
       selectAssetEditField("price");
       document.getElementById("assetEditModal").classList.remove("hidden");
     }
 
     function selectAssetEditField(field) {
       assetEditField = field;
-      const a = state.assets.find(x => x.id === editingAssetId);
+      const a = (state.assets || []).find(x => x.id === editingAssetId);
       if (!a) return;
-
       ["price", "basePrice", "qty"].forEach(f => {
         const btn = document.getElementById("fieldBtn-" + f);
         if (btn) {
@@ -1947,22 +2183,18 @@
             : "w-full py-2.5 px-3.5 rounded-xl text-zinc-500 hover:text-zinc-900 text-left transition-all";
         }
       });
-
-      if (field === "price") {
-        assetInputDigits = String(Math.round((Number(a.priceBRL) || 0) * 100));
-        document.getElementById("editAssetFieldLabel").textContent = "Preço Atualizado";
-      } else if (field === "basePrice") {
-        assetInputDigits = String(Math.round((Number(a.basePriceBRL) || 0) * 100));
-        document.getElementById("editAssetFieldLabel").textContent = "Último Registro";
-      } else {
-        assetInputDigits = String(Math.round((Number(a.qty) || 0) * 10000));
-        document.getElementById("editAssetFieldLabel").textContent = "Cotas";
-      }
+      const labelMap = { price: "Preço Atualizado", basePrice: "Último Registro", qty: "Cotas" };
+      document.getElementById("editAssetFieldLabel").textContent = labelMap[field];
+      document.getElementById("editAssetPrefix").classList.toggle("hidden", field === "qty");
+      if (field === "price") assetInputDigits = String(Math.round((Number(a.priceBRL) || 0) * 100));
+      if (field === "basePrice") assetInputDigits = String(Math.round((Number(a.basePriceBRL) || 0) * 100));
+      if (field === "qty") assetInputDigits = String(Math.round((Number(a.qty) || 0) * 10000));
       updateAssetEditPreview();
     }
 
-    function pressAssetKey(k) {
-      assetInputDigits = (assetInputDigits + k).replace(/^0+(?=\d)/, "").slice(0, 12);
+    function pressAssetKey(d) {
+      assetInputDigits = (assetInputDigits === "0" ? "" : assetInputDigits) + d;
+      if (assetInputDigits.length > 11) assetInputDigits = assetInputDigits.slice(0, 11);
       updateAssetEditPreview();
     }
 
@@ -1972,95 +2204,78 @@
     }
 
     function updateAssetEditPreview() {
-      const a = state.assets.find(x => x.id === editingAssetId);
+      const a = (state.assets || []).find(x => x.id === editingAssetId);
       if (!a) return;
-      const rawNum = Number(assetInputDigits || "0");
-      const pref = document.getElementById("editAssetPrefix");
-      const suff = document.getElementById("editAssetSuffix");
-      const disp = document.getElementById("editAssetValueDisplay");
-
-      let price = a.priceBRL;
-      let basePrice = a.basePriceBRL;
-      let qty = a.qty;
-
-      if (assetEditField === "price") {
-        price = rawNum / 100;
-        pref.classList.remove("hidden");
-        suff.classList.add("hidden");
-        disp.textContent = price.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      } else if (assetEditField === "basePrice") {
-        basePrice = rawNum / 100;
-        pref.classList.remove("hidden");
-        suff.classList.add("hidden");
-        disp.textContent = basePrice.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const raw = Number(assetInputDigits || 0);
+      let price = Number(a.priceBRL) || 0;
+      let qty = Number(a.qty) || 0;
+      if (assetEditField === "qty") {
+        qty = raw / 10000;
+        document.getElementById("editAssetValueDisplay").textContent = Math.ceil(qty).toLocaleString("pt-BR", { maximumFractionDigits: 0 });
       } else {
-        qty = rawNum / 10000;
-        pref.classList.add("hidden");
-        suff.classList.add("hidden");
-        disp.textContent = qty.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 4 });
+        const val = raw / 100;
+        if (assetEditField === "price") price = val;
+        document.getElementById("editAssetValueDisplay").textContent = Math.ceil(val).toLocaleString("pt-BR", { maximumFractionDigits: 0 });
       }
-
-      const totalVal = price * qty;
-      document.getElementById("editAssetSummarySub").textContent =
-        `Saldo: R$ ${totalVal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} • ${qty.toLocaleString("pt-BR", { maximumFractionDigits: 4 })} cotas`;
+      document.getElementById("editAssetSummarySub").textContent = `Saldo: ${formatCurrency(price * qty)} • ${Math.ceil(qty).toLocaleString("pt-BR", { maximumFractionDigits: 0 })} cotas`;
     }
 
     function saveAssetEdits() {
-      const idx = state.assets.findIndex(x => x.id === editingAssetId);
-      if (idx < 0) return;
-      const rawNum = Number(assetInputDigits || "0");
-      if (assetEditField === "price") state.assets[idx].priceBRL = rawNum / 100;
-      else if (assetEditField === "basePrice") state.assets[idx].basePriceBRL = rawNum / 100;
-      else if (assetEditField === "qty") state.assets[idx].qty = rawNum / 10000;
-
+      const raw = Number(assetInputDigits || 0);
+      state.assets = state.assets.map(a => {
+        if (a.id !== editingAssetId) return a;
+        if (assetEditField === "price") return { ...a, priceBRL: raw / 100 };
+        if (assetEditField === "basePrice") return { ...a, basePriceBRL: raw / 100 };
+        if (assetEditField === "qty") return { ...a, qty: raw / 10000 };
+        return a;
+      });
       saveState();
       closeModal("assetEditModal");
       renderAll();
+      showToast("Ativo atualizado");
     }
 
+    // =========================================================================
+    // TAB 4: AGENDA SEMANAL (ACORDEÃO EXCLUSIVO POR DIA)
+    // =========================================================================
     function toggleAgendaDay(dayId) {
-      if (state.expandedDays.includes(dayId)) {
-        state.expandedDays = state.expandedDays.filter(d => d !== dayId);
-      } else {
-        state.expandedDays.push(dayId);
-      }
+      const isOpen = (state.expandedDays || []).includes(dayId);
+      state.expandedDays = isOpen ? [] : [dayId];
       saveState();
       renderAgenda();
     }
 
-    function openAgendaModal(dayId, dayLabel) {
+    function openAgendaModal(dayId) {
       activeAgendaDayId = dayId;
-      document.getElementById("agendaModalDayBadge").textContent = dayLabel;
-      document.getElementById("agendaStartTimeInput").value = "09:00";
-      document.getElementById("agendaEndTimeInput").value = "10:00";
+      const dayObj = AGENDA_DAYS.find(d => d.id === dayId);
+      document.getElementById("agendaModalDayBadge").textContent = dayObj ? dayObj.label : dayId;
       document.getElementById("agendaTitleInput").value = "";
       document.getElementById("agendaModal").classList.remove("hidden");
     }
 
     function saveAgendaTask() {
-      const start = document.getElementById("agendaStartTimeInput").value || "09:00";
-      const end = document.getElementById("agendaEndTimeInput").value || "10:00";
-      const title = (document.getElementById("agendaTitleInput").value || "").trim();
+      const start = document.getElementById("agendaStartTimeInput")?.value || "09:00";
+      const end = document.getElementById("agendaEndTimeInput")?.value || "10:00";
+      const title = (document.getElementById("agendaTitleInput")?.value || "").trim();
       if (!title) return;
-      if (!state.agenda[activeAgendaDayId]) state.agenda[activeAgendaDayId] = [];
-      state.agenda[activeAgendaDayId].push({ id: "ag_" + Date.now(), start, end, title, done: false });
-      state.agenda[activeAgendaDayId].sort((a, b) => a.start.localeCompare(b.start));
-      if (!state.expandedDays.includes(activeAgendaDayId)) state.expandedDays.push(activeAgendaDayId);
+      if (!Array.isArray(state.agenda[activeAgendaDayId])) state.agenda[activeAgendaDayId] = [];
+      state.agenda[activeAgendaDayId].push({ id: "task_" + Date.now(), start, end, title, done: false });
+      state.agenda[activeAgendaDayId].sort((a, b) => (a.start || "").localeCompare(b.start || ""));
+      state.expandedDays = [activeAgendaDayId];
       saveState();
       closeModal("agendaModal");
       renderAgenda();
+      showToast("Compromisso adicionado");
     }
 
     function toggleAgendaTaskDone(dayId, taskId) {
-      const tasks = state.agenda[dayId] || [];
-      const t = tasks.find(x => x.id === taskId);
-      if (t) t.done = !t.done;
+      state.agenda[dayId] = (state.agenda[dayId] || []).map(t => t.id === taskId ? { ...t, done: !t.done } : t);
       saveState();
       renderAgenda();
     }
 
     function deleteAgendaTask(dayId, taskId) {
-      state.agenda[dayId] = (state.agenda[dayId] || []).filter(x => x.id !== taskId);
+      state.agenda[dayId] = (state.agenda[dayId] || []).filter(t => t.id !== taskId);
       saveState();
       renderAgenda();
     }
@@ -2068,32 +2283,37 @@
     function renderAgenda() {
       const container = document.getElementById("agendaDaysContainer");
       if (!container) return;
-      container.innerHTML = AGENDA_DAYS.map(d => {
-        const tasks = state.agenda[d.id] || [];
-        const expanded = state.expandedDays.includes(d.id);
+      container.innerHTML = AGENDA_DAYS.map(day => {
+        const tasks = state.agenda?.[day.id] || [];
+        const isOpen = (state.expandedDays || []).includes(day.id);
         return `
-          <div class="glass-card overflow-hidden">
-            <div onclick="toggleAgendaDay('${d.id}')" class="p-4 flex items-center justify-between cursor-pointer">
+          <div onclick="toggleAgendaDay('${day.id}')" class="glass-card p-4 cursor-pointer transition-all">
+            <div class="flex items-center justify-between">
               <div class="flex items-center gap-2.5">
-                <span class="font-display font-extrabold text-sm text-[#111214]">${d.label}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-500">${tasks.length}</span>
+                <span class="font-display font-extrabold text-sm text-[#111214]">${day.label}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${tasks.length}</span>
               </div>
-              <button type="button" onclick="event.stopPropagation(); openAgendaModal('${d.id}', '${d.label}')" class="px-3 py-1 rounded-full bg-[#111214] text-white text-[11px] font-bold">+ Adicionar</button>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="event.stopPropagation(); openAgendaModal('${day.id}')" class="px-3 py-1 rounded-full bg-[#111214] text-white text-[10px] font-bold">+ Tarefa</button>
+                <span class="text-[10px] text-zinc-400">${isOpen ? "▲" : "▼"}</span>
+              </div>
             </div>
-            ${expanded ? `
-              <div class="px-4 pb-4 space-y-2 border-t border-zinc-100 pt-3">
-                ${tasks.length === 0 ? `<p class="text-xs text-zinc-400">Nenhum compromisso agendado.</p>` : tasks.map(t => `
-                  <div class="flex items-center justify-between gap-2 bg-[#F4F5F7] px-3 py-2.5 rounded-2xl">
-                    <button type="button" onclick="toggleAgendaTaskDone('${d.id}', '${t.id}')" class="flex items-center gap-2.5 text-left min-w-0 flex-1">
-                      <span class="w-4 h-4 rounded-full border flex items-center justify-center text-[10px] shrink-0 ${t.done ? 'bg-[#111214] border-[#111214] text-white' : 'border-zinc-400'}">${t.done ? '✓' : ''}</span>
-                      <div class="min-w-0">
-                        <div class="text-[10px] font-bold text-zinc-500 tabular-nums">${t.start} – ${t.end}</div>
-                        <div class="text-xs font-bold truncate ${t.done ? 'line-through text-zinc-400' : 'text-[#111214]'}">${t.title}</div>
+            ${isOpen ? `
+              <div class="mt-3 pt-3 border-t border-zinc-100 space-y-2">
+                ${tasks.length === 0
+                  ? `<p class="text-xs text-zinc-400 text-center py-2">Dia livre</p>`
+                  : tasks.map(t => `
+                    <div onclick="event.stopPropagation(); toggleAgendaTaskDone('${day.id}', '${t.id}')" class="bg-[#F4F5F7] rounded-2xl p-3 flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-5 h-5 rounded-full border ${t.done ? "bg-[#111214] border-[#111214] text-white" : "border-zinc-300 bg-white"} flex items-center justify-center text-[10px] shrink-0">${t.done ? "✓" : ""}</span>
+                        <div class="min-w-0">
+                          <div class="text-xs font-bold ${t.done ? "line-through text-zinc-400" : "text-[#111214]"} truncate">${t.title}</div>
+                          <div class="text-[10px] font-semibold text-zinc-500 tabular-nums">${t.start} – ${t.end}</div>
+                        </div>
                       </div>
-                    </button>
-                    <button type="button" onclick="deleteAgendaTask('${d.id}', '${t.id}')" class="text-zinc-400 hover:text-rose-600 text-xs font-bold px-1.5">✕</button>
-                  </div>
-                `).join("")}
+                      <button type="button" onclick="event.stopPropagation(); deleteAgendaTask('${day.id}', '${t.id}')" class="text-xs text-zinc-400 hover:text-rose-600 px-2">✕</button>
+                    </div>
+                  `).join("")}
               </div>
             ` : ""}
           </div>
@@ -2101,12 +2321,62 @@
       }).join("");
     }
 
-    function openAccountModal(id) {
-      editingAccountId = id || null;
-      const acc = id ? state.cashflow.accounts.find(a => a.id === id) : null;
+    // =========================================================================
+    // TAB 5: FLUXO DE CAIXA (CONTAS & PENDÊNCIAS)
+    // =========================================================================
+    function renderCashflow() {
+      const accounts = state.cashflow?.accounts || [];
+      const pendings = state.cashflow?.pendings || [];
+      const totalBRL = accounts.reduce((s, a) => s + (Number(a.balanceBRL) || 0), 0);
+
+      const totEl = document.getElementById("cashflowTotalBalance");
+      if (totEl) totEl.textContent = formatCurrency(totalBRL);
+
+      const accList = document.getElementById("cashflowAccountsList");
+      if (accList) {
+        accList.innerHTML = accounts.map(acc => `
+          <div onclick="openAccountModal('${acc.id}')" class="glass-card p-4 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition-transform">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-sm text-[#111214] truncate">${acc.name}</span>
+                ${acc.tag ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${acc.tag}</span>` : ""}
+              </div>
+              <span class="text-[10px] font-medium text-zinc-400">toque para movimentar</span>
+            </div>
+            <div class="font-display font-extrabold text-sm text-[#111214] tabular-nums shrink-0">
+              ${formatCurrency(acc.balanceBRL)}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const pendList = document.getElementById("cashflowPendingsList");
+      if (pendList) {
+        pendList.innerHTML = pendings.length === 0
+          ? `<div class="glass-card p-4 text-center text-xs text-zinc-400">Nenhuma pendência cadastrada</div>`
+          : pendings.map(p => `
+            <div onclick="openPendingModal('${p.id}')" class="glass-card p-4 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition-transform">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-display font-extrabold text-sm text-[#111214] truncate">${p.name}</span>
+                  ${p.tag ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${p.tag}</span>` : ""}
+                </div>
+                <span class="text-[10px] font-semibold text-zinc-400 tabular-nums">Vencimento: ${p.dueDate || "—"}</span>
+              </div>
+              <div class="font-display font-extrabold text-sm text-rose-600 tabular-nums shrink-0">
+                ${formatCurrency(p.amountBRL)}
+              </div>
+            </div>
+          `).join("");
+      }
+    }
+
+    function openAccountModal(accId) {
+      editingAccountId = accId || null;
+      const acc = (state.cashflow?.accounts || []).find(a => a.id === accId);
       document.getElementById("accountModalTitle").textContent = acc ? "Movimentar / Editar Conta" : "Nova Conta";
       document.getElementById("accNameInput").value = acc ? acc.name : "";
-      document.getElementById("accTagInput").value = acc ? acc.tag : "PF";
+      document.getElementById("accTagInput").value = acc ? (acc.tag || "") : "PF";
       document.getElementById("accAmountInput").value = acc ? acc.balanceBRL : "";
       document.getElementById("deleteAccountBtn").classList.toggle("hidden", !acc);
       setAccountOperation("set");
@@ -2124,43 +2394,29 @@
         }
       });
       const lbl = document.getElementById("accAmountLabel");
-      if (lbl) {
-        lbl.textContent = op === "add" ? "Valor a Somar (R$)" : op === "sub" ? "Valor a Subtrair (R$)" : "Saldo Atual (R$)";
-      }
-      if (op !== "set") {
-        document.getElementById("accAmountInput").value = "";
-      }
-    }
-
-    function quickAdjustAccount(id, delta) {
-      const acc = state.cashflow.accounts.find(a => a.id === id);
-      if (!acc) return;
-      acc.balanceBRL = Number(acc.balanceBRL || 0) + delta;
-      saveState();
-      renderCashflow();
+      if (lbl) lbl.textContent = op === "set" ? "Saldo Atual (R$)" : (op === "add" ? "Valor a Somar (R$)" : "Valor a Subtrair (R$)");
     }
 
     function saveAccount() {
-      const name = (document.getElementById("accNameInput").value || "").trim() || "Conta";
-      const tag = (document.getElementById("accTagInput").value || "").trim() || "PF";
-      const inputVal = parseFloat(document.getElementById("accAmountInput").value) || 0;
+      const name = (document.getElementById("accNameInput")?.value || "").trim() || "Conta";
+      const tag = (document.getElementById("accTagInput")?.value || "").trim();
+      const val = parseFloat(document.getElementById("accAmountInput")?.value) || 0;
 
       if (editingAccountId) {
-        const idx = state.cashflow.accounts.findIndex(a => a.id === editingAccountId);
-        if (idx >= 0) {
-          let bal = Number(state.cashflow.accounts[idx].balanceBRL) || 0;
-          if (accountOp === "add") bal += inputVal;
-          else if (accountOp === "sub") bal -= inputVal;
-          else bal = inputVal;
-          state.cashflow.accounts[idx] = { ...state.cashflow.accounts[idx], name, tag, balanceBRL: bal };
-        }
+        state.cashflow.accounts = state.cashflow.accounts.map(a => {
+          if (a.id !== editingAccountId) return a;
+          let nextBal = val;
+          if (accountOp === "add") nextBal = (Number(a.balanceBRL) || 0) + val;
+          if (accountOp === "sub") nextBal = Math.max(0, (Number(a.balanceBRL) || 0) - val);
+          return { ...a, name, tag, balanceBRL: nextBal };
+        });
       } else {
-        const bal = accountOp === "sub" ? -inputVal : inputVal;
-        state.cashflow.accounts.push({ id: "acc_" + Date.now(), name, tag, balanceBRL: bal });
+        state.cashflow.accounts.push({ id: "acc_" + Date.now(), name, tag, balanceBRL: val });
       }
       saveState();
       closeModal("accountModal");
-      renderCashflow();
+      renderAll();
+      showToast("Conta atualizada");
     }
 
     function deleteAccount() {
@@ -2168,36 +2424,37 @@
       state.cashflow.accounts = state.cashflow.accounts.filter(a => a.id !== editingAccountId);
       saveState();
       closeModal("accountModal");
-      renderCashflow();
+      renderAll();
+      showToast("Conta removida");
     }
 
-    function openPendingModal(id) {
-      editingPendingId = id || null;
-      const pend = id ? state.cashflow.pendings.find(p => p.id === id) : null;
-      document.getElementById("pendingModalTitle").textContent = pend ? "Editar Pendência" : "Nova Pendência";
-      document.getElementById("pendNameInput").value = pend ? pend.name : "";
-      document.getElementById("pendTagInput").value = pend ? pend.tag : "PF";
-      document.getElementById("pendAmountInput").value = pend ? pend.amountBRL : "";
-      document.getElementById("pendDateInput").value = pend && pend.dueDate ? pend.dueDate : new Date().toISOString().slice(0, 10);
-      document.getElementById("deletePendingBtn").classList.toggle("hidden", !pend);
+    function openPendingModal(pendId) {
+      editingPendingId = pendId || null;
+      const p = (state.cashflow?.pendings || []).find(x => x.id === pendId);
+      document.getElementById("pendingModalTitle").textContent = p ? "Editar Pendência" : "Nova Pendência";
+      document.getElementById("pendNameInput").value = p ? p.name : "";
+      document.getElementById("pendTagInput").value = p ? (p.tag || "") : "PF";
+      document.getElementById("pendAmountInput").value = p ? p.amountBRL : "";
+      document.getElementById("pendDateInput").value = p ? (p.dueDate || "") : new Date().toISOString().slice(0, 10);
+      document.getElementById("deletePendingBtn").classList.toggle("hidden", !p);
       document.getElementById("pendingModal").classList.remove("hidden");
     }
 
     function savePending() {
-      const name = (document.getElementById("pendNameInput").value || "").trim() || "Pendência";
-      const tag = (document.getElementById("pendTagInput").value || "").trim() || "PF";
-      const amountBRL = parseFloat(document.getElementById("pendAmountInput").value) || 0;
-      const dueDate = document.getElementById("pendDateInput").value || new Date().toISOString().slice(0, 10);
+      const name = (document.getElementById("pendNameInput")?.value || "").trim() || "Pendência";
+      const tag = (document.getElementById("pendTagInput")?.value || "").trim();
+      const amountBRL = parseFloat(document.getElementById("pendAmountInput")?.value) || 0;
+      const dueDate = document.getElementById("pendDateInput")?.value || "";
 
       if (editingPendingId) {
-        const idx = state.cashflow.pendings.findIndex(p => p.id === editingPendingId);
-        if (idx >= 0) state.cashflow.pendings[idx] = { ...state.cashflow.pendings[idx], name, tag, amountBRL, dueDate };
+        state.cashflow.pendings = state.cashflow.pendings.map(p => p.id === editingPendingId ? { ...p, name, tag, amountBRL, dueDate } : p);
       } else {
         state.cashflow.pendings.push({ id: "pend_" + Date.now(), name, tag, amountBRL, dueDate });
       }
       saveState();
       closeModal("pendingModal");
-      renderCashflow();
+      renderAll();
+      showToast("Pendência salva");
     }
 
     function deletePending() {
@@ -2205,75 +2462,13 @@
       state.cashflow.pendings = state.cashflow.pendings.filter(p => p.id !== editingPendingId);
       saveState();
       closeModal("pendingModal");
-      renderCashflow();
-    }
-
-    function formatDateBR(iso) {
-      if (!iso || !iso.includes("-")) return "";
-      const [y, m, d] = iso.split("-");
-      return `${d}/${m}/${y}`;
-    }
-
-    function renderCashflow() {
-      const totalAccounts = state.cashflow.accounts.reduce((acc, a) => acc + (Number(a.balanceBRL) || 0), 0);
-      const totEl = document.getElementById("cashflowTotalBalance");
-      if (totEl) totEl.textContent = formatCurrency(totalAccounts);
-
-      const accList = document.getElementById("cashflowAccountsList");
-      if (accList) {
-        accList.innerHTML = state.cashflow.accounts.map(acc => `
-          <div onclick="openAccountModal('${acc.id}')" class="glass-card p-4 flex items-center justify-between gap-2.5 cursor-pointer">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="font-display font-extrabold text-sm text-[#111214] truncate">${acc.name}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${acc.tag}</span>
-              </div>
-              <div class="font-display font-extrabold text-base text-[#111214] tabular-nums mt-0.5">${formatCurrency(acc.balanceBRL)}</div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
-              <button type="button" onclick="quickAdjustAccount('${acc.id}', -100)" class="w-8 h-8 rounded-full bg-[#F4F5F7] font-extrabold text-sm text-[#111214] active:scale-90">−</button>
-              <button type="button" onclick="quickAdjustAccount('${acc.id}', 100)" class="w-8 h-8 rounded-full bg-[#111214] font-extrabold text-sm text-white active:scale-90">+</button>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      const sortedPendings = [...state.cashflow.pendings].sort((a, b) => (a.dueDate || "9999-12-31").localeCompare(b.dueDate || "9999-12-31"));
-      const pendList = document.getElementById("cashflowPendingsList");
-      if (pendList) {
-        pendList.innerHTML = sortedPendings.map(p => `
-          <div onclick="openPendingModal('${p.id}')" class="glass-card p-4 flex items-center justify-between gap-3 cursor-pointer">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="font-display font-extrabold text-sm text-[#111214] truncate">${p.name}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${p.tag}</span>
-              </div>
-              <div class="text-[11px] font-semibold text-zinc-500 mt-0.5 tabular-nums">Vencimento: ${formatDateBR(p.dueDate)}</div>
-            </div>
-            <div class="font-display font-extrabold text-sm text-rose-600 tabular-nums shrink-0">
-              ${formatCurrency(p.amountBRL)}
-            </div>
-          </div>
-        `).join("");
-      }
-    }
-
-    function renderTopBar() {
-      const pill = document.getElementById("currencyPillLabel");
-      if (pill) pill.textContent = state.currency;
-      ["BRL", "USD", "SATS"].forEach(c => {
-        const chk = document.getElementById("check-" + c);
-        if (chk) chk.classList.toggle("hidden", state.currency !== c);
-      });
-      const sub = document.getElementById("headerRateSub");
-      if (sub) {
-        const usdStr = state.rates.usdToBrl.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        sub.textContent = `USD R$ ${usdStr}`;
-      }
+      renderAll();
+      showToast("Pendência removida");
     }
 
     function renderAll() {
-      renderTopBar();
+      renderProfileHeader();
+      renderHeaderCurrency();
       renderHome();
       renderBrazilCost();
       renderPortfolio();
@@ -2281,25 +2476,26 @@
       renderCashflow();
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      requestPersistentStorage();
+    window.addEventListener("click", function (e) {
+      const dd = document.getElementById("currencyDropdown");
+      const btn = document.getElementById("currencyPillBtn");
+      if (dd && !dd.classList.contains("hidden") && !dd.contains(e.target) && btn && !btn.contains(e.target)) {
+        dd.classList.add("hidden");
+      }
+    });
+
+    window.onload = function () {
       loadState();
+      requestPersistentStorage();
       const bd = document.getElementById("inputBirthDate");
       if (bd) bd.value = state.life.birthDate;
       const ry = document.getElementById("inputRetirementYear");
       if (ry) ry.value = state.life.retirementYear;
       setLifeExpectancy(state.life.expectancyAge || 100);
+      setChartType(state.chartType || "bar");
       switchTab(state.activeTab || "home");
-    });
-
-    // Registro seguro do Service Worker para modo PWA instalável e offline
-    window.addEventListener("load", () => {
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./sw.js").catch(() => {
-          // Ignora silenciosamente em ambientes de preview sem HTTPS dedicado
-        });
-      }
-    });
+      fetchLiveExchangeRates();
+    };
   </script>
 </body>
 </html>
