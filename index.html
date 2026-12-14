@@ -226,28 +226,30 @@
           </div>
         </div>
 
-        <!-- Bento Row 2: Custo Diário & Dias Restantes -->
-        <div class="relative z-10 grid grid-cols-2 gap-2.5 tabular-nums">
-          <div onclick="switchTab('brazilcost')" class="glass-card p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Custo Diário</span>
-            <div id="homeDailyCostValue" class="font-display font-extrabold text-xl text-[#111214] tracking-tight truncate">
-              R$ 138
+        <!-- Bento Row 1B: Agenda ao Vivo ("Agora") -->
+        <div class="relative z-10 tabular-nums">
+          <div onclick="switchTab('agenda')" class="glass-card p-3.5 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition-transform">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-2xl bg-[#111214] text-white flex items-center justify-center shrink-0">
+                <span id="liveAgendaDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span id="liveAgendaBadge" class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">Agora</span>
+                  <span id="liveAgendaTimeRange" class="text-[10px] font-bold text-zinc-400"></span>
+                </div>
+                <div id="liveAgendaTitle" class="font-display font-extrabold text-sm text-[#111214] truncate mt-0.5">
+                  Livre no momento
+                </div>
+              </div>
             </div>
-            <span class="text-[10px] font-medium text-zinc-400 mt-1 leading-tight">de faturamento diário</span>
-          </div>
-
-          <div onclick="document.getElementById('lifeConfigDrawer').classList.toggle('hidden')" class="glass-card p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Dias Restantes</span>
-            <div id="lifeDaysRemaining" class="font-display font-extrabold text-2xl text-[#111214] leading-none">
-              25.140
-            </div>
-            <span id="lifePctLived" class="text-[10px] font-bold text-zinc-400 mt-1.5">31% vivido</span>
+            <span class="text-[11px] font-bold text-zinc-400 shrink-0">agenda →</span>
           </div>
         </div>
 
-        <!-- Bento Row 3: Trajetória & Aposentadoria -->
+        <!-- Bento Row 2: Trajetória & Dias Restantes -->
         <div class="relative z-10 grid grid-cols-2 gap-2.5 tabular-nums">
-          <div onclick="document.getElementById('lifeConfigDrawer').classList.toggle('hidden')" class="glass-card p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
+          <div onclick="openProfileModal()" class="glass-card p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
             <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Trajetória</span>
             <div id="lifeDaysLived" class="font-display font-extrabold text-2xl text-[#111214] leading-none">
               11.385
@@ -255,17 +257,67 @@
             <span class="text-[10px] font-medium text-zinc-400 mt-1.5">dias vividos</span>
           </div>
 
-          <div onclick="document.getElementById('lifeConfigDrawer').classList.toggle('hidden')" class="glass-card p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Aposentadoria</span>
-            <div id="retireYearsRemaining" class="font-display font-extrabold text-2xl text-[#111214] leading-none">
-              14 anos
+          <div onclick="openProfileModal()" class="glass-card p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Dias Restantes</span>
+            <div id="lifeDaysRemaining" class="font-display font-extrabold text-2xl text-[#111214] leading-none">
+              25.140
             </div>
-            <span class="text-[10px] font-medium text-zinc-400 mt-1.5">horizonte alvo</span>
+            <span id="lifePctLived" class="text-[10px] font-bold text-zinc-400 mt-1.5">31% vivido</span>
+          </div>
+        </div>
+        <!-- Bento Row 3: Custo Diário & Saldo em Contas -->
+        <div class="relative z-10 grid grid-cols-2 gap-2.5 tabular-nums">
+          <div onclick="switchTab('brazilcost')" class="glass-card p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Custo Diário</span>
+            <div id="homeDailyCostValue" class="font-display font-extrabold text-xl text-[#111214] tracking-tight truncate">
+              R$ 138
+            </div>
+          </div>
+
+          <div onclick="switchTab('cashflow')" class="glass-card rounded-3xl p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Saldo em Contas</span>
+            <div id="homeCashBalanceValue" class="font-display font-extrabold text-xl text-[#111214] tracking-tight truncate">
+              R$ 9.650
+            </div>
+            <span id="homeCashNetSub" class="text-[10px] font-medium text-zinc-400 mt-1.5">líquido: R$ 8.200</span>
           </div>
         </div>
 
-        <!-- Bento Row 4: Final Placa & Peso Atual -->
+        <!-- Bento Row 3B: Pendências Financeiras (Banner Horizontal) -->
+        <div class="relative z-10 tabular-nums">
+          <div onclick="switchTab('cashflow')" class="glass-card p-3.5 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition-transform">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-2xl bg-[#111214] text-white flex items-center justify-center shrink-0">
+                <span id="livePendingsDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">Pendências</span>
+                  <span id="homePendingsDateBadge" class="text-[10px] font-bold text-zinc-400">15/12</span>
+                </div>
+                <div id="homePendingsNextSub" class="font-display font-extrabold text-sm text-[#111214] truncate mt-0.5">
+                  Cartão & Parcelamentos
+                </div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div id="homePendingsTotalVal" class="font-display font-extrabold text-sm text-[#111214]">
+                R$ 1.450
+              </div>
+              <span class="text-[10px] font-bold text-zinc-400 block">caixa →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Row 4: Runway & Final Placa -->
         <div class="relative z-10 grid grid-cols-2 gap-2.5 tabular-nums">
+          <div onclick="switchTab('cashflow')" class="glass-card rounded-3xl p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Runway</span>
+            <div id="homeRunwayCashDays" class="font-display font-extrabold text-2xl text-[#111214] leading-none">
+              815 dias
+            </div>
+          </div>
+
           <div onclick="document.getElementById('inputCarPlateDigit').focus()" class="glass-card p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
             <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Final Placa</span>
             <input
@@ -278,22 +330,6 @@
               class="w-16 bg-transparent text-center font-display font-extrabold text-2xl text-[#111214] placeholder-zinc-400 leading-none focus:outline-none tabular-nums"
             />
             <span id="carRodizioDayLabel" class="text-[10px] font-bold text-zinc-500 mt-1.5">Rodízio: Sexta</span>
-          </div>
-
-          <div onclick="document.getElementById('inputBodyWeight').focus()" class="glass-card rounded-3xl p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Peso Atual</span>
-            <div class="flex items-baseline justify-center gap-1">
-              <input
-                id="inputBodyWeight"
-                type="text"
-                inputmode="numeric"
-                placeholder="80"
-                oninput="onBodyMetricsChange()"
-                class="w-14 bg-transparent text-center font-display font-extrabold text-2xl text-[#111214] placeholder-zinc-400 leading-none focus:outline-none tabular-nums"
-              />
-              <span class="text-xs font-extrabold text-zinc-500">kg</span>
-            </div>
-            <span class="text-[10px] font-medium text-zinc-400 mt-1.5">toque para editar</span>
           </div>
         </div>
 
@@ -324,115 +360,47 @@
           </div>
         </div>
 
-        <!-- Bento Row 6: Calorias Diárias & Saldo em Contas -->
+        <!-- Bento Row 6: Macros & Aposentadoria -->
         <div class="relative z-10 grid grid-cols-2 gap-2.5 tabular-nums">
-          <div class="glass-card rounded-3xl p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Calorias Diárias</span>
-            <div class="flex items-baseline justify-center gap-1">
-              <span id="dailyCaloriesVal" class="font-display font-extrabold text-2xl text-[#111214] leading-none tabular-nums">3.012</span>
-              <span class="text-xs font-extrabold text-zinc-500">kcal</span>
-            </div>
-            <span class="text-[10px] font-medium text-zinc-400 mt-1.5">P×4 + C×4 + G×9</span>
-          </div>
+          <div onclick="openProfileModal()" class="glass-card rounded-3xl p-3.5 flex flex-col justify-between min-h-[118px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 text-center block">Macros</span>
 
-          <div onclick="switchTab('cashflow')" class="glass-card rounded-3xl p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Saldo em Contas</span>
-            <div id="homeCashBalanceValue" class="font-display font-extrabold text-xl text-[#111214] tracking-tight truncate">
-              R$ 9.650
-            </div>
-            <span class="text-[10px] font-medium text-zinc-400 mt-1.5">fluxo de caixa →</span>
-          </div>
-        </div>
-
-        <!-- Bento Row 7: Dieta & Macros (Bloco largo ocupando toda a largura embaixo) -->
-        <div class="relative z-10 glass-card rounded-3xl p-4 space-y-3 tabular-nums">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block">Planejamento de Dieta</span>
-              <span class="text-[11px] font-semibold text-zinc-400">−13g carboidrato / semana</span>
-            </div>
-            <div class="flex items-center gap-2 bg-[#F4F5F7] px-2.5 py-1.5 rounded-full">
-              <button type="button" onclick="changeDietWeek(-1)" aria-label="Semana anterior" class="w-6 h-6 rounded-full bg-white text-xs font-extrabold text-[#111214] flex items-center justify-center shadow-2xs active:scale-90">◀</button>
-              <span id="dietWeekLabel" class="text-xs font-extrabold text-[#111214] px-1 tabular-nums">Sem 1/12</span>
-              <button type="button" onclick="changeDietWeek(1)" aria-label="Próxima semana" class="w-6 h-6 rounded-full bg-white text-xs font-extrabold text-[#111214] flex items-center justify-center shadow-2xs active:scale-90">▶</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            <div onclick="document.getElementById('inputMacroProtein').focus()" class="bg-[#F4F5F7] rounded-2xl p-3 flex flex-col items-center justify-center text-center cursor-pointer">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Proteína</span>
-              <div class="flex items-baseline justify-center gap-0.5">
-                <input
-                  id="inputMacroProtein"
-                  type="text"
-                  inputmode="numeric"
-                  placeholder="198"
-                  oninput="onBodyMetricsChange()"
-                  class="w-12 bg-transparent text-center font-display font-extrabold text-xl text-[#111214] placeholder-zinc-400 focus:outline-none tabular-nums"
-                />
-                <span class="text-xs font-bold text-zinc-500">g</span>
+            <div class="w-full divide-y divide-zinc-100 my-auto pt-1">
+              <!-- Proteína (P) -->
+              <div class="flex items-center justify-between py-1.5 px-1">
+                <span class="text-[11px] font-extrabold text-zinc-400">P</span>
+                <span id="homeMacroProteinVal" class="font-display font-extrabold text-sm text-[#111214]">176 g</span>
               </div>
-            </div>
 
-            <div onclick="document.getElementById('inputMacroCarbs').focus()" class="bg-[#111214] text-white rounded-2xl p-3 flex flex-col items-center justify-center text-center cursor-pointer">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Carboidrato</span>
-              <div class="flex items-baseline justify-center gap-0.5">
-                <input
-                  id="inputMacroCarbs"
-                  type="text"
-                  inputmode="numeric"
-                  placeholder="433"
-                  oninput="onBodyMetricsChange()"
-                  class="w-12 bg-transparent text-center font-display font-extrabold text-xl text-white placeholder-zinc-400 focus:outline-none tabular-nums"
-                />
-                <span class="text-xs font-bold text-zinc-400">g</span>
+              <!-- Carboidrato (C) -->
+              <div class="flex items-center justify-between py-1.5 px-1">
+                <span class="text-[11px] font-extrabold text-zinc-400">C</span>
+                <span id="homeMacroCarbsVal" class="font-display font-extrabold text-sm text-[#111214]">433 g</span>
               </div>
-            </div>
 
-            <div onclick="document.getElementById('inputMacroFat').focus()" class="bg-[#F4F5F7] rounded-2xl p-3 flex flex-col items-center justify-center text-center cursor-pointer">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Gordura</span>
-              <div class="flex items-baseline justify-center gap-0.5">
-                <input
-                  id="inputMacroFat"
-                  type="text"
-                  inputmode="numeric"
-                  placeholder="75"
-                  oninput="onBodyMetricsChange()"
-                  class="w-12 bg-transparent text-center font-display font-extrabold text-xl text-[#111214] placeholder-zinc-400 focus:outline-none tabular-nums"
-                />
-                <span class="text-xs font-bold text-zinc-500">g</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Life Drawer -->
-        <div id="lifeConfigDrawer" class="relative z-10 hidden glass-card p-4 space-y-3">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="bg-[#F4F5F7] p-3 rounded-2xl">
-              <span class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Data de Nascimento</span>
-              <input id="inputBirthDate" type="date" value="1995-10-10" onchange="onLifeInputChange()" class="w-full bg-transparent font-display font-extrabold text-sm text-[#111214] tabular-nums focus:outline-none mt-1" />
-            </div>
-            <div class="bg-[#F4F5F7] p-3 rounded-2xl">
-              <span class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Ano Aposentadoria</span>
-              <div class="flex items-center justify-between">
-                <button type="button" onclick="adjustLifeParam('retirementYear', -1)" class="w-7 h-7 rounded-full bg-white font-bold text-sm text-[#111214]">−</button>
-                <input id="inputRetirementYear" type="number" min="2026" max="2120" value="2040" oninput="onLifeInputChange()" class="w-14 text-center bg-transparent font-display font-extrabold text-base text-[#111214] tabular-nums focus:outline-none" />
-                <button type="button" onclick="adjustLifeParam('retirementYear', 1)" class="w-7 h-7 rounded-full bg-white font-bold text-sm text-[#111214]">+</button>
+              <!-- Gordura (G) -->
+              <div class="flex items-center justify-between py-1.5 px-1">
+                <span class="text-[11px] font-extrabold text-zinc-400">G</span>
+                <span id="homeMacroFatVal" class="font-display font-extrabold text-sm text-[#111214]">64 g</span>
               </div>
             </div>
           </div>
 
-          <div>
-            <div class="flex items-center justify-between text-[10px] font-bold uppercase text-zinc-500 mb-1.5">
-              <span>Expectativa de Vida</span>
-              <span id="expValueTag" class="font-bold text-[#111214]">100 anos (até 2095)</span>
+          <!-- Meta de Água (35 ml * peso) ao lado de Macros -->
+          <div class="glass-card rounded-3xl p-3.5 flex flex-col justify-between min-h-[118px] min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Água</span>
+              <button type="button" onclick="resetWaterToday()" title="Zerar água hoje" class="text-[10px] font-bold text-zinc-400 hover:text-[#111214]">zerar</button>
             </div>
-            <div class="grid grid-cols-4 gap-1.5">
-              <button type="button" onclick="setLifeExpectancy(85)" data-exp="85" class="exp-pill py-1.5 rounded-full text-xs font-bold bg-[#F4F5F7] text-zinc-600">85</button>
-              <button type="button" onclick="setLifeExpectancy(90)" data-exp="90" class="exp-pill py-1.5 rounded-full text-xs font-bold bg-[#F4F5F7] text-zinc-600">90</button>
-              <button type="button" onclick="setLifeExpectancy(95)" data-exp="95" class="exp-pill py-1.5 rounded-full text-xs font-bold bg-[#F4F5F7] text-zinc-600">95</button>
-              <button type="button" onclick="setLifeExpectancy(100)" data-exp="100" class="exp-pill py-1.5 rounded-full text-xs font-bold bg-[#111214] text-white">100</button>
+            <div class="text-center my-1">
+              <div id="homeWaterConsumedVal" class="font-display font-extrabold text-xl text-[#111214] leading-none">
+                0 ml
+              </div>
+              <span id="homeWaterGoalSub" class="text-[10px] font-medium text-zinc-400 mt-1 block">meta: 2.800 ml</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 pt-1">
+              <button type="button" onclick="addWaterMl(250)" class="py-1.5 rounded-full bg-[#F4F5F7] hover:bg-zinc-200 text-[10px] font-extrabold text-[#111214] active:scale-95 transition-transform">+250</button>
+              <button type="button" onclick="addWaterMl(500)" class="py-1.5 rounded-full bg-[#111214] text-[10px] font-extrabold text-white active:scale-95 transition-transform">+500</button>
             </div>
           </div>
         </div>
@@ -443,10 +411,8 @@
       <!-- =================================================================== -->
       <section id="view-brazilcost" class="hidden space-y-3.5">
         <div class="flex items-baseline justify-between pt-1">
-          <div class="flex items-baseline gap-2">
-            <h1 class="font-display font-extrabold text-[28px] tracking-tight text-[#111214]">Custo de vida</h1>
-            <span class="font-display font-bold text-lg text-zinc-400">Inflação</span>
-          </div>
+          <h1 class="font-display font-extrabold text-[28px] tracking-tight text-[#111214]">Custo de vida</h1>
+          <span class="font-display font-bold text-lg text-zinc-400">Inflação</span>
         </div>
 
         <!-- Daily Cost Hero Card -->
@@ -572,7 +538,13 @@
         </div>
 
         <!-- Asset Tickers List -->
-        <div class="space-y-2.5 mb-4" id="assetsListContainer"></div>
+        <div class="space-y-2.5 mb-4">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-bold text-[#111214]">Ativos & Investimentos</span>
+            <button type="button" onclick="openNewAssetModal()" class="px-3.5 py-1.5 rounded-full bg-[#111214] text-white font-bold text-[11px] active:scale-95 transition-transform">+ Ativo</button>
+          </div>
+          <div class="space-y-2.5" id="assetsListContainer"></div>
+        </div>
       </section>
 
       <!-- =================================================================== -->
@@ -581,7 +553,6 @@
       <section id="view-agenda" class="hidden space-y-3.5">
         <div class="flex items-baseline justify-between pt-1">
           <h1 class="font-display font-extrabold text-[28px] tracking-tight text-[#111214]">Agenda</h1>
-          <span class="text-xs font-bold text-zinc-400">Semana</span>
         </div>
 
         <div class="space-y-2.5 mb-4" id="agendaDaysContainer"></div>
@@ -631,44 +602,42 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- BOTTOM NAVIGATION DOCK (5 ABAS)                                       -->
+    <!-- BOTTOM NAVIGATION BAR (5 ABAS)                                        -->
     <!-- ===================================================================== -->
-    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[408px] z-30">
-      <div class="backdrop-blur-xl bg-white/95 border border-zinc-200/80 shadow-[0_10px_25px_rgba(17,18,20,0.1)] rounded-full px-3 py-2 flex items-center justify-around">
-        <button type="button" onclick="switchTab('home')" id="nav-home" title="Início" aria-label="Início" class="nav-btn w-11 h-11 rounded-full bg-[#111214] text-white flex items-center justify-center transition-all">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-          </svg>
-        </button>
+    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-white/90 backdrop-blur-md border border-[#E2E5EA] rounded-full px-2.5 py-2 shadow-xl flex items-center gap-1.5">
+      <button type="button" id="nav-home" onclick="switchTab('home')" title="Início" aria-label="Início" class="nav-btn w-11 h-11 rounded-full bg-[#111214] text-white flex items-center justify-center transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+      </button>
 
-        <button type="button" onclick="switchTab('brazilcost')" id="nav-brazilcost" title="Custo de vida" aria-label="Custo de vida" class="nav-btn w-11 h-11 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-          </svg>
-        </button>
+      <button type="button" id="nav-brazilcost" onclick="switchTab('brazilcost')" title="Custo de vida" aria-label="Custo de vida" class="nav-btn w-11 h-11 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+      </button>
 
-        <button type="button" onclick="switchTab('allweather')" id="nav-allweather" title="Patrimônio" aria-label="Patrimônio" class="nav-btn w-11 h-11 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-          </svg>
-        </button>
+      <button type="button" id="nav-allweather" onclick="switchTab('allweather')" title="Patrimônio" aria-label="Patrimônio" class="nav-btn w-11 h-11 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+        </svg>
+      </button>
 
-        <button type="button" onclick="switchTab('cashflow')" id="nav-cashflow" title="Fluxo de caixa" aria-label="Fluxo de caixa" class="nav-btn w-11 h-11 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-          </svg>
-        </button>
+      <button type="button" id="nav-cashflow" onclick="switchTab('cashflow')" title="Fluxo de Caixa" aria-label="Fluxo de Caixa" class="nav-btn w-11 h-11 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+        </svg>
+      </button>
 
-        <button type="button" onclick="switchTab('agenda')" id="nav-agenda" title="Agenda" aria-label="Agenda" class="nav-btn w-11 h-11 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-          </svg>
-        </button>
-      </div>
+      <button type="button" id="nav-agenda" onclick="switchTab('agenda')" title="Agenda" aria-label="Agenda" class="nav-btn w-11 h-11 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+      </button>
     </nav>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 1: ADD / EDIT COST ITEM                                         -->
+    <!-- MODAL 1: KEYPAD ITEM (CUSTO DE VIDA)                                  -->
     <!-- ===================================================================== -->
     <div id="keypadModal" class="hidden fixed inset-0 z-50 flex items-end justify-center">
       <div onclick="closeModal('keypadModal')" class="fixed inset-0 bg-zinc-950/40 backdrop-blur-xs"></div>
@@ -676,70 +645,55 @@
         <div class="w-10 h-1 bg-zinc-300 rounded-full mx-auto mb-4"></div>
 
         <div class="flex items-center justify-between mb-3">
-          <h3 id="keypadModalTitle" class="font-display font-bold text-base text-zinc-900">Novo compromisso</h3>
+          <h3 id="keypadModalTitle" class="font-display font-extrabold text-lg text-zinc-900">Novo compromisso</h3>
           <button type="button" onclick="closeModal('keypadModal')" class="w-8 h-8 rounded-full bg-zinc-100 text-zinc-600 flex items-center justify-center text-sm font-bold">✕</button>
         </div>
 
-        <div class="mb-3">
-          <input id="itemNameInput" type="text" placeholder="Ex.: Bife de Alcatra Swift 1kg, Plano de Saúde..." class="w-full px-3.5 py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-sm font-medium text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-zinc-900" />
+        <div class="space-y-2.5 mb-3">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Descrição</label>
+            <input id="itemNameInput" type="text" placeholder="Ex.: Supermercado, Academia..." class="w-full px-3.5 py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-bold text-zinc-900 focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Categoria</label>
+              <select id="itemCatSelect" class="w-full px-3 py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-bold text-zinc-900 focus:outline-none"></select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Frequência</label>
+              <select id="itemDaysSelect" onchange="updateKeypadPreview()" class="w-full px-3 py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-bold text-zinc-900 focus:outline-none">
+                <option value="1">Diário (1 dia)</option>
+                <option value="7">Semanal (7 dias)</option>
+                <option value="15">Quinzenal (15 dias)</option>
+                <option value="30" selected>Mensal (30 dias)</option>
+                <option value="365">Anual (365 dias)</option>
+              </select>
+            </div>
+          </div>
+          <input id="itemCheckDateInput" type="hidden" value="2025-10-10" />
         </div>
 
-        <div class="grid grid-cols-2 gap-1.5 bg-[#F4F5F7] border border-[#E2E5EA] p-1 rounded-2xl mb-2.5 text-xs font-bold">
-          <button type="button" id="bcPriceMode-current" onclick="setKeypadPriceMode('current')" class="py-2 px-2 rounded-xl bg-zinc-900 text-white transition-all">
-            Preço Atual
-          </button>
-          <button type="button" id="bcPriceMode-last" onclick="setKeypadPriceMode('last')" class="py-2 px-2 rounded-xl text-zinc-500 hover:text-zinc-900 transition-all">
-            Preço em 10/10/2025
-          </button>
+        <div class="grid grid-cols-2 gap-1.5 bg-[#F4F5F7] border border-[#E2E5EA] p-1 rounded-2xl mb-2.5 text-[11px] font-bold">
+          <button type="button" id="bcPriceMode-current" onclick="setKeypadPriceMode('current')" class="py-2 px-2 rounded-xl bg-zinc-900 text-white transition-all">Preço Atual</button>
+          <button type="button" id="bcPriceMode-last" onclick="setKeypadPriceMode('last')" class="py-2 px-2 rounded-xl text-zinc-500 hover:text-zinc-900 transition-all">Base 10/10/25</button>
         </div>
 
-        <div class="text-center py-2.5 bg-[#F4F5F7] rounded-2xl border border-[#E2E5EA]">
+        <div class="bg-[#F4F5F7] border border-[#E2E5EA] rounded-2xl p-3.5 text-center mb-2">
           <span id="keypadModeLabel" class="text-[10px] font-bold uppercase text-zinc-500 block">Preço Atual (Hoje)</span>
-          <div class="inline-flex items-baseline justify-center gap-1 mt-0.5">
-            <span class="text-base font-bold text-zinc-400">R$</span>
-            <span id="keypadDisplay" class="font-display font-extrabold text-4xl text-zinc-900 tabular-nums">0,00</span>
+          <div class="inline-flex items-baseline justify-center gap-1 mt-1">
+            <span class="text-sm font-bold text-zinc-400">R$</span>
+            <span id="keypadDisplay" class="font-display font-extrabold text-3xl text-zinc-900 tabular-nums">0,00</span>
           </div>
-          <p id="keypadDailyPreview" class="text-xs font-semibold text-emerald-700 mt-1 tabular-nums">
-            Impacto diário: R$ 0,00 / dia
-          </p>
-        </div>
-
-        <div class="flex flex-col gap-2.5 my-3">
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Categoria</label>
-            <select id="itemCatSelect" class="w-full px-3 py-2.5 rounded-xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none"></select>
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Frequência / Duração (Dias)</label>
-            <select id="itemDaysSelect" onchange="updateKeypadPreview()" class="w-full px-3 py-2.5 rounded-xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none">
-              <option value="1">Diário (1 dia)</option>
-              <option value="7">Semanal (7 dias)</option>
-              <option value="15">Quinzenal (15 dias)</option>
-              <option value="30" selected>Mensal (30 dias)</option>
-              <option value="61">Bimestral (61 dias)</option>
-              <option value="183">Semestral (183 dias)</option>
-              <option value="365">Anual (365 dias)</option>
-              <option value="548">18 Meses (548 dias)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Data Base de Referência</label>
-            <input id="itemCheckDateInput" type="date" class="w-full px-3 py-2.5 rounded-xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none" />
+          <div id="keypadDailyPreview" class="text-[11px] text-zinc-600 mt-1 tabular-nums">Impacto diário: R$ 0 / dia</div>
+          <div class="mt-1.5 flex items-center justify-center gap-2 text-[10px] font-bold tabular-nums">
+            <span class="text-zinc-400">Base: <strong id="itemLastPriceSummary" class="text-zinc-700">R$ 0</strong></span>
+            <span id="itemHistoryPctBadge" class="px-2 py-0.5 rounded-full bg-white text-zinc-700 border border-[#E2E5EA]">0%</span>
+            <span class="text-zinc-400">Atual: <strong id="itemCurrentPriceSummary" class="text-zinc-700">R$ 0</strong></span>
           </div>
         </div>
 
-        <div class="mb-3 p-3 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA]">
-          <div class="flex items-center justify-between text-[10px] font-bold uppercase text-zinc-500 mb-1">
-            <span>Inflação desde 10/10/2025</span>
-            <span id="itemHistoryPctBadge" class="text-zinc-900 font-extrabold">0,00%</span>
-          </div>
-          <div class="flex items-center justify-between text-xs tabular-nums text-zinc-700">
-            <span>Em 10/10/2025: <strong id="itemLastPriceSummary" class="text-zinc-900">R$ 0,00</strong></span>
-            <span>Hoje: <strong id="itemCurrentPriceSummary" class="text-zinc-900">R$ 0,00</strong></span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-1.5 my-3 text-center font-display font-bold text-xl">
+        <div class="grid grid-cols-3 gap-1.5 my-2.5 text-center font-display font-bold text-xl">
           <button type="button" onclick="pressKey('1')" class="key-btn py-2.5 rounded-2xl">1</button>
           <button type="button" onclick="pressKey('2')" class="key-btn py-2.5 rounded-2xl">2</button>
           <button type="button" onclick="pressKey('3')" class="key-btn py-2.5 rounded-2xl">3</button>
@@ -758,15 +712,15 @@
           <button type="button" id="deleteItemBtn" onclick="deleteEditingItem()" class="hidden px-4 py-3.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs">
             Excluir
           </button>
-          <button type="button" onclick="saveKeypadItem()" class="flex-1 py-3.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white font-extrabold text-sm transition-colors">
-            Salvar
+          <button type="button" onclick="saveKeypadItem()" class="flex-1 py-3.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white font-extrabold text-sm">
+            Salvar Item
           </button>
         </div>
       </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 2: EDIT ASSET (SEM SALDO EDITÁVEL)                              -->
+    <!-- MODAL 2: ADD / EDIT ASSET                                             -->
     <!-- ===================================================================== -->
     <div id="assetEditModal" class="hidden fixed inset-0 z-50 flex items-end justify-center">
       <div onclick="closeModal('assetEditModal')" class="fixed inset-0 bg-zinc-950/40 backdrop-blur-xs"></div>
@@ -775,10 +729,10 @@
 
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2.5 min-w-0">
-            <span id="editAssetIcon" class="w-9 h-9 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] flex items-center justify-center text-base shrink-0">₿</span>
+            <span id="editAssetIcon" class="w-9 h-9 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] flex items-center justify-center text-base shrink-0">📈</span>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <h3 id="editAssetTicker" class="font-display font-extrabold text-base text-zinc-900">BTCBRL</h3>
+                <h3 id="editAssetTicker" class="font-display font-extrabold text-base text-zinc-900">Novo Ativo</h3>
                 <span id="editAssetJurBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Brasil</span>
               </div>
             </div>
@@ -786,15 +740,57 @@
           <button type="button" onclick="closeModal('assetEditModal')" class="w-8 h-8 rounded-full bg-zinc-100 text-zinc-600 flex items-center justify-center text-sm font-bold shrink-0">✕</button>
         </div>
 
-        <div class="flex flex-col gap-1.5 bg-[#F4F5F7] border border-[#E2E5EA] p-1.5 rounded-2xl mb-3 text-xs font-bold">
-          <button type="button" id="fieldBtn-price" onclick="selectAssetEditField('price')" class="w-full py-2.5 px-3.5 rounded-xl bg-zinc-900 text-white text-left transition-all">
-            Preço Atualizado
+        <!-- Metadados Editáveis do Ativo -->
+        <div class="space-y-2 mb-3">
+          <div class="grid grid-cols-3 gap-2">
+            <div class="col-span-2">
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Ticker / Código</label>
+              <input id="assetTickerInput" type="text" placeholder="Ex.: IVVB11, BTC" oninput="syncAssetModalHeaderPreview()" class="w-full px-3 py-2 rounded-xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-extrabold uppercase text-zinc-900 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Alvo (%)</label>
+              <input id="assetTargetInput" type="number" min="0" max="100" placeholder="20" class="w-full px-3 py-2 rounded-xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-extrabold text-center text-zinc-900 tabular-nums focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Nome do Ativo</label>
+            <input id="assetNameInput" type="text" placeholder="Ex.: iShares S&P 500 FIC" class="w-full px-3 py-2 rounded-xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Jurisdição</label>
+              <select id="assetJurSelect" onchange="syncAssetModalHeaderPreview()" class="w-full px-3 py-2 rounded-xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-bold text-zinc-900 focus:outline-none">
+                <option value="Brasil">Brasil</option>
+                <option value="Exterior">Exterior</option>
+                <option value="Cripto">Cripto</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Ícone</label>
+              <select id="assetIconSelect" onchange="syncAssetModalHeaderPreview()" class="w-full px-3 py-2 rounded-xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-bold text-zinc-900 focus:outline-none">
+                <option value="📈">📈 Ações / ETF</option>
+                <option value="🌍">🌍 Global</option>
+                <option value="🏛️">🏛️ Renda Fixa</option>
+                <option value="🇺🇸">🇺🇸 Dólar / EUA</option>
+                <option value="₿">₿ Cripto</option>
+                <option value="🏢">🏢 FIIs / Imóveis</option>
+                <option value="🥇">🥇 Ouro / Reserva</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 bg-[#F4F5F7] border border-[#E2E5EA] p-1 rounded-2xl mb-2.5 text-[11px] font-bold">
+          <button type="button" id="fieldBtn-price" onclick="selectAssetEditField('price')" class="py-2 px-2 rounded-xl bg-zinc-900 text-white text-center transition-all">
+            Preço Atual
           </button>
-          <button type="button" id="fieldBtn-basePrice" onclick="selectAssetEditField('basePrice')" class="w-full py-2.5 px-3.5 rounded-xl text-zinc-500 hover:text-zinc-900 text-left transition-all">
-            Último Registro
-          </button>
-          <button type="button" id="fieldBtn-qty" onclick="selectAssetEditField('qty')" class="w-full py-2.5 px-3.5 rounded-xl text-zinc-500 hover:text-zinc-900 text-left transition-all">
+          <button type="button" id="fieldBtn-qty" onclick="selectAssetEditField('qty')" class="py-2 px-2 rounded-xl text-zinc-500 hover:text-zinc-900 text-center transition-all">
             Cotas
+          </button>
+          <button type="button" id="fieldBtn-basePrice" onclick="selectAssetEditField('basePrice')" class="py-2 px-2 rounded-xl text-zinc-500 hover:text-zinc-900 text-center transition-all">
+            Preço Base
           </button>
         </div>
 
@@ -802,11 +798,11 @@
           <span id="editAssetFieldLabel" class="text-[10px] font-bold uppercase text-zinc-500 block">Preço Atualizado</span>
           <div class="inline-flex items-baseline justify-center gap-1 mt-1">
             <span id="editAssetPrefix" class="text-sm font-bold text-zinc-400">R$</span>
-            <span id="editAssetValueDisplay" class="font-display font-extrabold text-3xl text-zinc-900 tabular-nums">271.960,00</span>
+            <span id="editAssetValueDisplay" class="font-display font-extrabold text-3xl text-zinc-900 tabular-nums">0,00</span>
             <span id="editAssetSuffix" class="hidden text-sm font-bold text-emerald-700">%</span>
           </div>
           <div id="editAssetSummarySub" class="text-[11px] text-zinc-600 mt-1.5 tabular-nums">
-            Saldo: R$ 19.000,00 • 0,069863 cotas
+            Saldo: R$ 0 • 0 cotas
           </div>
         </div>
 
@@ -825,9 +821,14 @@
           <button type="button" onclick="pressAssetBackspace()" class="key-btn py-2.5 rounded-2xl flex items-center justify-center">⌫</button>
         </div>
 
-        <button type="button" onclick="saveAssetEdits()" class="w-full mt-2 py-3.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white font-extrabold text-sm transition-colors">
-          Atualizar Ativo
-        </button>
+        <div class="flex items-center gap-2.5 mt-2">
+          <button type="button" id="deleteAssetBtn" onclick="deleteEditingAsset()" class="hidden px-4 py-3.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs">
+            Excluir
+          </button>
+          <button type="button" onclick="saveAssetEdits()" class="flex-1 py-3.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white font-extrabold text-sm transition-colors">
+            Salvar Ativo
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1038,14 +1039,201 @@
             <label class="block text-xs font-semibold text-zinc-700 mb-1">Seu Nome</label>
             <input id="profileNameInput" type="text" placeholder="Ex.: Lucas" class="w-full px-4 py-3 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-sm font-bold text-zinc-900 focus:outline-none" />
           </div>
+          <div class="bg-[#F4F5F7] p-3 rounded-2xl border border-[#E2E5EA]">
+            <span class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Data de Nascimento</span>
+            <input id="profileBirthDateInput" type="date" onchange="updateProfileExpectancyTag()" class="w-full bg-transparent font-display font-extrabold text-sm text-[#111214] tabular-nums focus:outline-none mt-1" />
+          </div>
           <div>
-            <label class="block text-xs font-semibold text-zinc-700 mb-1">Data de Nascimento</label>
-            <input id="profileBirthDateInput" type="date" class="w-full px-4 py-3 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-sm font-bold text-zinc-900 tabular-nums focus:outline-none" />
+            <div class="flex items-center justify-between text-[10px] font-bold uppercase text-zinc-500 mb-1.5">
+              <span>Expectativa de Vida</span>
+              <span id="expValueTag" class="font-bold text-[#111214]">100 anos (até 2095)</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" onclick="setLifeExpectancy(85)" data-exp="85" class="exp-pill py-2 rounded-full text-xs font-bold bg-[#F4F5F7] text-zinc-600 transition-all">85</button>
+              <button type="button" onclick="setLifeExpectancy(90)" data-exp="90" class="exp-pill py-2 rounded-full text-xs font-bold bg-[#F4F5F7] text-zinc-600 transition-all">90</button>
+              <button type="button" onclick="setLifeExpectancy(95)" data-exp="95" class="exp-pill py-2 rounded-full text-xs font-bold bg-[#F4F5F7] text-zinc-600 transition-all">95</button>
+              <button type="button" onclick="setLifeExpectancy(100)" data-exp="100" class="exp-pill py-2 rounded-full text-xs font-bold bg-[#111214] text-white transition-all">100</button>
+            </div>
+          </div>
+
+          <!-- Calorias Diárias & Planejamento de Dieta no Perfil -->
+          <div class="pt-3 border-t border-zinc-100 space-y-3 tabular-nums">
+            <div onclick="document.getElementById('inputDailyCalories').focus()" class="bg-[#F4F5F7] p-3.5 rounded-2xl border border-[#E2E5EA] flex items-center justify-between cursor-pointer">
+              <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500">Calorias Diárias</span>
+                <span class="text-[10px] font-medium text-zinc-400">toque para definir sua meta</span>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <input
+                  id="inputDailyCalories"
+                  type="text"
+                  inputmode="numeric"
+                  placeholder="3000"
+                  oninput="onBodyMetricsChange()"
+                  class="w-20 bg-transparent text-right font-display font-extrabold text-2xl text-[#111214] placeholder-zinc-400 leading-none focus:outline-none tabular-nums"
+                />
+                <span class="text-xs font-extrabold text-zinc-500">kcal</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block">Planejamento de Dieta</span>
+                <span class="text-[11px] font-semibold text-zinc-400">−12,5g carboidrato / semana</span>
+              </div>
+              <div class="flex items-center gap-2 bg-[#F4F5F7] px-2.5 py-1.5 rounded-full">
+                <button type="button" onclick="changeDietWeek(-1)" aria-label="Semana anterior" class="w-6 h-6 rounded-full bg-white text-xs font-extrabold text-[#111214] flex items-center justify-center shadow-2xs active:scale-90">◀</button>
+                <span id="dietWeekLabel" class="text-xs font-extrabold text-[#111214] px-1 tabular-nums">Sem 1/12</span>
+                <button type="button" onclick="changeDietWeek(1)" aria-label="Próxima semana" class="w-6 h-6 rounded-full bg-white text-xs font-extrabold text-[#111214] flex items-center justify-center shadow-2xs active:scale-90">▶</button>
+              </div>
+            </div>
+
+            <div class="bg-[#F4F5F7] p-3 rounded-2xl border border-[#E2E5EA] flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Peso-Alvo</span>
+              <div class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-full border border-[#E2E5EA] shadow-2xs">
+                <button type="button" onclick="changeTargetWeight(-1)" aria-label="Diminuir peso" class="w-6 h-6 rounded-full bg-[#F4F5F7] text-xs font-extrabold text-[#111214] flex items-center justify-center active:scale-90">◀</button>
+                <span id="targetWeightLabel" class="font-display font-extrabold text-sm text-[#111214] px-1.5 tabular-nums">80 kg</span>
+                <button type="button" onclick="changeTargetWeight(1)" aria-label="Aumentar peso" class="w-6 h-6 rounded-full bg-[#F4F5F7] text-xs font-extrabold text-[#111214] flex items-center justify-center active:scale-90">▶</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div onclick="document.getElementById('inputMacroProtein').focus()" class="bg-[#F4F5F7] rounded-2xl p-3 flex flex-col items-center justify-center text-center cursor-pointer">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Proteína</span>
+                <div class="flex items-baseline justify-center gap-0.5">
+                  <input
+                    id="inputMacroProtein"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="176"
+                    oninput="onBodyMetricsChange()"
+                    class="w-12 bg-transparent text-center font-display font-extrabold text-xl text-[#111214] placeholder-zinc-400 focus:outline-none tabular-nums"
+                  />
+                  <span class="text-xs font-bold text-zinc-500">g</span>
+                </div>
+              </div>
+
+              <div onclick="document.getElementById('inputMacroCarbs').focus()" class="bg-[#F4F5F7] rounded-2xl p-3 flex flex-col items-center justify-center text-center cursor-pointer">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Carboidrato</span>
+                <div class="flex items-baseline justify-center gap-0.5">
+                  <input
+                    id="inputMacroCarbs"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="433"
+                    oninput="onBodyMetricsChange()"
+                    class="w-12 bg-transparent text-center font-display font-extrabold text-xl text-[#111214] placeholder-zinc-400 focus:outline-none tabular-nums"
+                  />
+                  <span class="text-xs font-bold text-zinc-500">g</span>
+                </div>
+              </div>
+
+              <div onclick="document.getElementById('inputMacroFat').focus()" class="bg-[#F4F5F7] rounded-2xl p-3 flex flex-col items-center justify-center text-center cursor-pointer">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Gordura</span>
+                <div class="flex items-baseline justify-center gap-0.5">
+                  <input
+                    id="inputMacroFat"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="64"
+                    oninput="onBodyMetricsChange()"
+                    class="w-12 bg-transparent text-center font-display font-extrabold text-xl text-[#111214] placeholder-zinc-400 focus:outline-none tabular-nums"
+                  />
+                  <span class="text-xs font-bold text-zinc-500">g</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         <button type="button" onclick="saveProfileData()" class="w-full mt-6 py-3.5 rounded-full bg-[#111214] text-white font-extrabold text-sm">
           Salvar Perfil
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 8: TREINO, BF% & ÚLTIMA CARGA                                   -->
+    <!-- ===================================================================== -->
+    <div id="workoutModal" class="hidden fixed inset-0 z-50 flex items-end justify-center">
+      <div onclick="closeModal('workoutModal')" class="fixed inset-0 bg-zinc-950/40 backdrop-blur-xs"></div>
+      <div class="relative w-full max-w-[440px] bg-white border-t border-[#E2E5EA] rounded-t-[32px] p-6 pb-8 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
+        <div class="w-10 h-1 bg-zinc-300 rounded-full mx-auto mb-4"></div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display font-extrabold text-lg text-zinc-900">Treino, BF% & Carga</h3>
+          <button type="button" onclick="closeModal('workoutModal')" class="w-8 h-8 rounded-full bg-zinc-100 text-zinc-600 flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+
+        <div class="space-y-3.5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-[#F4F5F7] p-3 rounded-2xl border border-[#E2E5EA]">
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">BF% Atual</label>
+              <div class="flex items-baseline gap-1">
+                <input id="workoutBfInput" type="number" step="0.1" placeholder="14.0" class="w-full bg-transparent font-display font-extrabold text-lg text-[#111214] focus:outline-none tabular-nums" />
+                <span class="text-xs font-bold text-zinc-500">%</span>
+              </div>
+            </div>
+            <div class="bg-[#F4F5F7] p-3 rounded-2xl border border-[#E2E5EA]">
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Dia da Semana</label>
+              <select id="workoutDaySelect" onchange="onWorkoutDaySelectChange()" class="w-full bg-transparent font-display font-extrabold text-sm text-[#111214] focus:outline-none mt-1">
+                <option value="dom">Domingo</option>
+                <option value="seg">Segunda-feira</option>
+                <option value="ter">Terça-feira</option>
+                <option value="qua">Quarta-feira</option>
+                <option value="qui">Quinta-feira</option>
+                <option value="sex">Sexta-feira</option>
+                <option value="sab">Sábado</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Foco do Treino neste Dia</label>
+            <input id="workoutDayFocusInput" type="text" placeholder="Ex.: Peito & Tríceps, Costas, Pernas..." class="w-full px-4 py-3 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-sm font-bold text-zinc-900 focus:outline-none" />
+          </div>
+
+          <div class="pt-1">
+            <span class="block text-xs font-semibold text-zinc-700 mb-2">Exercícios & Última Carga</span>
+            <div id="workoutExercisesList" class="space-y-2 mb-2.5"></div>
+
+            <div class="grid grid-cols-12 gap-1.5 bg-[#F4F5F7] p-2 rounded-2xl border border-[#E2E5EA]">
+              <input id="newExNameInput" type="text" placeholder="Exercício (ex: Supino)" class="col-span-6 px-2.5 py-2 rounded-xl bg-white text-xs font-bold text-zinc-900 focus:outline-none" />
+              <input id="newExLoadInput" type="text" placeholder="40kg" class="col-span-3 px-2 py-2 rounded-xl bg-white text-xs font-bold text-center text-zinc-900 focus:outline-none tabular-nums" />
+              <input id="newExRepsInput" type="text" placeholder="4x10" class="col-span-3 px-2 py-2 rounded-xl bg-white text-xs font-bold text-center text-zinc-900 focus:outline-none tabular-nums" />
+            </div>
+            <button type="button" onclick="addWorkoutExercise()" class="w-full mt-2 py-2.5 rounded-full bg-[#F4F5F7] hover:bg-zinc-200 text-xs font-extrabold text-[#111214]">
+              + Adicionar Exercício
+            </button>
+          </div>
+        </div>
+
+        <button type="button" onclick="saveWorkoutData()" class="w-full mt-5 py-3.5 rounded-full bg-[#111214] text-white font-extrabold text-sm">
+          Salvar Treino & BF%
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 9: EDITAR HÁBITOS DIÁRIOS                                       -->
+    <!-- ===================================================================== -->
+    <div id="habitsModal" class="hidden fixed inset-0 z-50 flex items-end justify-center">
+      <div onclick="closeModal('habitsModal')" class="fixed inset-0 bg-zinc-950/40 backdrop-blur-xs"></div>
+      <div class="relative w-full max-w-[440px] bg-white border-t border-[#E2E5EA] rounded-t-[32px] p-6 pb-8 shadow-2xl z-10 max-h-[88vh] overflow-y-auto">
+        <div class="w-10 h-1 bg-zinc-300 rounded-full mx-auto mb-4"></div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display font-extrabold text-lg text-zinc-900">Pilares Diários (Hábitos)</h3>
+          <button type="button" onclick="closeModal('habitsModal')" class="w-8 h-8 rounded-full bg-zinc-100 text-zinc-600 flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+
+        <div id="editHabitsModalList" class="space-y-2 mb-3"></div>
+
+        <div class="flex items-center gap-2">
+          <input id="newHabitTitleInput" type="text" placeholder="Novo hábito (ex: Ler 10 págs)" class="flex-1 px-4 py-3 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-sm font-bold text-zinc-900 focus:outline-none" />
+          <button type="button" onclick="addDailyHabit()" class="px-4 py-3 rounded-2xl bg-[#111214] text-white text-xs font-extrabold">+</button>
+        </div>
+
+        <button type="button" onclick="closeModal('habitsModal')" class="w-full mt-5 py-3.5 rounded-full bg-[#111214] text-white font-extrabold text-sm">
+          Concluir
         </button>
       </div>
     </div>
@@ -1108,11 +1296,43 @@
       },
       body: {
         weightKg: "80",
-        proteinG: "176",
-        carbsG: "433",
-        fatG: "64",
+        dailyCalories: "3000",
+        proteinG: "168",
+        carbsG: "420",
+        fatG: "72",
         dietWeek: 1,
-        baseCarbsG: 433
+        baseCarbsG: 420
+      },
+      fitness: {
+        bfPct: "14.0",
+        schedule: {
+          dom: "Descanso Ativo",
+          seg: "Peito & Tríceps",
+          ter: "Costas & Bíceps",
+          qua: "Pernas Completo",
+          qui: "Ombros & Abdômen",
+          sex: "Upper Body",
+          sab: "Cardio & Mobilidade"
+        },
+        exercises: [
+          { id: "ex1", name: "Supino Reto", load: "40kg", reps: "4x10" },
+          { id: "ex2", name: "Agachamento Livre", load: "60kg", reps: "4x8" }
+        ]
+      },
+      hydration: {
+        dateKey: "",
+        consumedMl: 0
+      },
+      habits: {
+        dateKey: "",
+        streak: 0,
+        lastCompletedDate: "",
+        items: [
+          { id: "h1", title: "Bater Proteína", done: false },
+          { id: "h2", title: "Treinar", done: false },
+          { id: "h3", title: "Cardio / Passos", done: false },
+          { id: "h4", title: "Dentro do Orçamento", done: false }
+        ]
       },
       customBoxes: {
         box1Title: "QUILÔMETROS",
@@ -1157,6 +1377,7 @@
     let currentCents = 0;
     let lastCents = 0;
     let editingAssetId = null;
+    let draftAsset = { priceBRL: 0, basePriceBRL: 0, qty: 0 };
     let assetEditField = "price";
     let assetInputDigits = "";
     let selectedNewCatIcon = "📁";
@@ -1171,27 +1392,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          let loadedAssets = Array.isArray(parsed.assets)
-            ? parsed.assets
-                .filter(a => a.ticker !== "GOLD11" && a.ticker !== "GLD" && a.ticker !== "BTCBRL")
-                .map(a => a.ticker === "WRLD11"
-                  ? { ...a, ticker: "V3AA", name: "Vanguard ESG Global All Cap UCITS ETF", icon: "🌍" }
-                  : a
-                )
-            : state.assets;
-          if (Array.isArray(parsed.assets) && !loadedAssets.some(a => a.ticker === "IB01")) {
-            loadedAssets.push({ id: "a5", ticker: "IB01", name: "iShares $ Treasury Bond 0-1yr UCITS ETF", jurisdiction: "Exterior", icon: "🇺🇸", priceBRL: 645.00, basePriceBRL: 580.00, qty: 23.9535, targetPct: 20 });
-          }
-          const allocationMap = {
-            V3AA: { qty: 300, targetPct: 60 },
-            B5P211: { qty: 149.2754, targetPct: 20 },
-            IB01: { qty: 23.9535, targetPct: 20 }
-          };
-          loadedAssets = loadedAssets.map(a =>
-            allocationMap[a.ticker]
-              ? { ...a, qty: allocationMap[a.ticker].qty, targetPct: allocationMap[a.ticker].targetPct }
-              : a
-          );
+          const loadedAssets = Array.isArray(parsed.assets) ? parsed.assets : state.assets;
           state = {
             ...state,
             ...parsed,
@@ -1203,8 +1404,24 @@
               ...state.body,
               ...(parsed.body || {}),
               weightKg: parsed.body?.weightKg || "80",
+              dailyCalories: parsed.body?.dailyCalories || "3000",
               dietWeek: Math.min(12, Math.max(1, Number(parsed.body?.dietWeek) || 1)),
-              baseCarbsG: Number(parsed.body?.baseCarbsG) || 433
+              baseCarbsG: Number(parsed.body?.baseCarbsG) || 420
+            },
+            fitness: {
+              ...state.fitness,
+              ...(parsed.fitness || {}),
+              schedule: { ...state.fitness.schedule, ...(parsed.fitness?.schedule || {}) },
+              exercises: Array.isArray(parsed.fitness?.exercises) ? parsed.fitness.exercises : state.fitness.exercises
+            },
+            hydration: {
+              ...state.hydration,
+              ...(parsed.hydration || {})
+            },
+            habits: {
+              ...state.habits,
+              ...(parsed.habits || {}),
+              items: Array.isArray(parsed.habits?.items) ? parsed.habits.items : state.habits.items
             },
             customBoxes: { ...state.customBoxes, ...(parsed.customBoxes || {}) },
             assets: loadedAssets,
@@ -1289,10 +1506,6 @@
           }
           localStorage.setItem(STORAGE_KEY, JSON.stringify(importedState));
           loadState();
-          const bd = document.getElementById("inputBirthDate");
-          if (bd) bd.value = state.life.birthDate;
-          const ry = document.getElementById("inputRetirementYear");
-          if (ry) ry.value = state.life.retirementYear;
           setLifeExpectancy(state.life.expectancyAge || 100);
           switchTab(state.activeTab || "home");
           showToast("Backup restaurado com sucesso");
@@ -1456,17 +1669,64 @@
     }
 
     function renderHome() {
+      const totalPortfolioBRL = getPortfolioTotalBRL();
+      const dailyCostBRL = getDailyCostTotalBRL();
       const nwEl = document.getElementById("homeNetWorthValue");
-      if (nwEl) nwEl.textContent = formatCurrency(getPortfolioTotalBRL());
+      if (nwEl) nwEl.textContent = formatCurrency(totalPortfolioBRL);
 
       const dcEl = document.getElementById("homeDailyCostValue");
-      if (dcEl) dcEl.textContent = formatCurrency(getDailyCostTotalBRL());
+      if (dcEl) dcEl.textContent = formatCurrency(dailyCostBRL);
+
+      const accounts = state.cashflow?.accounts || [];
+      const pendings = state.cashflow?.pendings || [];
+      const cashTotal = accounts.reduce((s, a) => s + (Number(a.balanceBRL) || 0), 0);
+      const pendingsTotal = pendings.reduce((s, p) => s + (Number(p.amountBRL) || 0), 0);
+      const netCash = cashTotal - pendingsTotal;
 
       const cbEl = document.getElementById("homeCashBalanceValue");
-      if (cbEl) {
-        const cashTotal = (state.cashflow?.accounts || []).reduce((s, a) => s + (Number(a.balanceBRL) || 0), 0);
-        cbEl.textContent = formatCurrency(cashTotal);
+      if (cbEl) cbEl.textContent = formatCurrency(cashTotal);
+      const cbNetEl = document.getElementById("homeCashNetSub");
+      if (cbNetEl) cbNetEl.textContent = `líquido: ${formatCurrency(netCash)}`;
+
+      // Runway / Autonomia Financeira
+      const safeDaily = Math.max(1, dailyCostBRL);
+      const runwayPortfolioDays = Math.floor(Math.max(0, totalPortfolioBRL) / safeDaily);
+      const rwCashEl = document.getElementById("homeRunwayCashDays");
+      if (rwCashEl) rwCashEl.textContent = `${runwayPortfolioDays.toLocaleString("pt-BR")} dias`;
+
+      // Pendências Financeiras
+      const pendValEl = document.getElementById("homePendingsTotalVal");
+      const pendSubEl = document.getElementById("homePendingsNextSub");
+      const pendDateEl = document.getElementById("homePendingsDateBadge");
+      const pendDotEl = document.getElementById("livePendingsDot");
+      if (pendValEl) pendValEl.textContent = formatCurrency(pendingsTotal);
+      if (pendSubEl) {
+        if (pendings.length === 0) {
+          pendSubEl.textContent = "Nenhuma pendência prevista";
+          if (pendDateEl) pendDateEl.textContent = "";
+          if (pendDotEl) pendDotEl.className = "w-2 h-2 rounded-full bg-emerald-400";
+        } else {
+          const sortedP = [...pendings].sort((a, b) => (a.dueDate || "9999").localeCompare(b.dueDate || "9999"));
+          const nextP = sortedP[0];
+          const dateShort = nextP.dueDate ? nextP.dueDate.slice(5).split("-").reverse().join("/") : "";
+          const extraCount = pendings.length > 1 ? ` (+${pendings.length - 1})` : "";
+          pendSubEl.textContent = `${nextP.name}${extraCount}`;
+          if (pendDateEl) pendDateEl.textContent = dateShort ? `• vence ${dateShort}` : "";
+          if (pendDotEl) pendDotEl.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+        }
       }
+
+      // Agenda ao Vivo ("Agora")
+      renderLiveAgendaCard();
+
+      // BF%, Treino do Dia & Última Carga
+      renderFitnessHomeCard();
+
+      // Meta de Água (35 ml * peso)
+      renderHydrationCard();
+
+      // Checklist de Hábitos Diários (Streak)
+      renderHabitsCard();
 
       const birth = new Date((state.life.birthDate || "1995-10-10") + "T00:00:00");
       const now = new Date();
@@ -1477,7 +1737,6 @@
       const totalDays = Math.max(1, Math.floor((endDate - birth) / (1000 * 60 * 60 * 24)));
       const remDays = Math.max(0, totalDays - livedDays);
       const pctLived = Math.min(100, Math.ceil((livedDays / totalDays) * 100));
-      const retireYears = Math.max(0, (Number(state.life.retirementYear) || 2040) - now.getFullYear());
 
       const dlEl = document.getElementById("lifeDaysLived");
       if (dlEl) dlEl.textContent = livedDays.toLocaleString("pt-BR");
@@ -1485,13 +1744,11 @@
       if (drEl) drEl.textContent = remDays.toLocaleString("pt-BR");
       const plEl = document.getElementById("lifePctLived");
       if (plEl) plEl.textContent = `${pctLived}% vivido`;
-      const ryEl = document.getElementById("retireYearsRemaining");
-      if (ryEl) ryEl.textContent = `${retireYears} anos`;
 
       updateRodizioLabel(state.car.plateDigits || "00");
 
-      const wInp = document.getElementById("inputBodyWeight");
-      if (wInp && document.activeElement !== wInp) wInp.value = state.body.weightKg || "80";
+      const wLbl = document.getElementById("targetWeightLabel");
+      if (wLbl) wLbl.textContent = `${Math.round(parseFloat(String(state.body.weightKg || "80").replace(",", ".")) || 80)} kg`;
 
       const kmInp = document.getElementById("inputCustomBox1Val");
       if (kmInp && document.activeElement !== kmInp) kmInp.value = state.customBoxes.box1Val || "0";
@@ -1500,13 +1757,271 @@
       const wkLbl = document.getElementById("dietWeekLabel");
       if (wkLbl) wkLbl.textContent = `Sem ${state.body.dietWeek || 1}/12`;
 
+      const calInp = document.getElementById("inputDailyCalories");
+      if (calInp && document.activeElement !== calInp) calInp.value = state.body.dailyCalories || "3000";
+
       const pInp = document.getElementById("inputMacroProtein");
       const cInp = document.getElementById("inputMacroCarbs");
       const fInp = document.getElementById("inputMacroFat");
-      if (pInp && document.activeElement !== pInp) pInp.value = state.body.proteinG || "176";
-      if (cInp && document.activeElement !== cInp) cInp.value = state.body.carbsG || "433";
-      if (fInp && document.activeElement !== fInp) fInp.value = state.body.fatG || "64";
+      if (pInp && document.activeElement !== pInp) pInp.value = state.body.proteinG || "168";
+      if (cInp && document.activeElement !== cInp) cInp.value = state.body.carbsG || "420";
+      if (fInp && document.activeElement !== fInp) fInp.value = state.body.fatG || "72";
       updateCaloriesDisplay();
+    }
+
+    function getTodayDateKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getTodayAgendaDayId() {
+      const map = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
+      return map[new Date().getDay()] || "dom";
+    }
+
+    function renderLiveAgendaCard() {
+      const badgeEl = document.getElementById("liveAgendaBadge");
+      const timeEl = document.getElementById("liveAgendaTimeRange");
+      const titleEl = document.getElementById("liveAgendaTitle");
+      const dotEl = document.getElementById("liveAgendaDot");
+      if (!badgeEl || !titleEl) return;
+
+      const dayId = getTodayAgendaDayId();
+      const tasks = [...(state.agenda?.[dayId] || [])].sort((a, b) => (a.start || "").localeCompare(b.start || ""));
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      const parseMins = (hhmm) => {
+        const [h, m] = String(hhmm || "00:00").split(":").map(Number);
+        return (h || 0) * 60 + (m || 0);
+      };
+
+      const currentTask = tasks.find(t => !t.done && nowMins >= parseMins(t.start) && nowMins < parseMins(t.end));
+      if (currentTask) {
+        badgeEl.textContent = "Agora";
+        if (timeEl) timeEl.textContent = `• até ${currentTask.end}`;
+        titleEl.textContent = currentTask.title;
+        if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        return;
+      }
+
+      const nextTask = tasks.find(t => !t.done && parseMins(t.start) > nowMins);
+      if (nextTask) {
+        badgeEl.textContent = "Próximo hoje";
+        if (timeEl) timeEl.textContent = `• às ${nextTask.start}`;
+        titleEl.textContent = nextTask.title;
+        if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-amber-400";
+        return;
+      }
+
+      badgeEl.textContent = "Agenda hoje";
+      if (timeEl) timeEl.textContent = "";
+      titleEl.textContent = "Livre no momento";
+      if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-zinc-400";
+    }
+
+    // =========================================================================
+    // 2. BF% MANUAL
+    // =========================================================================
+    function renderFitnessHomeCard() {
+      const bfInp = document.getElementById("inputHomeBfPct");
+      if (bfInp && document.activeElement !== bfInp) {
+        bfInp.value = state.fitness?.bfPct || "14.0";
+      }
+    }
+
+    function onHomeBfChange() {
+      const bfInp = document.getElementById("inputHomeBfPct");
+      if (!bfInp) return;
+      state.fitness.bfPct = bfInp.value.replace(/[^\d.,]/g, "");
+      saveState();
+    }
+
+    function openWorkoutModal() {
+      const dayId = getTodayAgendaDayId();
+      document.getElementById("workoutBfInput").value = state.fitness?.bfPct || "14.0";
+      document.getElementById("workoutDaySelect").value = dayId;
+      document.getElementById("workoutDayFocusInput").value = state.fitness?.schedule?.[dayId] || "";
+      renderWorkoutExercisesModalList();
+      document.getElementById("workoutModal").classList.remove("hidden");
+    }
+
+    function onWorkoutDaySelectChange() {
+      const dayId = document.getElementById("workoutDaySelect")?.value || "seg";
+      document.getElementById("workoutDayFocusInput").value = state.fitness?.schedule?.[dayId] || "";
+    }
+
+    function renderWorkoutExercisesModalList() {
+      const list = document.getElementById("workoutExercisesList");
+      if (!list) return;
+      const exs = state.fitness?.exercises || [];
+      list.innerHTML = exs.length === 0
+        ? `<p class="text-xs text-zinc-400 text-center py-2">Nenhum exercício registrado</p>`
+        : exs.map(ex => `
+          <div class="bg-[#F4F5F7] rounded-2xl p-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-[#111214] truncate">${ex.name}</div>
+              <div class="text-[10px] font-semibold text-zinc-500 tabular-nums">Última carga: <strong class="text-[#111214]">${ex.load}</strong> • ${ex.reps || "4x10"}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="quickBumpExerciseLoad('${ex.id}')" title="Registrar nova carga" class="px-2.5 py-1 rounded-full bg-white text-[10px] font-extrabold text-[#111214] shadow-2xs">Editar</button>
+              <button type="button" onclick="deleteWorkoutExercise('${ex.id}')" class="text-xs text-zinc-400 hover:text-rose-600 px-1.5">✕</button>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    function quickBumpExerciseLoad(exId) {
+      const ex = (state.fitness?.exercises || []).find(e => e.id === exId);
+      if (!ex) return;
+      document.getElementById("newExNameInput").value = ex.name;
+      document.getElementById("newExLoadInput").value = ex.load;
+      document.getElementById("newExRepsInput").value = ex.reps || "4x10";
+      state.fitness.exercises = state.fitness.exercises.filter(e => e.id !== exId);
+      renderWorkoutExercisesModalList();
+    }
+
+    function addWorkoutExercise() {
+      const name = (document.getElementById("newExNameInput")?.value || "").trim();
+      const load = (document.getElementById("newExLoadInput")?.value || "").trim();
+      const reps = (document.getElementById("newExRepsInput")?.value || "").trim() || "4x10";
+      if (!name || !load) return;
+      if (!Array.isArray(state.fitness.exercises)) state.fitness.exercises = [];
+      state.fitness.exercises.unshift({ id: "ex_" + Date.now(), name, load, reps });
+      document.getElementById("newExNameInput").value = "";
+      document.getElementById("newExLoadInput").value = "";
+      document.getElementById("newExRepsInput").value = "";
+      renderWorkoutExercisesModalList();
+    }
+
+    function deleteWorkoutExercise(exId) {
+      state.fitness.exercises = (state.fitness?.exercises || []).filter(e => e.id !== exId);
+      renderWorkoutExercisesModalList();
+    }
+
+    function saveWorkoutData() {
+      const bf = (document.getElementById("workoutBfInput")?.value || "").trim() || "14.0";
+      const dayId = document.getElementById("workoutDaySelect")?.value || getTodayAgendaDayId();
+      const focus = (document.getElementById("workoutDayFocusInput")?.value || "").trim() || "Treino";
+      state.fitness.bfPct = bf;
+      state.fitness.schedule[dayId] = focus;
+      saveState();
+      closeModal("workoutModal");
+      renderHome();
+      showToast("Treino e BF% salvos");
+    }
+
+    // =========================================================================
+    // 5. META DE ÁGUA / HIDRATAÇÃO (35 ML * PESO)
+    // =========================================================================
+    function syncHydrationDay() {
+      const today = getTodayDateKey();
+      if (state.hydration.dateKey !== today) {
+        state.hydration.dateKey = today;
+        state.hydration.consumedMl = 0;
+      }
+    }
+
+    function renderHydrationCard() {
+      syncHydrationDay();
+      const weight = parseFloat(String(state.body?.weightKg || "80").replace(",", ".")) || 80;
+      const goalMl = Math.ceil(weight * 35);
+      const consumed = Number(state.hydration.consumedMl) || 0;
+      const valEl = document.getElementById("homeWaterConsumedVal");
+      const subEl = document.getElementById("homeWaterGoalSub");
+      if (valEl) valEl.textContent = `${consumed.toLocaleString("pt-BR")} ml`;
+      if (subEl) subEl.textContent = `meta: ${goalMl.toLocaleString("pt-BR")} ml`;
+    }
+
+    function addWaterMl(ml) {
+      syncHydrationDay();
+      state.hydration.consumedMl = (Number(state.hydration.consumedMl) || 0) + ml;
+      saveState();
+      renderHydrationCard();
+    }
+
+    function resetWaterToday() {
+      syncHydrationDay();
+      state.hydration.consumedMl = 0;
+      saveState();
+      renderHydrationCard();
+      showToast("Consumo de água zerado");
+    }
+
+    // =========================================================================
+    // 6. CHECKLIST DE HÁBITOS DIÁRIOS (STREAK)
+    // =========================================================================
+    function syncHabitsDay() {
+      const today = getTodayDateKey();
+      if (state.habits.dateKey !== today) {
+        state.habits.dateKey = today;
+        state.habits.items = (state.habits.items || []).map(h => ({ ...h, done: false }));
+      }
+    }
+
+    function renderHabitsCard() {
+      syncHabitsDay();
+      const list = document.getElementById("homeHabitsList");
+      const streakEl = document.getElementById("homeHabitStreakBadge");
+      if (streakEl) streakEl.textContent = `${state.habits.streak || 0}d`;
+      if (!list) return;
+
+      const items = state.habits.items || [];
+      list.innerHTML = items.slice(0, 4).map(h => `
+        <button type="button" onclick="toggleDailyHabit('${h.id}')" class="w-full flex items-center gap-1.5 text-left py-0.5 active:scale-[0.98] transition-transform">
+          <span class="w-3.5 h-3.5 rounded-full border ${h.done ? "bg-[#111214] border-[#111214] text-white" : "border-zinc-300 bg-white"} flex items-center justify-center text-[8px] shrink-0">${h.done ? "✓" : ""}</span>
+          <span class="text-[11px] font-bold truncate ${h.done ? "line-through text-zinc-400" : "text-[#111214]"}">${h.title}</span>
+        </button>
+      `).join("");
+    }
+
+    function toggleDailyHabit(habitId) {
+      syncHabitsDay();
+      state.habits.items = (state.habits.items || []).map(h => h.id === habitId ? { ...h, done: !h.done } : h);
+      const allDone = state.habits.items.length > 0 && state.habits.items.every(h => h.done);
+      const today = getTodayDateKey();
+      if (allDone && state.habits.lastCompletedDate !== today) {
+        state.habits.streak = (Number(state.habits.streak) || 0) + 1;
+        state.habits.lastCompletedDate = today;
+        showToast(`Dia completo! Streak: ${state.habits.streak} dias`);
+      }
+      saveState();
+      renderHabitsCard();
+    }
+
+    function openHabitsModal() {
+      renderEditHabitsModalList();
+      document.getElementById("habitsModal").classList.remove("hidden");
+    }
+
+    function renderEditHabitsModalList() {
+      const list = document.getElementById("editHabitsModalList");
+      if (!list) return;
+      const items = state.habits.items || [];
+      list.innerHTML = items.map(h => `
+        <div class="bg-[#F4F5F7] rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[#111214] truncate">${h.title}</span>
+          <button type="button" onclick="deleteDailyHabit('${h.id}')" class="text-xs text-zinc-400 hover:text-rose-600 px-1.5">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function addDailyHabit() {
+      const inp = document.getElementById("newHabitTitleInput");
+      const title = (inp?.value || "").trim();
+      if (!title) return;
+      state.habits.items.push({ id: "h_" + Date.now(), title, done: false });
+      inp.value = "";
+      saveState();
+      renderEditHabitsModalList();
+      renderHabitsCard();
+    }
+
+    function deleteDailyHabit(habitId) {
+      state.habits.items = (state.habits.items || []).filter(h => h.id !== habitId);
+      saveState();
+      renderEditHabitsModalList();
+      renderHabitsCard();
     }
 
     function onCarPlateChange() {
@@ -1530,37 +2045,57 @@
     function updateTreadmillStepsDisplay() {
       const km = parseFloat(String(state.customBoxes.box1Val || "0").replace(",", ".")) || 0;
       const steps = Math.ceil(km * 1243);
-      const mins = Math.ceil((km / 7) * 60);
+      const minutes = km > 0 ? Math.ceil((km / 7) * 60) : 0;
       const stepsEl = document.getElementById("treadmillStepsVal");
       const subEl = document.getElementById("treadmillStepsSub");
       if (stepsEl) stepsEl.textContent = steps.toLocaleString("pt-BR");
-      if (subEl) subEl.textContent = `a 7 km/h • ${mins} min`;
+      if (subEl) subEl.textContent = `a 7 km/h • ${minutes} min`;
+    }
+
+    function recalculateDietMacros() {
+      const weight = parseFloat(String(state.body.weightKg || "80").replace(",", ".")) || 0;
+      const targetKcal = parseFloat(String(state.body.dailyCalories || "3000").replace(/\D/g, "")) || 0;
+      const wk = Math.min(12, Math.max(1, Number(state.body.dietWeek) || 1));
+
+      const protein = Math.round(weight * 2.1);
+      const fat = Math.round(weight * 0.9);
+      const remainingKcal = targetKcal - (protein * 4 + fat * 9);
+      const baseCarbs = Math.max(0, remainingKcal / 4);
+      const carbs = Math.max(0, Math.round(baseCarbs - (wk - 1) * 12.5));
+
+      state.body.proteinG = String(protein);
+      state.body.fatG = String(fat);
+      state.body.baseCarbsG = Math.round(baseCarbs);
+      state.body.carbsG = String(carbs);
     }
 
     function changeDietWeek(delta) {
       const next = Math.min(12, Math.max(1, (Number(state.body.dietWeek) || 1) + delta));
       state.body.dietWeek = next;
-      const weight = parseFloat(String(state.body.weightKg || "80").replace(",", ".")) || 80;
-      state.body.proteinG = String(Math.ceil(weight * 2.2));
-      state.body.fatG = String(Math.ceil(weight * 0.8));
-      state.body.carbsG = String(Math.max(0, (Number(state.body.baseCarbsG) || 433) - (next - 1) * 13));
+      recalculateDietMacros();
+      saveState();
+      renderHome();
+    }
+
+    function changeTargetWeight(delta) {
+      const current = Math.round(parseFloat(String(state.body.weightKg || "80").replace(",", ".")) || 80);
+      const next = Math.min(250, Math.max(30, current + delta));
+      state.body.weightKg = String(next);
+      recalculateDietMacros();
+      renderHydrationCard();
       saveState();
       renderHome();
     }
 
     function onBodyMetricsChange() {
-      const wInp = document.getElementById("inputBodyWeight");
+      const calInp = document.getElementById("inputDailyCalories");
       const pInp = document.getElementById("inputMacroProtein");
       const cInp = document.getElementById("inputMacroCarbs");
       const fInp = document.getElementById("inputMacroFat");
 
-      if (wInp && document.activeElement === wInp) {
-        state.body.weightKg = wInp.value.replace(/[^\d.,]/g, "");
-        const w = parseFloat(state.body.weightKg.replace(",", ".")) || 0;
-        const wk = Number(state.body.dietWeek) || 1;
-        state.body.proteinG = String(Math.ceil(w * 2.2));
-        state.body.fatG = String(Math.ceil(w * 0.8));
-        state.body.carbsG = String(Math.max(0, (Number(state.body.baseCarbsG) || 433) - (wk - 1) * 13));
+      if (calInp && document.activeElement === calInp) {
+        state.body.dailyCalories = calInp.value.replace(/\D/g, "");
+        recalculateDietMacros();
         if (pInp) pInp.value = state.body.proteinG;
         if (cInp) cInp.value = state.body.carbsG;
         if (fInp) fInp.value = state.body.fatG;
@@ -1577,44 +2112,51 @@
       const p = parseFloat(state.body.proteinG) || 0;
       const c = parseFloat(state.body.carbsG) || 0;
       const f = parseFloat(state.body.fatG) || 0;
-      const kcal = Math.ceil(p * 4 + c * 4 + f * 9);
-      const calEl = document.getElementById("dailyCaloriesVal");
-      if (calEl) calEl.textContent = kcal.toLocaleString("pt-BR");
+      const pKcal = p * 4;
+      const cKcal = c * 4;
+      const fKcal = f * 9;
+      const kcal = parseFloat(String(state.body.dailyCalories || "0").replace(/\D/g, "")) || Math.ceil(pKcal + cKcal + fKcal);
+
+      const homeKcalBadge = document.getElementById("homeMacroKcalBadge");
+      if (homeKcalBadge) homeKcalBadge.textContent = `${kcal.toLocaleString("pt-BR")} kcal`;
+
+      const hp = document.getElementById("homeMacroProteinVal");
+      const hc = document.getElementById("homeMacroCarbsVal");
+      const hf = document.getElementById("homeMacroFatVal");
+      if (hp) hp.textContent = `${Math.round(p)} g`;
+      if (hc) hc.textContent = `${Math.round(c)} g`;
+      if (hf) hf.textContent = `${Math.round(f)} g`;
     }
 
-    function onLifeInputChange() {
-      const bd = document.getElementById("inputBirthDate");
-      const ry = document.getElementById("inputRetirementYear");
-      if (bd && bd.value) state.life.birthDate = bd.value;
-      if (ry && ry.value) state.life.retirementYear = Number(ry.value) || 2040;
-      setLifeExpectancy(state.life.expectancyAge || 100);
-      saveState();
-      renderHome();
-    }
-
-    function adjustLifeParam(key, delta) {
-      if (key === "retirementYear") {
-        state.life.retirementYear = Math.min(2120, Math.max(2026, (Number(state.life.retirementYear) || 2040) + delta));
-        const ry = document.getElementById("inputRetirementYear");
-        if (ry) ry.value = state.life.retirementYear;
-      }
-      saveState();
-      renderHome();
+    function updateProfileExpectancyTag() {
+      const bdVal = document.getElementById("profileBirthDateInput")?.value || state.life.birthDate || "1995-10-10";
+      const birth = new Date(bdVal + "T00:00:00");
+      const age = Number(state.life.expectancyAge) || 100;
+      const targetYear = birth.getFullYear() + age;
+      const tag = document.getElementById("expValueTag");
+      if (tag) tag.textContent = `${age} anos (até ${targetYear})`;
     }
 
     function setLifeExpectancy(age) {
       state.life.expectancyAge = Number(age) || 100;
-      const birth = new Date((state.life.birthDate || "1995-10-10") + "T00:00:00");
-      const targetYear = birth.getFullYear() + state.life.expectancyAge;
-      const tag = document.getElementById("expValueTag");
-      if (tag) tag.textContent = `${state.life.expectancyAge} anos (até ${targetYear})`;
+      updateProfileExpectancyTag();
 
       document.querySelectorAll(".exp-pill").forEach(btn => {
         const isSel = Number(btn.getAttribute("data-exp")) === state.life.expectancyAge;
         btn.className = isSel
-          ? "exp-pill py-1.5 rounded-full text-xs font-bold bg-[#111214] text-white"
-          : "exp-pill py-1.5 rounded-full text-xs font-bold bg-[#F4F5F7] text-zinc-600";
+          ? "exp-pill py-2 rounded-full text-xs font-bold bg-[#111214] text-white transition-all"
+          : "exp-pill py-2 rounded-full text-xs font-bold bg-[#F4F5F7] text-zinc-600 transition-all";
       });
+      saveState();
+      renderHome();
+    }
+
+    function adjustProfileRetirementYear(delta) {
+      const retInp = document.getElementById("profileRetirementYearInput");
+      const current = Number(retInp?.value) || Number(state.life.retirementYear) || 2040;
+      const next = Math.min(2120, Math.max(2026, current + delta));
+      if (retInp) retInp.value = String(next);
+      state.life.retirementYear = next;
       saveState();
       renderHome();
     }
@@ -1630,6 +2172,7 @@
       const bdInp = document.getElementById("profileBirthDateInput");
       if (nameInp) nameInp.value = state.profile?.name || "";
       if (bdInp) bdInp.value = state.life?.birthDate || "1995-10-10";
+      setLifeExpectancy(state.life?.expectancyAge || 100);
       updateModalAvatarPreview(tempProfilePhoto);
       document.getElementById("profileModal").classList.remove("hidden");
     }
@@ -1688,10 +2231,8 @@
       };
       if (bdVal) {
         state.life.birthDate = bdVal;
-        const lifeBd = document.getElementById("inputBirthDate");
-        if (lifeBd) lifeBd.value = bdVal;
-        setLifeExpectancy(state.life.expectancyAge || 100);
       }
+      setLifeExpectancy(state.life.expectancyAge || 100);
       saveState();
       closeModal("profileModal");
       renderAll();
@@ -2121,6 +2662,10 @@
 
       const container = document.getElementById("assetsListContainer");
       if (!container) return;
+      if (!state.assets || state.assets.length === 0) {
+        container.innerHTML = `<div class="glass-card p-5 text-center text-xs text-zinc-400">Nenhum investimento cadastrado. Toque em <strong>+ Ativo</strong> para adicionar.</div>`;
+        return;
+      }
       container.innerHTML = (state.assets || []).map(a => {
         const positionBRL = (Number(a.priceBRL) || 0) * (Number(a.qty) || 0);
         const pct = totalBRL > 0 ? Math.ceil((positionBRL / totalBRL) * 100) : 0;
@@ -2144,15 +2689,20 @@
               </div>
             </div>
             ${isOpen ? `
-              <div class="mt-3 pt-3 border-t border-zinc-100 flex items-center justify-between text-xs tabular-nums">
-                <div class="text-zinc-500">
-                  <span>Cotas: <strong class="text-[#111214]">${Math.ceil(Number(a.qty) || 0).toLocaleString("pt-BR", { maximumFractionDigits: 0 })}</strong></span>
+              <div class="mt-3 pt-3 border-t border-zinc-100 flex items-center justify-between gap-2 text-xs tabular-nums">
+                <div class="text-zinc-500 min-w-0 truncate">
+                  <span>Cotas: <strong class="text-[#111214]">${(Number(a.qty) || 0).toLocaleString("pt-BR", { maximumFractionDigits: 4 })}</strong></span>
                   <span class="mx-1.5">•</span>
                   <span>Preço: <strong class="text-[#111214]">${formatCurrency(a.priceBRL)}</strong></span>
                 </div>
-                <button type="button" onclick="event.stopPropagation(); openAssetEditModal('${a.id}')" class="px-3.5 py-1.5 rounded-full bg-[#111214] text-white font-bold text-[11px]">
-                  Editar
-                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="event.stopPropagation(); openAssetEditModal('${a.id}')" class="px-3.5 py-1.5 rounded-full bg-[#111214] text-white font-bold text-[11px]">
+                    Editar
+                  </button>
+                  <button type="button" onclick="event.stopPropagation(); deleteAssetById('${a.id}')" title="Remover ativo" class="px-2.5 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px]">
+                    ✕
+                  </button>
+                </div>
               </div>
             ` : ""}
           </div>
@@ -2160,79 +2710,148 @@
       }).join("");
     }
 
-    function openAssetEditModal(assetId) {
-      const a = (state.assets || []).find(x => x.id === assetId);
-      if (!a) return;
-      editingAssetId = a.id;
-      document.getElementById("editAssetIcon").textContent = a.icon || "📈";
-      document.getElementById("editAssetTicker").textContent = a.ticker;
-      document.getElementById("editAssetJurBadge").textContent = a.jurisdiction || "Brasil";
+    function syncAssetModalHeaderPreview() {
+      const ticker = (document.getElementById("assetTickerInput")?.value || "").trim().toUpperCase() || "NOVO ATIVO";
+      const jur = document.getElementById("assetJurSelect")?.value || "Brasil";
+      const icon = document.getElementById("assetIconSelect")?.value || "📈";
+      document.getElementById("editAssetTicker").textContent = ticker;
+      document.getElementById("editAssetJurBadge").textContent = jur;
+      document.getElementById("editAssetIcon").textContent = icon;
+    }
+
+    function openNewAssetModal() {
+      editingAssetId = null;
+      draftAsset = { priceBRL: 0, basePriceBRL: 0, qty: 0 };
+      document.getElementById("assetTickerInput").value = "";
+      document.getElementById("assetNameInput").value = "";
+      document.getElementById("assetTargetInput").value = "10";
+      document.getElementById("assetJurSelect").value = "Brasil";
+      document.getElementById("assetIconSelect").value = "📈";
+      document.getElementById("deleteAssetBtn").classList.add("hidden");
+      syncAssetModalHeaderPreview();
       selectAssetEditField("price");
       document.getElementById("assetEditModal").classList.remove("hidden");
     }
 
-    function selectAssetEditField(field) {
-      assetEditField = field;
-      const a = (state.assets || []).find(x => x.id === editingAssetId);
+    function openAssetEditModal(assetId) {
+      const a = (state.assets || []).find(x => x.id === assetId);
       if (!a) return;
+      editingAssetId = a.id;
+      draftAsset = {
+        priceBRL: Number(a.priceBRL) || 0,
+        basePriceBRL: Number(a.basePriceBRL) || Number(a.priceBRL) || 0,
+        qty: Number(a.qty) || 0
+      };
+      document.getElementById("assetTickerInput").value = a.ticker || "";
+      document.getElementById("assetNameInput").value = a.name || "";
+      document.getElementById("assetTargetInput").value = String(a.targetPct ?? 0);
+      document.getElementById("assetJurSelect").value = a.jurisdiction || "Brasil";
+      document.getElementById("assetIconSelect").value = a.icon || "📈";
+      document.getElementById("deleteAssetBtn").classList.remove("hidden");
+      syncAssetModalHeaderPreview();
+      selectAssetEditField("price");
+      document.getElementById("assetEditModal").classList.remove("hidden");
+    }
+
+    function commitCurrentAssetFieldToDraft() {
+      const raw = Number(assetInputDigits || 0);
+      if (assetEditField === "price") draftAsset.priceBRL = raw / 100;
+      if (assetEditField === "basePrice") draftAsset.basePriceBRL = raw / 100;
+      if (assetEditField === "qty") draftAsset.qty = raw / 10000;
+    }
+
+    function selectAssetEditField(field) {
+      if (assetInputDigits !== "") {
+        commitCurrentAssetFieldToDraft();
+      }
+      assetEditField = field;
       ["price", "basePrice", "qty"].forEach(f => {
         const btn = document.getElementById("fieldBtn-" + f);
         if (btn) {
           btn.className = f === field
-            ? "w-full py-2.5 px-3.5 rounded-xl bg-zinc-900 text-white text-left transition-all"
-            : "w-full py-2.5 px-3.5 rounded-xl text-zinc-500 hover:text-zinc-900 text-left transition-all";
+            ? "py-2 px-2 rounded-xl bg-zinc-900 text-white text-center transition-all"
+            : "py-2 px-2 rounded-xl text-zinc-500 hover:text-zinc-900 text-center transition-all";
         }
       });
-      const labelMap = { price: "Preço Atualizado", basePrice: "Último Registro", qty: "Cotas" };
+      const labelMap = { price: "Preço Atualizado (R$)", basePrice: "Preço Base / Registro (R$)", qty: "Quantidade de Cotas" };
       document.getElementById("editAssetFieldLabel").textContent = labelMap[field];
       document.getElementById("editAssetPrefix").classList.toggle("hidden", field === "qty");
-      if (field === "price") assetInputDigits = String(Math.round((Number(a.priceBRL) || 0) * 100));
-      if (field === "basePrice") assetInputDigits = String(Math.round((Number(a.basePriceBRL) || 0) * 100));
-      if (field === "qty") assetInputDigits = String(Math.round((Number(a.qty) || 0) * 10000));
+      if (field === "price") assetInputDigits = String(Math.round((draftAsset.priceBRL || 0) * 100));
+      if (field === "basePrice") assetInputDigits = String(Math.round((draftAsset.basePriceBRL || 0) * 100));
+      if (field === "qty") assetInputDigits = String(Math.round((draftAsset.qty || 0) * 10000));
       updateAssetEditPreview();
     }
 
     function pressAssetKey(d) {
       assetInputDigits = (assetInputDigits === "0" ? "" : assetInputDigits) + d;
       if (assetInputDigits.length > 11) assetInputDigits = assetInputDigits.slice(0, 11);
+      commitCurrentAssetFieldToDraft();
       updateAssetEditPreview();
     }
 
     function pressAssetBackspace() {
       assetInputDigits = assetInputDigits.slice(0, -1) || "0";
+      commitCurrentAssetFieldToDraft();
       updateAssetEditPreview();
     }
 
     function updateAssetEditPreview() {
-      const a = (state.assets || []).find(x => x.id === editingAssetId);
-      if (!a) return;
       const raw = Number(assetInputDigits || 0);
-      let price = Number(a.priceBRL) || 0;
-      let qty = Number(a.qty) || 0;
       if (assetEditField === "qty") {
-        qty = raw / 10000;
-        document.getElementById("editAssetValueDisplay").textContent = Math.ceil(qty).toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+        const qtyVal = raw / 10000;
+        document.getElementById("editAssetValueDisplay").textContent = qtyVal.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 4 });
       } else {
         const val = raw / 100;
-        if (assetEditField === "price") price = val;
-        document.getElementById("editAssetValueDisplay").textContent = Math.ceil(val).toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+        document.getElementById("editAssetValueDisplay").textContent = val.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
-      document.getElementById("editAssetSummarySub").textContent = `Saldo: ${formatCurrency(price * qty)} • ${Math.ceil(qty).toLocaleString("pt-BR", { maximumFractionDigits: 0 })} cotas`;
+      const totalPos = (draftAsset.priceBRL || 0) * (draftAsset.qty || 0);
+      document.getElementById("editAssetSummarySub").textContent = `Saldo: ${formatCurrency(totalPos)} • ${(draftAsset.qty || 0).toLocaleString("pt-BR", { maximumFractionDigits: 4 })} cotas`;
     }
 
     function saveAssetEdits() {
-      const raw = Number(assetInputDigits || 0);
-      state.assets = state.assets.map(a => {
-        if (a.id !== editingAssetId) return a;
-        if (assetEditField === "price") return { ...a, priceBRL: raw / 100 };
-        if (assetEditField === "basePrice") return { ...a, basePriceBRL: raw / 100 };
-        if (assetEditField === "qty") return { ...a, qty: raw / 10000 };
-        return a;
-      });
+      commitCurrentAssetFieldToDraft();
+      const ticker = (document.getElementById("assetTickerInput")?.value || "").trim().toUpperCase() || "ATIVO";
+      const name = (document.getElementById("assetNameInput")?.value || "").trim() || ticker;
+      const targetPct = Math.max(0, Math.min(100, Number(document.getElementById("assetTargetInput")?.value) || 0));
+      const jurisdiction = document.getElementById("assetJurSelect")?.value || "Brasil";
+      const icon = document.getElementById("assetIconSelect")?.value || "📈";
+      const priceBRL = Number(draftAsset.priceBRL) || 0;
+      const basePriceBRL = Number(draftAsset.basePriceBRL) || priceBRL;
+      const qty = Number(draftAsset.qty) || 0;
+
+      if (editingAssetId) {
+        state.assets = state.assets.map(a => a.id === editingAssetId
+          ? { ...a, ticker, name, targetPct, jurisdiction, icon, priceBRL, basePriceBRL, qty }
+          : a
+        );
+        showToast("Ativo atualizado");
+      } else {
+        const newId = "asset_" + Date.now();
+        state.assets.push({ id: newId, ticker, name, targetPct, jurisdiction, icon, priceBRL, basePriceBRL, qty });
+        expandedAssetId = newId;
+        showToast("Ativo adicionado");
+      }
+      assetInputDigits = "";
       saveState();
       closeModal("assetEditModal");
       renderAll();
-      showToast("Ativo atualizado");
+    }
+
+    function deleteAssetById(assetId) {
+      state.assets = (state.assets || []).filter(a => a.id !== assetId);
+      if (expandedAssetId === assetId) expandedAssetId = null;
+      saveState();
+      renderAll();
+      showToast("Ativo removido");
+    }
+
+    function deleteEditingAsset() {
+      if (!editingAssetId) return;
+      const targetId = editingAssetId;
+      editingAssetId = null;
+      assetInputDigits = "";
+      closeModal("assetEditModal");
+      deleteAssetById(targetId);
     }
 
     // =========================================================================
@@ -2487,14 +3106,11 @@
     window.onload = function () {
       loadState();
       requestPersistentStorage();
-      const bd = document.getElementById("inputBirthDate");
-      if (bd) bd.value = state.life.birthDate;
-      const ry = document.getElementById("inputRetirementYear");
-      if (ry) ry.value = state.life.retirementYear;
       setLifeExpectancy(state.life.expectancyAge || 100);
       setChartType(state.chartType || "bar");
       switchTab(state.activeTab || "home");
       fetchLiveExchangeRates();
+      setInterval(renderLiveAgendaCard, 60000);
     };
   </script>
 </body>
