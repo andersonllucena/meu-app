@@ -346,19 +346,19 @@
               <!-- Proteína (P) -->
               <div class="flex items-center justify-between py-1.5 px-1">
                 <span class="text-[11px] font-extrabold text-zinc-400">P</span>
-                <span id="homeMacroProteinVal" class="font-display font-extrabold text-sm text-[#111214]">176 g</span>
+                <span id="homeMacroProteinVal" class="font-display font-extrabold text-sm text-[#111214]">200 g</span>
               </div>
 
               <!-- Carboidrato (C) -->
               <div class="flex items-center justify-between py-1.5 px-1">
                 <span class="text-[11px] font-extrabold text-zinc-400">C</span>
-                <span id="homeMacroCarbsVal" class="font-display font-extrabold text-sm text-[#111214]">433 g</span>
+                <span id="homeMacroCarbsVal" class="font-display font-extrabold text-sm text-[#111214]">300 g</span>
               </div>
 
               <!-- Gordura (G) -->
               <div class="flex items-center justify-between py-1.5 px-1">
                 <span class="text-[11px] font-extrabold text-zinc-400">G</span>
-                <span id="homeMacroFatVal" class="font-display font-extrabold text-sm text-[#111214]">64 g</span>
+                <span id="homeMacroFatVal" class="font-display font-extrabold text-sm text-[#111214]">60 g</span>
               </div>
             </div>
           </div>
@@ -373,7 +373,7 @@
               <div id="homeWaterConsumedVal" class="font-display font-extrabold text-xl text-[#111214] leading-none">
                 0 ml
               </div>
-              <span id="homeWaterGoalSub" class="text-[10px] font-medium text-zinc-400 mt-1 block">meta: 2.800 ml</span>
+              <span id="homeWaterGoalSub" class="text-[10px] font-medium text-zinc-400 mt-1 block">meta: 3.500 ml</span>
             </div>
             <div class="grid grid-cols-2 gap-1.5 pt-1">
               <button type="button" onclick="addWaterMl(250)" class="py-1.5 rounded-full bg-[#F4F5F7] hover:bg-zinc-200 text-[10px] font-extrabold text-[#111214] active:scale-95 transition-transform">+250</button>
@@ -1078,7 +1078,7 @@
                     id="inputDailyCalories"
                     type="text"
                     inputmode="numeric"
-                    placeholder="3000"
+                    placeholder="2540"
                     oninput="onBodyMetricsChange()"
                     class="w-14 bg-transparent text-center font-display font-extrabold text-sm text-[#111214] placeholder-zinc-400 leading-none focus:outline-none tabular-nums"
                   />
@@ -1088,23 +1088,11 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-between">
-              <div>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block">Planejamento de Dieta</span>
-                <span class="text-[11px] font-semibold text-zinc-400">−12,5g carboidrato / semana</span>
-              </div>
-              <div class="flex items-center gap-2 bg-[#F4F5F7] px-2.5 py-1.5 rounded-full">
-                <button type="button" onclick="changeDietWeek(-1)" aria-label="Semana anterior" class="w-6 h-6 rounded-full bg-white text-xs font-extrabold text-[#111214] flex items-center justify-center shadow-2xs active:scale-90">◀</button>
-                <span id="dietWeekLabel" class="text-xs font-extrabold text-[#111214] px-1 tabular-nums">Sem 1/12</span>
-                <button type="button" onclick="changeDietWeek(1)" aria-label="Próxima semana" class="w-6 h-6 rounded-full bg-white text-xs font-extrabold text-[#111214] flex items-center justify-center shadow-2xs active:scale-90">▶</button>
-              </div>
-            </div>
-
             <div class="bg-[#F4F5F7] p-3 rounded-2xl border border-[#E2E5EA] flex items-center justify-between">
               <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Peso</span>
               <div class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-full border border-[#E2E5EA] shadow-2xs">
                 <button type="button" onclick="changeTargetWeight(-1)" aria-label="Diminuir peso" class="w-6 h-6 rounded-full bg-[#F4F5F7] text-xs font-extrabold text-[#111214] flex items-center justify-center active:scale-90">◀</button>
-                <span id="targetWeightLabel" class="font-display font-extrabold text-sm text-[#111214] px-1.5 tabular-nums">80 kg</span>
+                <span id="targetWeightLabel" class="font-display font-extrabold text-sm text-[#111214] px-1.5 tabular-nums">100 kg</span>
                 <button type="button" onclick="changeTargetWeight(1)" aria-label="Aumentar peso" class="w-6 h-6 rounded-full bg-[#F4F5F7] text-xs font-extrabold text-[#111214] flex items-center justify-center active:scale-90">▶</button>
               </div>
             </div>
@@ -1117,7 +1105,7 @@
                     id="inputMacroProtein"
                     type="text"
                     inputmode="numeric"
-                    placeholder="176"
+                    placeholder="200"
                     oninput="onBodyMetricsChange()"
                     class="w-12 bg-transparent text-center font-display font-extrabold text-xl text-[#111214] placeholder-zinc-400 focus:outline-none tabular-nums"
                   />
@@ -1132,7 +1120,7 @@
                     id="inputMacroCarbs"
                     type="text"
                     inputmode="numeric"
-                    placeholder="433"
+                    placeholder="300"
                     oninput="onBodyMetricsChange()"
                     class="w-12 bg-transparent text-center font-display font-extrabold text-xl text-[#111214] placeholder-zinc-400 focus:outline-none tabular-nums"
                   />
@@ -1147,7 +1135,7 @@
                     id="inputMacroFat"
                     type="text"
                     inputmode="numeric"
-                    placeholder="64"
+                    placeholder="60"
                     oninput="onBodyMetricsChange()"
                     class="w-12 bg-transparent text-center font-display font-extrabold text-xl text-[#111214] placeholder-zinc-400 focus:outline-none tabular-nums"
                   />
@@ -1311,12 +1299,12 @@
         customBox1Val: "0",
         customBox2Title: "Passos na Esteira",
         customBox2Val: "0",
-        dailyCalories: "3000",
+        dailyCalories: "2540",
         dietWeek: 1,
-        targetWeight: 80,
-        macroProtein: "176",
-        macroCarbs: "433",
-        macroFat: "64",
+        targetWeight: 100,
+        macroProtein: "200",
+        macroCarbs: "300",
+        macroFat: "60",
         waterMl: 0,
         waterDate: ""
       },
@@ -1804,17 +1792,15 @@
       if (stepsSubEl) stepsSubEl.textContent = `a 7 km/h • ${mins} min`;
 
       // Macros & Water
-      const pVal = Number(state.profile.macroProtein) || 176;
-      const baseC = Number(state.profile.macroCarbs) || 433;
-      const week = Math.max(1, Number(state.profile.dietWeek) || 1);
-      const adjC = Math.max(0, Math.round(baseC - (week - 1) * 12.5));
-      const gVal = Number(state.profile.macroFat) || 64;
+      const pVal = Number(state.profile.macroProtein) || 200;
+      const cVal = Number(state.profile.macroCarbs) || 300;
+      const gVal = Number(state.profile.macroFat) || 60;
 
       const mpEl = document.getElementById("homeMacroProteinVal");
       const mcEl = document.getElementById("homeMacroCarbsVal");
       const mgEl = document.getElementById("homeMacroFatVal");
       if (mpEl) mpEl.textContent = `${pVal} g`;
-      if (mcEl) mcEl.textContent = `${adjC} g`;
+      if (mcEl) mcEl.textContent = `${cVal} g`;
       if (mgEl) mgEl.textContent = `${gVal} g`;
 
       const todayStr = now.toISOString().slice(0, 10);
@@ -1823,7 +1809,7 @@
         state.profile.waterMl = 0;
         saveState();
       }
-      const weightKg = Number(state.profile.targetWeight) || 80;
+      const weightKg = Number(state.profile.targetWeight) || 100;
       const waterGoal = weightKg * 35;
       const waterCons = Number(state.profile.waterMl) || 0;
       const wConsEl = document.getElementById("homeWaterConsumedVal");
@@ -2929,10 +2915,10 @@
       document.getElementById("profileNameInput").value = state.profile.name || "";
       document.getElementById("profileBirthDateInput").value = state.profile.birthDate || "1995-03-04";
       document.getElementById("profileUsdRateInput").value = state.rates.USD || 5.75;
-      document.getElementById("inputDailyCalories").value = state.profile.dailyCalories || "3000";
-      document.getElementById("inputMacroProtein").value = state.profile.macroProtein || "176";
-      document.getElementById("inputMacroCarbs").value = state.profile.macroCarbs || "433";
-      document.getElementById("inputMacroFat").value = state.profile.macroFat || "64";
+      document.getElementById("inputDailyCalories").value = state.profile.dailyCalories || "2540";
+      document.getElementById("inputMacroProtein").value = state.profile.macroProtein || "200";
+      document.getElementById("inputMacroCarbs").value = state.profile.macroCarbs || "300";
+      document.getElementById("inputMacroFat").value = state.profile.macroFat || "60";
       setLifeExpectancy(state.profile.expectancy || 100);
       updateDietUI();
       renderProfileAvatar();
@@ -2986,7 +2972,7 @@
     }
 
     function changeDailyCalories(delta) {
-      const current = Number(String(state.profile.dailyCalories || "3000").replace(/\D/g, "")) || 0;
+      const current = Number(String(state.profile.dailyCalories || "2540").replace(/\D/g, "")) || 0;
       const next = Math.max(0, current + delta);
       state.profile.dailyCalories = String(next);
       const calInput = document.getElementById("inputDailyCalories");
@@ -2995,26 +2981,24 @@
     }
 
     function changeTargetWeight(delta) {
-      const next = Math.min(250, Math.max(30, (Number(state.profile.targetWeight) || 80) + delta));
+      const next = Math.min(250, Math.max(30, (Number(state.profile.targetWeight) || 100) + delta));
       state.profile.targetWeight = next;
       updateDietUI();
       recalculateMacrosFromWeightAndCalories();
     }
 
     function updateDietUI() {
-      const wLabel = document.getElementById("dietWeekLabel");
       const twLabel = document.getElementById("targetWeightLabel");
-      if (wLabel) wLabel.textContent = `Sem ${state.profile.dietWeek || 1}/12`;
-      if (twLabel) twLabel.textContent = `${state.profile.targetWeight || 80} kg`;
+      if (twLabel) twLabel.textContent = `${state.profile.targetWeight || 100} kg`;
     }
 
     function recalculateMacrosFromWeightAndCalories() {
-      const weight = Number(state.profile.targetWeight) || 80;
-      const calories = Number(String(document.getElementById("inputDailyCalories").value || state.profile.dailyCalories || "3000").replace(/\D/g, "")) || 0;
+      const weight = Number(state.profile.targetWeight) || 0;
+      const calories = Number(String(document.getElementById("inputDailyCalories").value || state.profile.dailyCalories || "2540").replace(/\D/g, "")) || 0;
 
-      const protein = Math.round(weight * 2.1);
-      const fat = Math.round(weight * 0.9);
-      const remainingCals = calories - (protein * 4) - (fat * 4);
+      const protein = Math.round(weight * 2.0);
+      const fat = Math.round(weight * 0.6);
+      const remainingCals = calories - (protein * 4) - (fat * 9);
       const baseCarbs = Math.max(0, Math.round(remainingCals / 4));
 
       state.profile.dailyCalories = String(calories);
@@ -3036,10 +3020,10 @@
         recalculateMacrosFromWeightAndCalories();
         return;
       }
-      state.profile.dailyCalories = document.getElementById("inputDailyCalories").value || "3000";
-      state.profile.macroProtein = document.getElementById("inputMacroProtein").value || "176";
-      state.profile.macroCarbs = document.getElementById("inputMacroCarbs").value || "433";
-      state.profile.macroFat = document.getElementById("inputMacroFat").value || "64";
+      state.profile.dailyCalories = document.getElementById("inputDailyCalories").value || "2540";
+      state.profile.macroProtein = document.getElementById("inputMacroProtein").value || "200";
+      state.profile.macroCarbs = document.getElementById("inputMacroCarbs").value || "300";
+      state.profile.macroFat = document.getElementById("inputMacroFat").value || "60";
     }
 
     function openCalorieCalculator(e) {
@@ -3053,10 +3037,10 @@
       if (!isNaN(parsedUsd) && parsedUsd > 0) {
         state.rates.USD = parsedUsd;
       }
-      state.profile.dailyCalories = document.getElementById("inputDailyCalories").value || "3000";
-      state.profile.macroProtein = document.getElementById("inputMacroProtein").value || "176";
-      state.profile.macroCarbs = document.getElementById("inputMacroCarbs").value || "433";
-      state.profile.macroFat = document.getElementById("inputMacroFat").value || "64";
+      state.profile.dailyCalories = document.getElementById("inputDailyCalories").value || "2540";
+      state.profile.macroProtein = document.getElementById("inputMacroProtein").value || "200";
+      state.profile.macroCarbs = document.getElementById("inputMacroCarbs").value || "300";
+      state.profile.macroFat = document.getElementById("inputMacroFat").value || "60";
       saveState();
       closeModal("profileModal");
       renderAll();
