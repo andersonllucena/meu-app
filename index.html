@@ -979,8 +979,11 @@
         </div>
 
         <div class="flex items-center gap-2.5 mt-5">
-          <button type="button" id="deletePendingBtn" onclick="deletePending()" class="hidden px-5 py-3.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs">
+          <button type="button" id="deletePendingBtn" onclick="deletePending()" class="hidden px-4 py-3.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs">
             Excluir
+          </button>
+          <button type="button" id="payPendingBtn" onclick="markPendingPaid()" class="hidden px-4 py-3.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs">
+            ✓ Pago
           </button>
           <button type="button" onclick="savePending()" class="flex-1 py-3.5 rounded-full bg-[#111214] text-white font-extrabold text-sm">
             Salvar Pendência
@@ -1733,26 +1736,26 @@
       if (dailyCostEl) dailyCostEl.textContent = formatMoney(dailyCostBRL, true);
 
       const cash = calcCashBalances();
-      const cashBalEl = document.getElementById("homeCashBalanceValue");
-      const cashNetEl = document.getElementById("homeCashNetSub");
-      if (cashBalEl) cashBalEl.textContent = formatMoney(cash.totalAccounts, true);
-      if (cashNetEl) cashNetEl.textContent = `líquido: ${formatMoney(cash.netCash, true)}`;
-
-      // Pendings Banner
+      // Pendings Banner (próxima pendência individual, não a soma)
       const pendList = state.pendings || [];
       const pendTotalEl = document.getElementById("homePendingsTotalVal");
       const pendSubEl = document.getElementById("homePendingsNextSub");
       const pendDateEl = document.getElementById("homePendingsDateBadge");
-      if (pendTotalEl) pendTotalEl.textContent = formatMoney(cash.totalPendings, true);
       if (pendList.length > 0) {
-        const sortedP = pendList.slice().sort((a, b) => (a.dueDate || "").localeCompare(b.dueDate || ""));
+        const sortedP = pendList.slice().sort((a, b) => (a.dueDate || "9999-12-31").localeCompare(b.dueDate || "9999-12-31"));
         const nextP = sortedP[0];
+        if (pendTotalEl) pendTotalEl.textContent = formatMoney(nextP.amount, true);
         if (pendSubEl) pendSubEl.textContent = nextP.name;
-        if (pendDateEl && nextP.dueDate) {
-          const [, m, d] = nextP.dueDate.split("-");
-          pendDateEl.textContent = `${d}/${m}`;
+        if (pendDateEl) {
+          if (nextP.dueDate) {
+            const [, m, d] = nextP.dueDate.split("-");
+            pendDateEl.textContent = `${d}/${m}`;
+          } else {
+            pendDateEl.textContent = "";
+          }
         }
       } else {
+        if (pendTotalEl) pendTotalEl.textContent = formatMoney(0, true);
         if (pendSubEl) pendSubEl.textContent = "Nenhuma pendência";
         if (pendDateEl) pendDateEl.textContent = "";
       }
@@ -2048,13 +2051,12 @@
       ];
 
       let html = "";
-
       groupOrder.forEach(groupName => {
         const groupCats = cats.filter(c => (c.group || "OUTRAS") === groupName);
         if (groupCats.length === 0) return;
 
         html += `
-          <div class="pt-2.5 pb-0.5 px-1 flex items-center justify-between">
+          <div class="pt-2 pb-1 px-1 flex items-center justify-between">
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">${groupName}</span>
             <span class="text-[10px] font-bold text-zinc-400 tabular-nums">${groupCats.length}</span>
           </div>
@@ -2842,6 +2844,7 @@
         document.getElementById("pendAmountInput").value = p.amount;
         document.getElementById("pendDateInput").value = p.dueDate || "";
         document.getElementById("deletePendingBtn").classList.remove("hidden");
+        document.getElementById("payPendingBtn").classList.remove("hidden");
       } else {
         document.getElementById("pendingModalTitle").textContent = "Nova Pendência";
         document.getElementById("pendNameInput").value = "";
@@ -2849,8 +2852,18 @@
         document.getElementById("pendAmountInput").value = "";
         document.getElementById("pendDateInput").value = new Date().toISOString().slice(0, 10);
         document.getElementById("deletePendingBtn").classList.add("hidden");
+        document.getElementById("payPendingBtn").classList.add("hidden");
       }
       document.getElementById("pendingModal").classList.remove("hidden");
+    }
+
+    function markPendingPaid() {
+      if (!editingPendingId) return;
+      state.pendings = state.pendings.filter(x => x.id !== editingPendingId);
+      saveState();
+      closeModal("pendingModal");
+      renderAll();
+      showToast("Pendência paga");
     }
 
     function savePending() {
