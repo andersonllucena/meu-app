@@ -1029,6 +1029,24 @@
             </div>
           </div>
 
+          <div class="bg-[#F4F5F7] p-3.5 rounded-2xl border border-[#E2E5EA] flex items-center justify-between gap-2">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500">Cotação do Dólar (USD)</span>
+              <span class="text-[10px] font-medium text-zinc-400">valor manual</span>
+            </div>
+            <div class="flex items-baseline gap-1 bg-white px-3 py-1.5 rounded-full border border-[#E2E5EA] shadow-2xs">
+              <span class="text-xs font-bold text-zinc-400">R$</span>
+              <input
+                id="profileUsdRateInput"
+                type="number"
+                step="0.01"
+                min="0.01"
+                placeholder="5.75"
+                class="w-16 bg-transparent text-center font-display font-extrabold text-sm text-[#111214] placeholder-zinc-400 focus:outline-none tabular-nums"
+              />
+            </div>
+          </div>
+
           <!-- Calorias Diárias & Planejamento de Dieta no Perfil -->
           <div class="pt-3 border-t border-zinc-100 space-y-3 tabular-nums">
             <div class="bg-[#F4F5F7] p-3.5 rounded-2xl border border-[#E2E5EA] flex items-center justify-between gap-2">
@@ -1411,7 +1429,15 @@
     // =========================================================================
     // CURRENCY HELPERS
     // =========================================================================
-    const CURRENCY_ORDER = ["BRL", "USD", "CHF", "NOK", "SATS"];
+    const CURRENCY_ORDER = ["BRL", "USD", "SATS"];
+
+    function getBtcPriceBRL() {
+      const btcAsset = (state.assets || []).find(a =>
+        String(a.ticker || "").trim().toUpperCase() === "BTC" || a.icon === "₿"
+      );
+      const assetPrice = btcAsset ? Number(btcAsset.price) : 0;
+      return assetPrice > 0 ? assetPrice : (Number(state.rates.BTC_BRL) || 520000);
+    }
 
     function cycleCurrency() {
       const idx = CURRENCY_ORDER.indexOf(state.currency);
@@ -1424,9 +1450,7 @@
       const v = Number(valBRL) || 0;
       switch (state.currency) {
         case "USD": return v / (state.rates.USD || 5.75);
-        case "CHF": return v / (state.rates.CHF || 6.45);
-        case "NOK": return v / (state.rates.NOK || 0.52);
-        case "SATS": return (v / (state.rates.BTC_BRL || 520000)) * SATS_PER_BTC;
+        case "SATS": return (v / getBtcPriceBRL()) * SATS_PER_BTC;
         default: return v;
       }
     }
@@ -1436,7 +1460,7 @@
       if (state.currency === "SATS") {
         return Math.round(conv).toLocaleString("pt-BR") + " sats";
       }
-      const symMap = { BRL: "R$", USD: "US$", CHF: "CHF", NOK: "kr" };
+      const symMap = { BRL: "R$", USD: "US$" };
       const sym = symMap[state.currency] || "R$";
       const decimals = compact ? 0 : 2;
       const formatted = conv.toLocaleString("pt-BR", {
@@ -1455,7 +1479,7 @@
           suffix: "sats"
         };
       }
-      const symMap = { BRL: "R$", USD: "US$", CHF: "CHF", NOK: "kr" };
+      const symMap = { BRL: "R$", USD: "US$" };
       const decimals = compact ? 0 : 2;
       return {
         prefix: symMap[state.currency] || "R$",
@@ -2881,6 +2905,7 @@
     function openProfileModal() {
       document.getElementById("profileNameInput").value = state.profile.name || "";
       document.getElementById("profileBirthDateInput").value = state.profile.birthDate || "1995-03-04";
+      document.getElementById("profileUsdRateInput").value = state.rates.USD || 5.75;
       document.getElementById("inputDailyCalories").value = state.profile.dailyCalories || "3000";
       document.getElementById("inputMacroProtein").value = state.profile.macroProtein || "176";
       document.getElementById("inputMacroCarbs").value = state.profile.macroCarbs || "433";
@@ -3001,6 +3026,10 @@
     function saveProfileData() {
       state.profile.name = (document.getElementById("profileNameInput").value || "").trim() || "Lucas";
       state.profile.birthDate = document.getElementById("profileBirthDateInput").value || "1995-03-04";
+      const parsedUsd = parseFloat(document.getElementById("profileUsdRateInput").value);
+      if (!isNaN(parsedUsd) && parsedUsd > 0) {
+        state.rates.USD = parsedUsd;
+      }
       state.profile.dailyCalories = document.getElementById("inputDailyCalories").value || "3000";
       state.profile.macroProtein = document.getElementById("inputMacroProtein").value || "176";
       state.profile.macroCarbs = document.getElementById("inputMacroCarbs").value || "433";
@@ -3092,6 +3121,9 @@
     }
 
     function renderAll() {
+      if (!CURRENCY_ORDER.includes(state.currency)) {
+        state.currency = "BRL";
+      }
       const curLabel = document.getElementById("currencyPillLabel");
       if (curLabel) curLabel.textContent = state.currency || "BRL";
 
