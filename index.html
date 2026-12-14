@@ -1967,7 +1967,7 @@
       // Bar Chart: Paridade de Poder de Compra (Carteira vs Inflação Pessoal vs Ganho Real)
       if (eyebrow) eyebrow.textContent = "paridade de poder de compra";
       const portPct = calcPortfolioReturnPct();
-      const infPct = calcPersonalInflationPct(state.selectedCategory || "all");
+      const infPct = calcPersonalInflationPct("all");
       const realGainPct = portPct - infPct;
 
       if (totalBadge) {
