@@ -1031,7 +1031,7 @@
 
           <!-- Calorias Diárias & Planejamento de Dieta no Perfil -->
           <div class="pt-3 border-t border-zinc-100 space-y-3 tabular-nums">
-            <div onclick="document.getElementById('inputDailyCalories').focus()" class="bg-[#F4F5F7] p-3.5 rounded-2xl border border-[#E2E5EA] flex items-center justify-between gap-2 cursor-pointer">
+            <div class="bg-[#F4F5F7] p-3.5 rounded-2xl border border-[#E2E5EA] flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <span class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500">Calorias Diárias</span>
                 <div class="flex items-center gap-1.5 mt-0.5">
@@ -1047,16 +1047,20 @@
                   </a>
                 </div>
               </div>
-              <div class="flex items-baseline gap-1 shrink-0">
-                <input
-                  id="inputDailyCalories"
-                  type="text"
-                  inputmode="numeric"
-                  placeholder="3000"
-                  oninput="onBodyMetricsChange()"
-                  class="w-20 bg-transparent text-right font-display font-extrabold text-2xl text-[#111214] placeholder-zinc-400 leading-none focus:outline-none tabular-nums"
-                />
-                <span class="text-xs font-extrabold text-zinc-500">kcal</span>
+              <div class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-full border border-[#E2E5EA] shadow-2xs shrink-0">
+                <button type="button" onclick="changeDailyCalories(-10)" aria-label="Diminuir 10 calorias" class="w-6 h-6 rounded-full bg-[#F4F5F7] text-xs font-extrabold text-[#111214] flex items-center justify-center active:scale-90">◀</button>
+                <div class="flex items-baseline gap-0.5 px-1">
+                  <input
+                    id="inputDailyCalories"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="3000"
+                    oninput="onBodyMetricsChange()"
+                    class="w-14 bg-transparent text-center font-display font-extrabold text-sm text-[#111214] placeholder-zinc-400 leading-none focus:outline-none tabular-nums"
+                  />
+                  <span class="text-[11px] font-extrabold text-zinc-500">kcal</span>
+                </div>
+                <button type="button" onclick="changeDailyCalories(10)" aria-label="Aumentar 10 calorias" class="w-6 h-6 rounded-full bg-[#F4F5F7] text-xs font-extrabold text-[#111214] flex items-center justify-center active:scale-90">▶</button>
               </div>
             </div>
 
@@ -1073,7 +1077,7 @@
             </div>
 
             <div class="bg-[#F4F5F7] p-3 rounded-2xl border border-[#E2E5EA] flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Peso-Alvo</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Peso</span>
               <div class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-full border border-[#E2E5EA] shadow-2xs">
                 <button type="button" onclick="changeTargetWeight(-1)" aria-label="Diminuir peso" class="w-6 h-6 rounded-full bg-[#F4F5F7] text-xs font-extrabold text-[#111214] flex items-center justify-center active:scale-90">◀</button>
                 <span id="targetWeightLabel" class="font-display font-extrabold text-sm text-[#111214] px-1.5 tabular-nums">80 kg</span>
@@ -2933,10 +2937,20 @@
       updateDietUI();
     }
 
+    function changeDailyCalories(delta) {
+      const current = Number(String(state.profile.dailyCalories || "3000").replace(/\D/g, "")) || 0;
+      const next = Math.max(0, current + delta);
+      state.profile.dailyCalories = String(next);
+      const calInput = document.getElementById("inputDailyCalories");
+      if (calInput) calInput.value = state.profile.dailyCalories;
+      recalculateMacrosFromWeightAndCalories();
+    }
+
     function changeTargetWeight(delta) {
-      const next = Math.min(200, Math.max(40, (Number(state.profile.targetWeight) || 80) + delta));
+      const next = Math.min(250, Math.max(30, (Number(state.profile.targetWeight) || 80) + delta));
       state.profile.targetWeight = next;
       updateDietUI();
+      recalculateMacrosFromWeightAndCalories();
     }
 
     function updateDietUI() {
@@ -2946,21 +2960,51 @@
       if (twLabel) twLabel.textContent = `${state.profile.targetWeight || 80} kg`;
     }
 
+    function recalculateMacrosFromWeightAndCalories() {
+      const weight = Number(state.profile.targetWeight) || 80;
+      const calories = Number(String(document.getElementById("inputDailyCalories").value || state.profile.dailyCalories || "3000").replace(/\D/g, "")) || 0;
+
+      const protein = Math.round(weight * 2.1);
+      const fat = Math.round(weight * 0.9);
+      const remainingCals = calories - (protein * 4) - (fat * 4);
+      const baseCarbs = Math.max(0, Math.round(remainingCals / 4));
+
+      state.profile.dailyCalories = String(calories);
+      state.profile.macroProtein = String(protein);
+      state.profile.macroFat = String(fat);
+      state.profile.macroCarbs = String(baseCarbs);
+
+      const pInput = document.getElementById("inputMacroProtein");
+      const cInput = document.getElementById("inputMacroCarbs");
+      const fInput = document.getElementById("inputMacroFat");
+      if (pInput) pInput.value = state.profile.macroProtein;
+      if (cInput) cInput.value = state.profile.macroCarbs;
+      if (fInput) fInput.value = state.profile.macroFat;
+    }
+
     function onBodyMetricsChange() {
-      state.profile.dailyCalories = document.getElementById("inputDailyCalories").value;
-      state.profile.macroProtein = document.getElementById("inputMacroProtein").value;
-      state.profile.macroCarbs = document.getElementById("inputMacroCarbs").value;
-      state.profile.macroFat = document.getElementById("inputMacroFat").value;
+      const calInput = document.getElementById("inputDailyCalories");
+      if (calInput && document.activeElement === calInput) {
+        recalculateMacrosFromWeightAndCalories();
+        return;
+      }
+      state.profile.dailyCalories = document.getElementById("inputDailyCalories").value || "3000";
+      state.profile.macroProtein = document.getElementById("inputMacroProtein").value || "176";
+      state.profile.macroCarbs = document.getElementById("inputMacroCarbs").value || "433";
+      state.profile.macroFat = document.getElementById("inputMacroFat").value || "64";
     }
 
     function openCalorieCalculator(e) {
-      e.stopPropagation();
+      if (e) e.stopPropagation();
     }
 
     function saveProfileData() {
-      state.profile.name = document.getElementById("profileNameInput").value;
+      state.profile.name = (document.getElementById("profileNameInput").value || "").trim() || "Lucas";
       state.profile.birthDate = document.getElementById("profileBirthDateInput").value || "1995-03-04";
-      onBodyMetricsChange();
+      state.profile.dailyCalories = document.getElementById("inputDailyCalories").value || "3000";
+      state.profile.macroProtein = document.getElementById("inputMacroProtein").value || "176";
+      state.profile.macroCarbs = document.getElementById("inputMacroCarbs").value || "433";
+      state.profile.macroFat = document.getElementById("inputMacroFat").value || "64";
       saveState();
       closeModal("profileModal");
       renderAll();
@@ -2968,7 +3012,79 @@
     }
 
     // =========================================================================
-    // MODAL & GLOBAL RENDER
+    // WORKOUT & HABITS MODALS
+    // =========================================================================
+    function openWorkoutModal() {
+      document.getElementById("workoutBfInput").value = state.workout.bf || "14.0";
+      document.getElementById("workoutDaySelect").value = state.workout.selectedDay || "seg";
+      onWorkoutDaySelectChange();
+      document.getElementById("workoutModal").classList.remove("hidden");
+    }
+
+    function onWorkoutDaySelectChange() {
+      const dayKey = document.getElementById("workoutDaySelect").value || "seg";
+      state.workout.selectedDay = dayKey;
+      const dayData = state.workout.days[dayKey] || { focus: "", exercises: [] };
+      document.getElementById("workoutDayFocusInput").value = dayData.focus || "";
+      renderWorkoutExercisesList();
+    }
+
+    function renderWorkoutExercisesList() {
+      const dayKey = state.workout.selectedDay || "seg";
+      const list = (state.workout.days[dayKey] && state.workout.days[dayKey].exercises) || [];
+      const container = document.getElementById("workoutExercisesList");
+      if (!container) return;
+      container.innerHTML = list.map(ex => `
+        <div class="flex items-center justify-between bg-[#F4F5F7] px-3 py-2 rounded-xl text-xs font-bold">
+          <span>${ex.name} • <span class="text-zinc-500">${ex.load} (${ex.reps})</span></span>
+          <button type="button" onclick="removeWorkoutExercise('${ex.id}')" class="text-rose-600 font-bold">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function addWorkoutExercise() {
+      const name = (document.getElementById("newExNameInput").value || "").trim();
+      if (!name) return;
+      const load = (document.getElementById("newExLoadInput").value || "").trim() || "-";
+      const reps = (document.getElementById("newExRepsInput").value || "").trim() || "-";
+      const dayKey = state.workout.selectedDay || "seg";
+      if (!state.workout.days[dayKey]) state.workout.days[dayKey] = { focus: "", exercises: [] };
+      state.workout.days[dayKey].exercises.push({ id: "ex-" + Date.now(), name, load, reps });
+      document.getElementById("newExNameInput").value = "";
+      document.getElementById("newExLoadInput").value = "";
+      document.getElementById("newExRepsInput").value = "";
+      renderWorkoutExercisesList();
+    }
+
+    function removeWorkoutExercise(exId) {
+      const dayKey = state.workout.selectedDay || "seg";
+      if (state.workout.days[dayKey]) {
+        state.workout.days[dayKey].exercises = state.workout.days[dayKey].exercises.filter(e => e.id !== exId);
+        renderWorkoutExercisesList();
+      }
+    }
+
+    function saveWorkoutData() {
+      const dayKey = state.workout.selectedDay || "seg";
+      state.workout.bf = document.getElementById("workoutBfInput").value || "14.0";
+      if (!state.workout.days[dayKey]) state.workout.days[dayKey] = { focus: "", exercises: [] };
+      state.workout.days[dayKey].focus = document.getElementById("workoutDayFocusInput").value || "";
+      saveState();
+      closeModal("workoutModal");
+      showToast("Treino salvo");
+    }
+
+    function addDailyHabit() {
+      const inp = document.getElementById("newHabitTitleInput");
+      const title = (inp && inp.value || "").trim();
+      if (!title) return;
+      state.habits.push({ id: "hb-" + Date.now(), title, done: false });
+      inp.value = "";
+      saveState();
+    }
+
+    // =========================================================================
+    // MODAL & GLOBAL RENDERER
     // =========================================================================
     function closeModal(id) {
       const el = document.getElementById(id);
@@ -2984,8 +3100,8 @@
       renderHome();
       renderBrazilCost();
       renderPortfolio();
-      renderAgenda();
       renderCashflow();
+      renderAgenda();
       switchTab(state.activeTab || "home");
     }
 
