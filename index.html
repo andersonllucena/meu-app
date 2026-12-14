@@ -1058,12 +1058,23 @@
 
           <!-- Calorias Diárias & Planejamento de Dieta no Perfil -->
           <div class="pt-3 border-t border-zinc-100 space-y-3 tabular-nums">
-            <div onclick="document.getElementById('inputDailyCalories').focus()" class="bg-[#F4F5F7] p-3.5 rounded-2xl border border-[#E2E5EA] flex items-center justify-between cursor-pointer">
-              <div>
+            <div onclick="document.getElementById('inputDailyCalories').focus()" class="bg-[#F4F5F7] p-3.5 rounded-2xl border border-[#E2E5EA] flex items-center justify-between gap-2 cursor-pointer">
+              <div class="min-w-0">
                 <span class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500">Calorias Diárias</span>
-                <span class="text-[10px] font-medium text-zinc-400">toque para definir sua meta</span>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <span class="text-[10px] font-medium text-zinc-400">meta diária •</span>
+                  <a
+                    href="https://www.calculator.net/calorie-calculator.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="openCalorieCalculator(event)"
+                    class="text-[10px] font-extrabold text-[#111214] underline underline-offset-2 hover:text-zinc-600 transition-colors"
+                  >
+                    calcular
+                  </a>
+                </div>
               </div>
-              <div class="flex items-baseline gap-1">
+              <div class="flex items-baseline gap-1 shrink-0">
                 <input
                   id="inputDailyCalories"
                   type="text"
@@ -2126,6 +2137,22 @@
       if (hp) hp.textContent = `${Math.round(p)} g`;
       if (hc) hc.textContent = `${Math.round(c)} g`;
       if (hf) hf.textContent = `${Math.round(f)} g`;
+    }
+
+    function openCalorieCalculator(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const url = "https://www.calculator.net/calorie-calculator.html";
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) {
+        try {
+          window.top.location.href = url;
+        } catch (e) {
+          window.location.href = url;
+        }
+      }
     }
 
     function updateProfileExpectancyTag() {
