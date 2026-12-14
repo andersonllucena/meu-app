@@ -623,9 +623,15 @@
         </div>
 
         <div class="space-y-2.5 mb-3">
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Descrição</label>
-            <input id="itemNameInput" type="text" placeholder="Ex.: Supermercado, Academia..." class="w-full px-3.5 py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-bold text-zinc-900 focus:outline-none" />
+          <div class="grid grid-cols-3 gap-2">
+            <div class="col-span-2">
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Descrição</label>
+              <input id="itemNameInput" type="text" placeholder="Ex.: Carne, Fígado, Academia..." class="w-full px-3.5 py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-bold text-zinc-900 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Qtd</label>
+              <input id="itemQtyInput" type="number" step="0.01" min="0.01" value="1" oninput="updateKeypadPreview()" class="w-full px-3 py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-extrabold text-center text-zinc-900 tabular-nums focus:outline-none" />
+            </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
@@ -1317,11 +1323,11 @@
       homeBgImage: "",
       categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
       items: [
-        { id: "it-1", name: "Aluguel & Condomínio", category: "moradia", price: 2200, lastPrice: 2050, days: 30, checkDate: "2025-10-10" },
-        { id: "it-2", name: "Supermercado & Açougue", category: "alimentacao", price: 1100, lastPrice: 980, days: 30, checkDate: "2025-10-10" },
-        { id: "it-3", name: "Internet & Energia", category: "servicos", price: 320, lastPrice: 295, days: 30, checkDate: "2025-10-10" },
-        { id: "it-4", name: "Academia & Suplementos", category: "saude", price: 280, lastPrice: 260, days: 30, checkDate: "2025-10-10" },
-        { id: "it-5", name: "Combustível & Manutenção", category: "automovel", price: 450, lastPrice: 410, days: 30, checkDate: "2025-10-10" }
+        { id: "it-1", name: "Aluguel & Condomínio", category: "moradia", qty: 1, price: 2200, lastPrice: 2050, days: 30, checkDate: "2025-10-10" },
+        { id: "it-2", name: "Supermercado & Açougue", category: "alimentacao", qty: 1, price: 1100, lastPrice: 980, days: 30, checkDate: "2025-10-10" },
+        { id: "it-3", name: "Internet & Energia", category: "servicos", qty: 1, price: 320, lastPrice: 295, days: 30, checkDate: "2025-10-10" },
+        { id: "it-4", name: "Academia & Suplementos", category: "saude", qty: 1, price: 280, lastPrice: 260, days: 30, checkDate: "2025-10-10" },
+        { id: "it-5", name: "Combustível & Manutenção", category: "automovel", qty: 1, price: 450, lastPrice: 410, days: 30, checkDate: "2025-10-10" }
       ],
       assets: [
         { id: "as-1", ticker: "IVVB11", name: "iShares S&P 500 FIC", jur: "Brasil", icon: "🇺🇸", targetPct: 30, qty: 110, price: 365.50, basePrice: 315.00 },
@@ -1620,7 +1626,8 @@
       return (state.items || []).reduce((sum, item) => {
         if (catFilter !== "all" && item.category !== catFilter) return sum;
         const days = Math.max(1, Number(item.days) || 30);
-        return sum + (Number(item.price) || 0) / days;
+        const qty = Math.max(0.001, Number(item.qty) || 1);
+        return sum + ((Number(item.price) || 0) * qty) / days;
       }, 0);
     }
 
@@ -1630,9 +1637,10 @@
       (state.items || []).forEach(item => {
         if (catFilter !== "all" && item.category !== catFilter) return;
         const days = Math.max(1, Number(item.days) || 30);
+        const qty = Math.max(0.001, Number(item.qty) || 1);
         const factor = 365 / days;
-        const cur = Number(item.price) || 0;
-        const base = Number(item.lastPrice) || 0;
+        const cur = (Number(item.price) || 0) * qty;
+        const base = (Number(item.lastPrice) || 0) * qty;
         if (cur > 0 && base > 0) {
           currentYearly += cur * factor;
           baseYearly += base * factor;
@@ -2085,14 +2093,17 @@
             ${catItems.length === 0
               ? `<div class="text-center py-3 text-xs text-zinc-400 font-medium">Nenhum item cadastrado</div>`
               : catItems.map(it => {
-                  const dCost = (Number(it.price) || 0) / Math.max(1, Number(it.days) || 30);
+                  const qty = Math.max(0.001, Number(it.qty) || 1);
+                  const totalPrice = (Number(it.price) || 0) * qty;
+                  const dCost = totalPrice / Math.max(1, Number(it.days) || 30);
                   const diffPct = it.lastPrice > 0 ? (((it.price - it.lastPrice) / it.lastPrice) * 100) : 0;
+                  const qtyBadge = qty !== 1 ? `${qty.toLocaleString("pt-BR")}× ` : "";
                   return `
                     <div onclick="event.stopPropagation(); openEditItemModal('${it.id}')" class="flex items-center justify-between gap-2 bg-[#F4F5F7] hover:bg-zinc-200/70 rounded-2xl px-3 py-2.5 cursor-pointer transition-colors">
                       <div class="min-w-0">
-                        <div class="text-xs font-bold text-[#111214] truncate">${it.name}</div>
+                        <div class="text-xs font-bold text-[#111214] truncate">${qtyBadge}${it.name}</div>
                         <div class="text-[10px] font-semibold text-zinc-500 mt-0.5 tabular-nums">
-                          ${formatMoney(it.price, false)} / ${it.days}d •
+                          ${qty !== 1 ? `${qty.toLocaleString("pt-BR")} × ${formatMoney(it.price, false)} = ` : ""}${formatMoney(totalPrice, false)} / ${it.days}d •
                           <span class="${diffPct > 0 ? "text-rose-600" : "text-emerald-600"} font-bold">
                             ${diffPct >= 0 ? "+" : ""}${diffPct.toFixed(1)}%
                           </span>
@@ -2158,6 +2169,7 @@
 
       document.getElementById("keypadModalTitle").textContent = "Novo compromisso";
       document.getElementById("itemNameInput").value = "";
+      document.getElementById("itemQtyInput").value = "1";
       document.getElementById("itemDaysSelect").value = "30";
       document.getElementById("deleteItemBtn").classList.add("hidden");
       populateItemCategorySelect(defaultCatId || (state.selectedCategory !== "all" ? state.selectedCategory : "moradia"));
@@ -2177,6 +2189,7 @@
 
       document.getElementById("keypadModalTitle").textContent = "Editar compromisso";
       document.getElementById("itemNameInput").value = item.name;
+      document.getElementById("itemQtyInput").value = String(item.qty || 1);
       document.getElementById("itemDaysSelect").value = String(item.days || 30);
       document.getElementById("deleteItemBtn").classList.remove("hidden");
       populateItemCategorySelect(item.category);
@@ -2230,16 +2243,20 @@
       const val = activeCents / 100;
       document.getElementById("keypadDisplay").textContent = val.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-      const curVal = keypadCurrentCents / 100;
-      const baseVal = keypadBaseCents > 0 ? keypadBaseCents / 100 : curVal;
+      const qty = Math.max(0.001, parseFloat(String(document.getElementById("itemQtyInput").value || "1").replace(",", ".")) || 1);
+      const curUnitVal = keypadCurrentCents / 100;
+      const baseUnitVal = keypadBaseCents > 0 ? keypadBaseCents / 100 : curUnitVal;
+      const curTotalVal = curUnitVal * qty;
+      const baseTotalVal = baseUnitVal * qty;
       const days = Math.max(1, Number(document.getElementById("itemDaysSelect").value) || 30);
-      const dailyImpact = curVal / days;
+      const dailyImpact = curTotalVal / days;
 
-      document.getElementById("keypadDailyPreview").textContent = `Impacto diário: R$ ${dailyImpact.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / dia`;
-      document.getElementById("itemLastPriceSummary").textContent = `R$ ${baseVal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      document.getElementById("itemCurrentPriceSummary").textContent = `R$ ${curVal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      const qtyNote = qty !== 1 ? ` (${qty.toLocaleString("pt-BR")}×)` : "";
+      document.getElementById("keypadDailyPreview").textContent = `Total${qtyNote}: R$ ${curTotalVal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} • R$ ${dailyImpact.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / dia`;
+      document.getElementById("itemLastPriceSummary").textContent = `R$ ${baseTotalVal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById("itemCurrentPriceSummary").textContent = `R$ ${curTotalVal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-      const pct = baseVal > 0 ? ((curVal - baseVal) / baseVal) * 100 : 0;
+      const pct = baseUnitVal > 0 ? ((curUnitVal - baseUnitVal) / baseUnitVal) * 100 : 0;
       const badge = document.getElementById("itemHistoryPctBadge");
       badge.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
     }
@@ -2250,6 +2267,7 @@
         showToast("Digite a descrição do item");
         return;
       }
+      const qty = Math.max(0.001, parseFloat(String(document.getElementById("itemQtyInput").value || "1").replace(",", ".")) || 1);
       const category = document.getElementById("itemCatSelect").value || "moradia";
       const days = Math.max(1, Number(document.getElementById("itemDaysSelect").value) || 30);
       const price = keypadCurrentCents / 100;
@@ -2258,12 +2276,13 @@
       if (editingItemId) {
         const idx = state.items.findIndex(i => i.id === editingItemId);
         if (idx >= 0) {
-          state.items[idx] = { ...state.items[idx], name, category, days, price, lastPrice };
+          state.items[idx] = { ...state.items[idx], name, qty, category, days, price, lastPrice };
         }
       } else {
         state.items.push({
           id: "it-" + Date.now(),
           name,
+          qty,
           category,
           days,
           price,
