@@ -1606,9 +1606,11 @@
       (state.assets || []).forEach(a => {
         const q = Number(a.qty) || 0;
         const p = Number(a.price) || 0;
-        const b = Number(a.basePrice) || p;
-        currentTotal += q * p;
-        baseTotal += q * b;
+        const b = Number(a.basePrice) || 0;
+        if (q > 0 && p > 0 && b > 0) {
+          currentTotal += q * p;
+          baseTotal += q * b;
+        }
       });
       if (baseTotal <= 0) return 0;
       return ((currentTotal - baseTotal) / baseTotal) * 100;
@@ -1630,9 +1632,11 @@
         const days = Math.max(1, Number(item.days) || 30);
         const factor = 365 / days;
         const cur = Number(item.price) || 0;
-        const base = Number(item.lastPrice) || cur;
-        currentYearly += cur * factor;
-        baseYearly += base * factor;
+        const base = Number(item.lastPrice) || 0;
+        if (cur > 0 && base > 0) {
+          currentYearly += cur * factor;
+          baseYearly += base * factor;
+        }
       });
       if (baseYearly <= 0) return 0;
       return ((currentYearly - baseYearly) / baseYearly) * 100;
