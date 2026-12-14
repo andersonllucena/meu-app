@@ -15,12 +15,18 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Saira+Stencil+One&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=Saira+Stencil+One&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
   <style>
     .font-stencil-dream {
       font-family: 'Saira Stencil One', 'Stardos Stencil', sans-serif;
       letter-spacing: -0.02em;
       transform: scaleY(1.12);
+    }
+
+    .font-plump {
+      font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.03em;
     }
 
     * {
@@ -117,6 +123,11 @@
 </head>
 <body>
   <div class="app-shell">
+    <!-- Full App Wallpaper Background -->
+    <div id="appBgWrapper" class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <img id="homeBgImageEl" src="" alt="" class="hidden w-full h-full object-cover" />
+    </div>
+
     <!-- ===================================================================== -->
     <!-- TOP HEADER                                                            -->
     <!-- ===================================================================== -->
@@ -131,6 +142,14 @@
       </button>
 
       <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Plano de Fundo -->
+        <button type="button" onclick="triggerBgImageUpload()" title="Alterar plano de fundo" aria-label="Alterar plano de fundo" class="w-8 h-8 rounded-full bg-white border border-zinc-200/80 text-zinc-600 hover:text-[#111214] flex items-center justify-center shadow-2xs active:scale-95 transition-transform">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+        </button>
+        <input id="homeBgUploadInput" type="file" accept="image/*" onchange="handleBgImageUpload(event)" class="hidden" />
+
         <!-- Backup / Restaurar -->
         <button type="button" onclick="exportPlanfinBackup()" title="Exportar Backup" aria-label="Exportar Backup" class="w-8 h-8 rounded-full bg-white border border-zinc-200/80 text-zinc-600 hover:text-[#111214] flex items-center justify-center shadow-2xs active:scale-95 transition-transform">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -154,45 +173,9 @@
 
         <!-- Seletor de Moeda -->
         <div class="relative">
-          <button type="button" id="currencyPillBtn" onclick="toggleCurrencyDropdown()" class="px-3 py-1.5 rounded-full bg-[#111214] text-white text-xs font-extrabold flex items-center gap-1 shadow-xs active:scale-95 transition-transform">
+          <button type="button" id="currencyPillBtn" onclick="cycleCurrency()" title="Alternar moeda" class="px-3 py-1.5 rounded-full bg-[#111214] text-white text-xs font-extrabold flex items-center gap-1 shadow-xs active:scale-95 transition-transform">
             <span id="currencyPillLabel">BRL</span>
-            <span class="text-[9px] text-zinc-400">▼</span>
           </button>
-
-          <div id="currencyDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white border border-zinc-200 rounded-2xl shadow-xl p-1.5 z-50 text-xs">
-            <button type="button" onclick="setCurrency('BRL')" class="w-full px-3 py-2 rounded-xl hover:bg-[#F4F5F7] flex items-center justify-between font-bold text-[#111214]">
-              <span>🇧🇷 Real (BRL)</span>
-              <span id="check-BRL" class="text-emerald-600">✓</span>
-            </button>
-            <button type="button" onclick="setCurrency('USD')" class="w-full px-3 py-2 rounded-xl hover:bg-[#F4F5F7] flex items-center justify-between font-bold text-[#111214]">
-              <div>
-                <span class="block text-left">🇺🇸 Dólar (USD)</span>
-                <span id="dropUsdRate" class="text-[10px] font-semibold text-zinc-400 block text-left">R$ 5,73</span>
-              </div>
-              <span id="check-USD" class="hidden text-emerald-600">✓</span>
-            </button>
-            <button type="button" onclick="setCurrency('CHF')" class="w-full px-3 py-2 rounded-xl hover:bg-[#F4F5F7] flex items-center justify-between font-bold text-[#111214]">
-              <div>
-                <span class="block text-left">🇨🇭 Franco (CHF)</span>
-                <span id="dropChfRate" class="text-[10px] font-semibold text-zinc-400 block text-left">R$ 6,45</span>
-              </div>
-              <span id="check-CHF" class="hidden text-emerald-600">✓</span>
-            </button>
-            <button type="button" onclick="setCurrency('NOK')" class="w-full px-3 py-2 rounded-xl hover:bg-[#F4F5F7] flex items-center justify-between font-bold text-[#111214]">
-              <div>
-                <span class="block text-left">🇳🇴 Coroa (NOK)</span>
-                <span id="dropNokRate" class="text-[10px] font-semibold text-zinc-400 block text-left">R$ 0,52</span>
-              </div>
-              <span id="check-NOK" class="hidden text-emerald-600">✓</span>
-            </button>
-            <button type="button" onclick="setCurrency('SATS')" class="w-full px-3 py-2 rounded-xl hover:bg-[#F4F5F7] flex items-center justify-between font-bold text-[#111214]">
-              <div>
-                <span class="block text-left">₿ Satoshis</span>
-                <span id="dropBtcRate" class="text-[10px] font-semibold text-zinc-400 block text-left">BTC R$ 271.960</span>
-              </div>
-              <span id="check-SATS" class="hidden text-emerald-600">✓</span>
-            </button>
-          </div>
         </div>
       </div>
     </header>
@@ -203,23 +186,17 @@
     </div>
 
     <!-- MAIN CONTENT VIEWPORT -->
-    <main id="mainViewport" class="app-scroll px-4 pt-3 space-y-3">
+    <main id="mainViewport" class="app-scroll px-4 pt-3 space-y-3 relative z-10">
 
       <!-- =================================================================== -->
       <!-- TAB 1: INÍCIO (PAINEL DE VIDA & SAÚDE)                              -->
       <!-- =================================================================== -->
       <section id="view-home" class="relative space-y-3 pb-6">
-        <!-- Subtle Background Image -->
-        <div class="pointer-events-none absolute -inset-x-4 -top-4 h-72 overflow-hidden opacity-20 z-0">
-          <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1080&q=90" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'" />
-          <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#F4F5F7]/70 to-[#F4F5F7]"></div>
-        </div>
-
         <!-- Bento Row 1: Patrimônio em destaque (largura total centralizada) -->
         <div class="relative z-10 tabular-nums">
-          <div onclick="switchTab('allweather')" class="hero-card p-4 text-white flex flex-col items-center justify-center text-center min-h-[112px] w-full cursor-pointer active:scale-[0.98] transition-transform">
+          <div onclick="switchTab('allweather')" class="hero-card p-4 text-white flex flex-col items-center justify-center text-center min-h-[120px] w-full overflow-hidden cursor-pointer active:scale-[0.98] transition-transform">
             <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Patrimônio</span>
-            <div id="homeNetWorthValue" class="font-display font-extrabold text-2xl text-white tracking-tight mt-1.5">
+            <div id="homeNetWorthValue" class="font-plump text-[clamp(2.3rem,10.5vw,3rem)] text-white tracking-tight mt-1.5 max-w-full whitespace-nowrap leading-none">
               R$ 112.477
             </div>
             <span class="text-[10px] font-medium text-zinc-400 mt-1.5">ver carteira →</span>
@@ -463,10 +440,6 @@
           <div class="w-full h-44 relative bg-[#F4F5F7] rounded-2xl p-2">
             <canvas id="brazilCostCanvas"></canvas>
           </div>
-
-          <div id="inflationChartFooter" class="flex items-center justify-between text-[11px] text-zinc-500 pt-1 tabular-nums">
-            <span>custo base 10 de outubro de 2025</span>
-          </div>
         </div>
 
         <!-- Strictly Vertical Categories List (Acordeão Exclusivo por Categoria) -->
@@ -491,12 +464,12 @@
         </div>
 
         <!-- Portfolio Value Overlapping Safe Withdrawal Card -->
-        <div class="relative z-20 flex items-baseline justify-center gap-1.5 pt-2 -mb-5 pointer-events-none font-display">
-          <span id="portHeroPrefix" class="text-xl font-extrabold text-[#111214]/85 tabular-nums drop-shadow-xs">R$</span>
-          <h1 id="portHeroValue" class="font-display font-extrabold text-[48px] tracking-tight leading-none text-[#111214] tabular-nums drop-shadow-[0_2px_6px_rgba(255,255,255,0.95)]">
-            112.476,50
+        <div class="relative z-20 flex items-baseline justify-center gap-1.5 pt-2 -mb-5 px-2 max-w-full overflow-hidden pointer-events-none font-plump">
+          <span id="portHeroPrefix" class="text-[clamp(24px,6.4vw,36px)] font-bold text-[#111214]/85 tabular-nums drop-shadow-xs shrink-0">R$</span>
+          <h1 id="portHeroValue" class="font-plump text-[clamp(54px,16.5vw,84px)] tracking-tight leading-none text-[#111214] tabular-nums whitespace-nowrap drop-shadow-[0_2px_6px_rgba(255,255,255,0.95)]">
+            112.477
           </h1>
-          <span id="portHeroSuffix" class="hidden text-sm font-bold text-amber-600 tabular-nums">sats</span>
+          <span id="portHeroSuffix" class="hidden text-base font-bold text-amber-600 tabular-nums shrink-0">sats</span>
         </div>
 
         <!-- Safe Withdrawal Block (Fixed 5% p.a.) -->
@@ -1256,247 +1229,317 @@
     const SATS_PER_BTC = 100000000;
 
     const DEFAULT_CATEGORIES = [
-      { id: "all", name: "Todos os Custos", icon: "🌐", color: "#111214" },
-      { id: "alimentacao", name: "Mercado & Alimentação", icon: "🥩", color: "#10B981" },
-      { id: "saude", name: "Saúde & Bem-estar", icon: "💪", color: "#0EA5E9" },
-      { id: "moradia", name: "Habitação", icon: "🏠", color: "#8B5CF6" },
-      { id: "transporte", name: "Transporte", icon: "🚗", color: "#F97316" },
-      { id: "servicos", name: "Serviços", icon: "💻", color: "#64748B" }
+      // 1. CASA & DIA A DIA
+      { id: "moradia", name: "HABITAÇÃO", icon: "🏠", color: "#8B5CF6", group: "CASA & DIA A DIA" },
+      { id: "alimentacao", name: "ALIMENTAÇÃO", icon: "🥩", color: "#10B981", group: "CASA & DIA A DIA" },
+      { id: "moveis_lar", name: "MÓVEIS", icon: "🛋️", color: "#854D0E", group: "CASA & DIA A DIA" },
+      { id: "limpeza_higiene", name: "LIMPEZA & HIGIENE", icon: "🧴", color: "#06B6D4", group: "CASA & DIA A DIA" },
+      { id: "servicos", name: "SERVIÇOS", icon: "💻", color: "#64748B", group: "CASA & DIA A DIA" },
+      { id: "assinaturas", name: "ASSINATURAS", icon: "🔁", color: "#14B8A6", group: "CASA & DIA A DIA" },
+      { id: "custos_fixos", name: "CUSTOS FIXOS", icon: "📌", color: "#334155", group: "CASA & DIA A DIA" },
+      // 2. PESSOAL & SAÚDE
+      { id: "saude", name: "SAÚDE", icon: "💪", color: "#0EA5E9", group: "PESSOAL & SAÚDE" },
+      { id: "vestimenta", name: "VESTIMENTA", icon: "👕", color: "#EC4899", group: "PESSOAL & SAÚDE" },
+      { id: "procedimentos_esteticos", name: "ESTÉTICA", icon: "✨", color: "#F43F5E", group: "PESSOAL & SAÚDE" },
+      { id: "skin_care", name: "SKIN CARE", icon: "💧", color: "#DB2777", group: "PESSOAL & SAÚDE" },
+      { id: "planos", name: "PLANOS", icon: "📋", color: "#0284C7", group: "PESSOAL & SAÚDE" },
+      // 3. MOBILIDADE & AUTOMÓVEL
+      { id: "transporte", name: "TRANSPORTE", icon: "🚗", color: "#F97316", group: "MOBILIDADE & AUTOMÓVEL" },
+      { id: "automovel", name: "AUTOMÓVEL", icon: "🚘", color: "#EA580C", group: "MOBILIDADE & AUTOMÓVEL" },
+      { id: "estetica_automotiva", name: "ESTÉTICA AUTO", icon: "🧼", color: "#0891B2", group: "MOBILIDADE & AUTOMÓVEL" },
+      // 4. TRABALHO, EQUIPAMENTOS & CAPEX
+      { id: "comercial", name: "COMERCIAL", icon: "🏢", color: "#475569", group: "TRABALHO & EQUIPAMENTOS" },
+      { id: "freelancers", name: "FREELANCERS", icon: "🧑‍💻", color: "#6366F1", group: "TRABALHO & EQUIPAMENTOS" },
+      { id: "capex", name: "CAPEX", icon: "🏗️", color: "#D97706", group: "TRABALHO & EQUIPAMENTOS" },
+      { id: "ferramentas", name: "FERRAMENTAS", icon: "🛠️", color: "#78716C", group: "TRABALHO & EQUIPAMENTOS" },
+      { id: "eletronicos", name: "ELETRÔNICOS", icon: "🔌", color: "#2563EB", group: "TRABALHO & EQUIPAMENTOS" },
+      // 5. VIAGENS
+      { id: "eixo_sul", name: "EIXO SUL", icon: "🧭", color: "#16A34A", group: "VIAGENS" },
+      { id: "eixo_transiberiano", name: "EIXO TRANSIBERIANO", icon: "🚂", color: "#4F46E5", group: "VIAGENS" },
+      { id: "eixo_asiatico", name: "EIXO ASIÁTICO", icon: "🌏", color: "#E11D48", group: "VIAGENS" },
+      { id: "eixo_americano", name: "EIXO AMERICANO", icon: "🌎", color: "#9333EA", group: "VIAGENS" }
     ];
 
-    const INITIAL_ITEMS = [
-      { id: "i1", name: "Alimentação & Mercado", catId: "alimentacao", priceBRL: 1407.12, lastPriceBRL: 1282.19, days: 30, checkDate: "2025-10-10" },
-      { id: "i2", name: "Moradia & Energia", catId: "moradia", priceBRL: 1247.67, lastPriceBRL: 1183.56, days: 30, checkDate: "2025-10-10" },
-      { id: "i3", name: "Mobilidade & Combustível", catId: "transporte", priceBRL: 692.05, lastPriceBRL: 641.10, days: 30, checkDate: "2025-10-10" },
-      { id: "i4", name: "Academia, Saúde & Treino", catId: "saude", priceBRL: 414.54, lastPriceBRL: 394.52, days: 30, checkDate: "2025-10-10" },
-      { id: "i5", name: "Ferramentas, Software & Outros", catId: "servicos", priceBRL: 355.07, lastPriceBRL: 336.99, days: 30, checkDate: "2025-10-10" }
-    ];
-
-    const INITIAL_ASSETS = [
-      { id: "a1", ticker: "V3AA", name: "Vanguard ESG Global All Cap UCITS ETF", jurisdiction: "Exterior", icon: "🌍", priceBRL: 154.50, basePriceBRL: 135.00, qty: 300, targetPct: 60 },
-      { id: "a3", ticker: "B5P211", name: "It Now IMA-B5 P2 Fundo de Índice", jurisdiction: "Brasil", icon: "🏛️", priceBRL: 103.50, basePriceBRL: 92.00, qty: 149.2754, targetPct: 20 },
-      { id: "a5", ticker: "IB01", name: "iShares $ Treasury Bond 0-1yr UCITS ETF", jurisdiction: "Exterior", icon: "🇺🇸", priceBRL: 645.00, basePriceBRL: 580.00, qty: 23.9535, targetPct: 20 }
-    ];
-
-    const AGENDA_DAYS = [
-      { id: "dom", label: "Domingo" },
-      { id: "seg", label: "Segunda-feira" },
-      { id: "ter", label: "Terça-feira" },
-      { id: "qua", label: "Quarta-feira" },
-      { id: "qui", label: "Quinta-feira" },
-      { id: "sex", label: "Sexta-feira" },
-      { id: "sab", label: "Sábado" }
-    ];
-
-    let state = {
+    const DEFAULT_STATE = {
       activeTab: "home",
       currency: "BRL",
-      rates: { usdToBrl: 5.73, chfToBrl: 6.45, nokToBrl: 0.52, btcToBrl: 271960.00 },
-      profile: {
-        name: "",
-        photo: ""
-      },
-      life: {
-        birthDate: "1995-10-10",
-        expectancyAge: 100,
-        retirementYear: 2040,
-        bgImage: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1080&q=90"
-      },
-      car: {
-        plateDigits: "00"
-      },
-      body: {
-        weightKg: "80",
-        dailyCalories: "3000",
-        proteinG: "168",
-        carbsG: "420",
-        fatG: "72",
-        dietWeek: 1,
-        baseCarbsG: 420
-      },
-      fitness: {
-        bfPct: "14.0",
-        schedule: {
-          dom: "Descanso Ativo",
-          seg: "Peito & Tríceps",
-          ter: "Costas & Bíceps",
-          qua: "Pernas Completo",
-          qui: "Ombros & Abdômen",
-          sex: "Upper Body",
-          sab: "Cardio & Mobilidade"
-        },
-        exercises: [
-          { id: "ex1", name: "Supino Reto", load: "40kg", reps: "4x10" },
-          { id: "ex2", name: "Agachamento Livre", load: "60kg", reps: "4x8" }
-        ]
-      },
-      hydration: {
-        dateKey: "",
-        consumedMl: 0
-      },
-      habits: {
-        dateKey: "",
-        streak: 0,
-        lastCompletedDate: "",
-        items: [
-          { id: "h1", title: "Bater Proteína", done: false },
-          { id: "h2", title: "Treinar", done: false },
-          { id: "h3", title: "Cardio / Passos", done: false },
-          { id: "h4", title: "Dentro do Orçamento", done: false }
-        ]
-      },
-      customBoxes: {
-        box1Title: "QUILÔMETROS",
-        box1Val: "0",
-        box1Sub: "na esteira",
-        box2Title: "QUADRO 2",
-        box2Val: "0",
-        box2Sub: "toque para editar",
-        box3Title: "QUADRO 3",
-        box3Val: "0",
-        box3Sub: "quadro provisório"
-      },
-      selectedCatId: null,
+      selectedCategory: "all",
+      expandedCategory: null,
       chartType: "bar",
+      horizonDays: 30,
+      rates: {
+        USD: 5.75,
+        CHF: 6.45,
+        NOK: 0.52,
+        BTC_BRL: 520000
+      },
+      profile: {
+        name: "Lucas",
+        photo: "",
+        birthDate: "1995-03-04",
+        expectancy: 100,
+        carPlate: "00",
+        customBox1Title: "Quilômetros",
+        customBox1Val: "0",
+        customBox2Title: "Passos na Esteira",
+        customBox2Val: "0",
+        dailyCalories: "3000",
+        dietWeek: 1,
+        targetWeight: 80,
+        macroProtein: "176",
+        macroCarbs: "433",
+        macroFat: "64",
+        waterMl: 0,
+        waterDate: ""
+      },
+      homeBgImage: "",
       categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
-      items: JSON.parse(JSON.stringify(INITIAL_ITEMS)),
-      assets: JSON.parse(JSON.stringify(INITIAL_ASSETS)),
+      items: [
+        { id: "it-1", name: "Aluguel & Condomínio", category: "moradia", price: 2200, lastPrice: 2050, days: 30, checkDate: "2025-10-10" },
+        { id: "it-2", name: "Supermercado & Açougue", category: "alimentacao", price: 1100, lastPrice: 980, days: 30, checkDate: "2025-10-10" },
+        { id: "it-3", name: "Internet & Energia", category: "servicos", price: 320, lastPrice: 295, days: 30, checkDate: "2025-10-10" },
+        { id: "it-4", name: "Academia & Suplementos", category: "saude", price: 280, lastPrice: 260, days: 30, checkDate: "2025-10-10" },
+        { id: "it-5", name: "Combustível & Manutenção", category: "automovel", price: 450, lastPrice: 410, days: 30, checkDate: "2025-10-10" }
+      ],
+      assets: [
+        { id: "as-1", ticker: "IVVB11", name: "iShares S&P 500 FIC", jur: "Brasil", icon: "🇺🇸", targetPct: 30, qty: 110, price: 365.50, basePrice: 315.00 },
+        { id: "as-2", ticker: "B5P211", name: "Itaú IMA-B5 P2 ETF", jur: "Brasil", icon: "🏛️", targetPct: 30, qty: 360, price: 94.20, basePrice: 84.50 },
+        { id: "as-3", ticker: "BTC", name: "Bitcoin Cold Storage", jur: "Cripto", icon: "₿", targetPct: 25, qty: 0.055, price: 520000, basePrice: 440000 },
+        { id: "as-4", ticker: "WRLD11", name: "Investo FTSE Global", jur: "Exterior", icon: "🌍", targetPct: 15, qty: 80, price: 121.80, basePrice: 108.00 }
+      ],
+      accounts: [
+        { id: "acc-1", name: "Nubank Conta", tag: "PF", balance: 6450.00 },
+        { id: "acc-2", name: "Banco Inter PJ", tag: "PJ", balance: 3200.00 }
+      ],
+      pendings: [
+        { id: "pend-1", name: "Cartão & Parcelamentos", tag: "PF", amount: 1450.00, dueDate: "2025-12-15" }
+      ],
       agenda: {
-        dom: [{ id: "t1", start: "09:00", end: "10:30", title: "Planejamento Semanal", done: false }],
-        seg: [{ id: "t2", start: "07:30", end: "08:30", title: "Treino & Cardio", done: false }],
+        dom: [{ id: "ag-1", startTime: "09:00", endTime: "10:30", title: "Planejamento Semanal", done: false }],
+        seg: [{ id: "ag-2", startTime: "07:00", endTime: "08:00", title: "Treino & Cardio", done: false }],
         ter: [],
         qua: [],
         qui: [],
         sex: [],
         sab: []
       },
-      expandedDays: ["dom", "seg"],
-      cashflow: {
-        accounts: [
-          { id: "acc1", name: "Nubank Pessoa Física", tag: "PF", balanceBRL: 6450.00 },
-          { id: "acc2", name: "Inter PJ", tag: "PJ", balanceBRL: 3200.00 }
-        ],
-        pendings: [
-          { id: "pend1", name: "Cartão & Parcelamentos", tag: "PF", amountBRL: 1450.00, dueDate: "2026-12-15" }
-        ]
-      }
+      expandedAgendaDay: null,
+      workout: {
+        bf: "14.0",
+        selectedDay: "seg",
+        days: {
+          dom: { focus: "Descanso Ativo", exercises: [] },
+          seg: { focus: "Peito & Tríceps", exercises: [{ id: "ex-1", name: "Supino Inclinado", load: "36kg", reps: "4x10" }] },
+          ter: { focus: "Costas & Bíceps", exercises: [] },
+          qua: { focus: "Pernas Completo", exercises: [] },
+          qui: { focus: "Ombros & Trapézio", exercises: [] },
+          sex: { focus: "Full Body / Ponto Fraco", exercises: [] },
+          sab: { focus: "Cardio & Mobilidade", exercises: [] }
+        }
+      },
+      habits: [
+        { id: "hb-1", title: "Bater meta de proteína", done: false },
+        { id: "hb-2", title: "Treino do dia concluído", done: false },
+        { id: "hb-3", title: "Sem gastos impulsivos", done: false }
+      ]
     };
 
-    let brazilCostChart = null;
-    let editingItemId = null;
-    let keypadMode = "current";
-    let currentCents = 0;
-    let lastCents = 0;
-    let editingAssetId = null;
-    let draftAsset = { priceBRL: 0, basePriceBRL: 0, qty: 0 };
-    let assetEditField = "price";
-    let assetInputDigits = "";
-    let selectedNewCatIcon = "📁";
-    let selectedNewCatColor = "#0EA5E9";
-    let activeAgendaDayId = "dom";
-    let editingAccountId = null;
-    let accountOp = "set";
-    let editingPendingId = null;
+    let state = loadState();
+    let brazilChartInstance = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const loadedAssets = Array.isArray(parsed.assets) ? parsed.assets : state.assets;
-          state = {
-            ...state,
-            ...parsed,
-            rates: { ...state.rates, ...(parsed.rates || {}) },
-            profile: { ...state.profile, ...(parsed.profile || {}) },
-            life: { ...state.life, ...(parsed.life || {}) },
-            car: { ...state.car, ...(parsed.car || {}) },
-            body: {
-              ...state.body,
-              ...(parsed.body || {}),
-              weightKg: parsed.body?.weightKg || "80",
-              dailyCalories: parsed.body?.dailyCalories || "3000",
-              dietWeek: Math.min(12, Math.max(1, Number(parsed.body?.dietWeek) || 1)),
-              baseCarbsG: Number(parsed.body?.baseCarbsG) || 420
-            },
-            fitness: {
-              ...state.fitness,
-              ...(parsed.fitness || {}),
-              schedule: { ...state.fitness.schedule, ...(parsed.fitness?.schedule || {}) },
-              exercises: Array.isArray(parsed.fitness?.exercises) ? parsed.fitness.exercises : state.fitness.exercises
-            },
-            hydration: {
-              ...state.hydration,
-              ...(parsed.hydration || {})
-            },
-            habits: {
-              ...state.habits,
-              ...(parsed.habits || {}),
-              items: Array.isArray(parsed.habits?.items) ? parsed.habits.items : state.habits.items
-            },
-            customBoxes: { ...state.customBoxes, ...(parsed.customBoxes || {}) },
-            assets: loadedAssets,
-            agenda: { ...state.agenda, ...(parsed.agenda || {}) },
-            cashflow: { ...state.cashflow, ...(parsed.cashflow || {}) }
-          };
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+        merged.profile = Object.assign({}, DEFAULT_STATE.profile, parsed.profile || {});
+        merged.rates = Object.assign({}, DEFAULT_STATE.rates, parsed.rates || {});
+        merged.agenda = Object.assign({}, DEFAULT_STATE.agenda, parsed.agenda || {});
+        if (Array.isArray(parsed.categories) && parsed.categories.length > 0) {
+          const defaultMap = new Map(DEFAULT_CATEGORIES.map(c => [c.id, c]));
+          merged.categories = parsed.categories
+            .filter(cat => cat.id !== "all")
+            .map(cat => {
+              const def = defaultMap.get(cat.id);
+              return def ? { ...def, ...cat, group: def.group } : { group: "OUTRAS", ...cat };
+            });
+          DEFAULT_CATEGORIES.forEach(def => {
+            if (!merged.categories.some(c => c.id === def.id)) {
+              merged.categories.push({ ...def });
+            }
+          });
+        } else {
+          merged.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
         }
+        return merged;
       } catch (e) {
-        console.error(e);
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error(e);
-      }
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2000);
     }
 
     function manualSyncState() {
+      saveState();
       const icon = document.getElementById("headerRefreshIcon");
       if (icon) {
         icon.classList.remove("spin-refresh");
         void icon.offsetWidth;
         icon.classList.add("spin-refresh");
       }
-      saveState();
-      showToast("Dados salvos localmente");
+      showToast("Dados salvos");
     }
 
-    function showToast(msg) {
-      const banner = document.getElementById("toastBanner");
-      if (!banner) return;
-      banner.textContent = msg;
-      banner.classList.remove("hidden");
-      clearTimeout(banner._timer);
-      banner._timer = setTimeout(() => banner.classList.add("hidden"), 2400);
+    // =========================================================================
+    // CURRENCY HELPERS
+    // =========================================================================
+    const CURRENCY_ORDER = ["BRL", "USD", "CHF", "NOK", "SATS"];
+
+    function cycleCurrency() {
+      const idx = CURRENCY_ORDER.indexOf(state.currency);
+      state.currency = CURRENCY_ORDER[(idx + 1) % CURRENCY_ORDER.length];
+      saveState();
+      renderAll();
+    }
+
+    function convertFromBRL(valBRL) {
+      const v = Number(valBRL) || 0;
+      switch (state.currency) {
+        case "USD": return v / (state.rates.USD || 5.75);
+        case "CHF": return v / (state.rates.CHF || 6.45);
+        case "NOK": return v / (state.rates.NOK || 0.52);
+        case "SATS": return (v / (state.rates.BTC_BRL || 520000)) * SATS_PER_BTC;
+        default: return v;
+      }
+    }
+
+    function formatMoney(valBRL, compact = false) {
+      const conv = convertFromBRL(valBRL);
+      if (state.currency === "SATS") {
+        return Math.round(conv).toLocaleString("pt-BR") + " sats";
+      }
+      const symMap = { BRL: "R$", USD: "US$", CHF: "CHF", NOK: "kr" };
+      const sym = symMap[state.currency] || "R$";
+      const decimals = compact ? 0 : 2;
+      const formatted = conv.toLocaleString("pt-BR", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+      return `${sym} ${formatted}`;
+    }
+
+    function formatMoneyParts(valBRL, compact = false) {
+      const conv = convertFromBRL(valBRL);
+      if (state.currency === "SATS") {
+        return {
+          prefix: "",
+          number: Math.round(conv).toLocaleString("pt-BR"),
+          suffix: "sats"
+        };
+      }
+      const symMap = { BRL: "R$", USD: "US$", CHF: "CHF", NOK: "kr" };
+      const decimals = compact ? 0 : 2;
+      return {
+        prefix: symMap[state.currency] || "R$",
+        number: conv.toLocaleString("pt-BR", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        }),
+        suffix: ""
+      };
+    }
+
+    // =========================================================================
+    // TAB NAVIGATION & WALLPAPER VISIBILITY
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+
+      const tabs = ["home", "brazilcost", "allweather", "cashflow", "agenda"];
+      tabs.forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (view) view.classList.toggle("hidden", t !== tabName);
+        if (btn) {
+          if (t === tabName) {
+            btn.classList.add("bg-[#111214]", "text-white");
+            btn.classList.remove("text-zinc-400");
+          } else {
+            btn.classList.remove("bg-[#111214]", "text-white");
+            btn.classList.add("text-zinc-400");
+          }
+        }
+      });
+
+      const bgWrapper = document.getElementById("appBgWrapper");
+      if (bgWrapper) {
+        bgWrapper.classList.toggle("hidden", tabName !== "home");
+      }
+
+      if (tabName === "brazilcost") {
+        renderBrazilCostChart();
+      }
+    }
+
+    // =========================================================================
+    // WALLPAPER & BACKUP
+    // =========================================================================
+    function triggerBgImageUpload() {
+      const inp = document.getElementById("homeBgUploadInput");
+      if (inp) inp.click();
+    }
+
+    function handleBgImageUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.homeBgImage = reader.result;
+        saveState();
+        applyHomeWallpaper();
+        showToast("Plano de fundo atualizado");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyHomeWallpaper() {
+      const img = document.getElementById("homeBgImageEl");
+      const wrapper = document.getElementById("appBgWrapper");
+      if (!img || !wrapper) return;
+      if (state.homeBgImage) {
+        img.src = state.homeBgImage;
+        img.classList.remove("hidden");
+      } else {
+        img.src = "";
+        img.classList.add("hidden");
+      }
+      wrapper.classList.toggle("hidden", state.activeTab !== "home");
     }
 
     function exportPlanfinBackup() {
-      try {
-        saveState();
-        const dateTag = new Date().toISOString().slice(0, 10);
-        const backupPayload = {
-          app: "plan.fin",
-          exportedAt: new Date().toISOString(),
-          storageKey: STORAGE_KEY,
-          state: state
-        };
-        const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = `planfin-backup-${dateTag}.json`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-        showToast(`Backup salvo: planfin-backup-${dateTag}.json`);
-      } catch (err) {
-        console.error(err);
-        showToast("Erro ao exportar backup");
-      }
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `planejar-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup exportado");
     }
 
     function triggerPlanfinRestore() {
@@ -1504,1124 +1547,719 @@
       if (inp) inp.click();
     }
 
-    function handlePlanfinRestore(event) {
-      const file = event.target.files && event.target.files[0];
+    function handlePlanfinRestore(e) {
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (e) {
+      reader.onload = () => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          const importedState = parsed && parsed.state ? parsed.state : parsed;
-          if (!importedState || typeof importedState !== "object") {
-            throw new Error("Arquivo inválido");
-          }
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(importedState));
-          loadState();
-          setLifeExpectancy(state.life.expectancyAge || 100);
-          switchTab(state.activeTab || "home");
-          showToast("Backup restaurado com sucesso");
+          const parsed = JSON.parse(reader.result);
+          state = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+          saveState();
+          renderAll();
+          showToast("Backup restaurado");
         } catch (err) {
-          console.error(err);
-          showToast("Arquivo de backup inválido");
-        } finally {
-          event.target.value = "";
+          showToast("Arquivo inválido");
         }
       };
       reader.readAsText(file);
     }
 
-    async function requestPersistentStorage() {
-      if (navigator.storage && navigator.storage.persist) {
-        try {
-          await navigator.storage.persist();
-        } catch (e) {
-          // Ignora silenciosamente se não suportado
-        }
-      }
+    // =========================================================================
+    // CALCULATIONS (PORTFOLIO, COST, CASHFLOW, LIFE)
+    // =========================================================================
+    function calcTotalPortfolioBRL() {
+      return (state.assets || []).reduce((sum, a) => sum + (Number(a.qty) || 0) * (Number(a.price) || 0), 0);
     }
 
-    function formatCurrency(brlVal) {
-      const val = Number(brlVal) || 0;
-      if (state.currency === "USD") {
-        const usd = Math.ceil(val / (state.rates.usdToBrl || 5.73));
-        return "US$ " + usd.toLocaleString("en-US", { maximumFractionDigits: 0 });
-      }
-      if (state.currency === "CHF") {
-        const chf = Math.ceil(val / (state.rates.chfToBrl || 6.45));
-        return "CHF " + chf.toLocaleString("de-CH", { maximumFractionDigits: 0 });
-      }
-      if (state.currency === "NOK") {
-        const nok = Math.ceil(val / (state.rates.nokToBrl || 0.52));
-        return "kr " + nok.toLocaleString("nb-NO", { maximumFractionDigits: 0 });
-      }
-      if (state.currency === "SATS") {
-        const btcPrice = state.rates.btcToBrl || 271960;
-        const sats = Math.ceil((val / btcPrice) * SATS_PER_BTC);
-        return sats.toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + " sats";
-      }
-      const roundedBrl = Math.ceil(val);
-      return "R$ " + roundedBrl.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
-    }
-
-    function formatNumberOnly(brlVal) {
-      const val = Number(brlVal) || 0;
-      if (state.currency === "USD") {
-        const usd = Math.ceil(val / (state.rates.usdToBrl || 5.73));
-        return usd.toLocaleString("en-US", { maximumFractionDigits: 0 });
-      }
-      if (state.currency === "CHF") {
-        const chf = Math.ceil(val / (state.rates.chfToBrl || 6.45));
-        return chf.toLocaleString("de-CH", { maximumFractionDigits: 0 });
-      }
-      if (state.currency === "NOK") {
-        const nok = Math.ceil(val / (state.rates.nokToBrl || 0.52));
-        return nok.toLocaleString("nb-NO", { maximumFractionDigits: 0 });
-      }
-      if (state.currency === "SATS") {
-        const btcPrice = state.rates.btcToBrl || 271960;
-        const sats = Math.ceil((val / btcPrice) * SATS_PER_BTC);
-        return sats.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
-      }
-      const roundedBrl = Math.ceil(val);
-      return roundedBrl.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
-    }
-
-    async function fetchLiveExchangeRates() {
-      try {
-        const res = await fetch("https://economia.awesomeapi.com.br/last/USD-BRL,CHF-BRL,NOK-BRL,BTC-BRL");
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data.USDBRL && data.USDBRL.bid) state.rates.usdToBrl = parseFloat(data.USDBRL.bid);
-        if (data.CHFBRL && data.CHFBRL.bid) state.rates.chfToBrl = parseFloat(data.CHFBRL.bid);
-        if (data.NOKBRL && data.NOKBRL.bid) state.rates.nokToBrl = parseFloat(data.NOKBRL.bid);
-        if (data.BTCBRL && data.BTCBRL.bid) state.rates.btcToBrl = parseFloat(data.BTCBRL.bid);
-        saveState();
-        renderAll();
-      } catch (e) {
-        // Mantém a última cotação salva caso esteja offline
-      }
-    }
-
-    function toggleCurrencyDropdown() {
-      const dd = document.getElementById("currencyDropdown");
-      if (dd) dd.classList.toggle("hidden");
-    }
-
-    function setCurrency(curr) {
-      state.currency = curr;
-      const dd = document.getElementById("currencyDropdown");
-      if (dd) dd.classList.add("hidden");
-      saveState();
-      renderAll();
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add("hidden");
-    }
-
-    function switchTab(tabId) {
-      state.activeTab = tabId;
-      ["home", "brazilcost", "allweather", "cashflow", "agenda"].forEach(id => {
-        const view = document.getElementById("view-" + id);
-        if (view) view.classList.toggle("hidden", id !== tabId);
-        const btn = document.getElementById("nav-" + id);
-        if (btn) {
-          btn.className = id === tabId
-            ? "nav-btn w-11 h-11 rounded-full bg-[#111214] text-white flex items-center justify-center transition-all"
-            : "nav-btn w-11 h-11 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all";
-        }
+    function calcPortfolioReturnPct() {
+      let currentTotal = 0;
+      let baseTotal = 0;
+      (state.assets || []).forEach(a => {
+        const q = Number(a.qty) || 0;
+        const p = Number(a.price) || 0;
+        const b = Number(a.basePrice) || p;
+        currentTotal += q * p;
+        baseTotal += q * b;
       });
-      saveState();
-      renderAll();
+      if (baseTotal <= 0) return 0;
+      return ((currentTotal - baseTotal) / baseTotal) * 100;
     }
 
-    function getPortfolioTotalBRL() {
-      return (state.assets || []).reduce((sum, a) => sum + ((Number(a.priceBRL) || 0) * (Number(a.qty) || 0)), 0);
+    function calcDailyCostBRL(catFilter = "all") {
+      return (state.items || []).reduce((sum, item) => {
+        if (catFilter !== "all" && item.category !== catFilter) return sum;
+        const days = Math.max(1, Number(item.days) || 30);
+        return sum + (Number(item.price) || 0) / days;
+      }, 0);
     }
 
-    function getDailyCostTotalBRL() {
-      return (state.items || []).reduce((sum, it) => sum + ((Number(it.priceBRL) || 0) / Math.max(1, Number(it.days) || 30)), 0);
+    function calcPersonalInflationPct(catFilter = "all") {
+      let currentYearly = 0;
+      let baseYearly = 0;
+      (state.items || []).forEach(item => {
+        if (catFilter !== "all" && item.category !== catFilter) return;
+        const days = Math.max(1, Number(item.days) || 30);
+        const factor = 365 / days;
+        const cur = Number(item.price) || 0;
+        const base = Number(item.lastPrice) || cur;
+        currentYearly += cur * factor;
+        baseYearly += base * factor;
+      });
+      if (baseYearly <= 0) return 0;
+      return ((currentYearly - baseYearly) / baseYearly) * 100;
     }
 
-    function getBaseDailyCostTotalBRL() {
-      return (state.items || []).reduce((sum, it) => sum + ((Number(it.lastPriceBRL) || Number(it.priceBRL) || 0) / Math.max(1, Number(it.days) || 30)), 0);
-    }
-
-    function updateRodizioLabel(digitsStr) {
-      const lbl = document.getElementById("carRodizioDayLabel");
-      if (!lbl) return;
-      const clean = String(digitsStr || "").replace(/\D/g, "");
-      if (!clean) {
-        lbl.textContent = "Rodízio: —";
-        lbl.className = "text-[10px] font-bold text-zinc-500 mt-1.5";
-        return;
-      }
-      const lastDigit = Number(clean.slice(-1));
-      const map = {
-        1: { name: "Segunda", dow: 1 },
-        2: { name: "Segunda", dow: 1 },
-        3: { name: "Terça", dow: 2 },
-        4: { name: "Terça", dow: 2 },
-        5: { name: "Quarta", dow: 3 },
-        6: { name: "Quarta", dow: 3 },
-        7: { name: "Quinta", dow: 4 },
-        8: { name: "Quinta", dow: 4 },
-        9: { name: "Sexta", dow: 5 },
-        0: { name: "Sexta", dow: 5 }
+    function calcCashBalances() {
+      const totalAccounts = (state.accounts || []).reduce((s, a) => s + (Number(a.balance) || 0), 0);
+      const totalPendings = (state.pendings || []).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+      return {
+        totalAccounts,
+        totalPendings,
+        netCash: totalAccounts - totalPendings
       };
-      const info = map[lastDigit];
-      const todayDow = new Date().getDay();
-      const isToday = info && info.dow === todayDow;
-      lbl.textContent = `Rodízio: ${info.name}`;
-      lbl.className = isToday
-        ? "text-[10px] font-extrabold text-rose-600 mt-1.5"
-        : "text-[10px] font-bold text-zinc-500 mt-1.5";
     }
 
+    function fitDynamicFont(el, textLen, tiers) {
+      if (!el) return;
+      let chosen = tiers[tiers.length - 1].size;
+      for (const tier of tiers) {
+        if (textLen <= tier.maxLen) {
+          chosen = tier.size;
+          break;
+        }
+      }
+      el.style.fontSize = chosen;
+    }
+
+    // =========================================================================
+    // HOME RENDERING
+    // =========================================================================
     function renderHome() {
-      const totalPortfolioBRL = getPortfolioTotalBRL();
-      const dailyCostBRL = getDailyCostTotalBRL();
-      const nwEl = document.getElementById("homeNetWorthValue");
-      if (nwEl) nwEl.textContent = formatCurrency(totalPortfolioBRL);
+      const netWorthBRL = calcTotalPortfolioBRL();
+      const homeNetEl = document.getElementById("homeNetWorthValue");
+      if (homeNetEl) {
+        const txt = formatMoney(netWorthBRL, true);
+        homeNetEl.textContent = txt;
+        fitDynamicFont(homeNetEl, txt.length, [
+          { maxLen: 10, size: "clamp(2.3rem, 10.5vw, 3rem)" },
+          { maxLen: 13, size: "clamp(1.95rem, 8.8vw, 2.5rem)" },
+          { maxLen: 16, size: "clamp(1.6rem, 7.2vw, 2.1rem)" },
+          { maxLen: 99, size: "clamp(1.3rem, 6vw, 1.75rem)" }
+        ]);
+      }
 
-      const dcEl = document.getElementById("homeDailyCostValue");
-      if (dcEl) dcEl.textContent = formatCurrency(dailyCostBRL);
+      // Live Agenda
+      const dayKeys = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
+      const now = new Date();
+      const todayKey = dayKeys[now.getDay()];
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const todayTasks = (state.agenda[todayKey] || []).slice().sort((a, b) => (a.startTime || "").localeCompare(b.startTime || ""));
+      let activeTask = todayTasks.find(t => {
+        const [sh, sm] = (t.startTime || "00:00").split(":").map(Number);
+        const [eh, em] = (t.endTime || "23:59").split(":").map(Number);
+        return nowMins >= sh * 60 + sm && nowMins <= eh * 60 + em;
+      });
+      if (!activeTask) {
+        activeTask = todayTasks.find(t => {
+          const [sh, sm] = (t.startTime || "00:00").split(":").map(Number);
+          return sh * 60 + sm > nowMins;
+        });
+      }
+      const liveTitle = document.getElementById("liveAgendaTitle");
+      const liveRange = document.getElementById("liveAgendaTimeRange");
+      const liveBadge = document.getElementById("liveAgendaBadge");
+      if (liveTitle && liveRange && liveBadge) {
+        if (activeTask) {
+          liveBadge.textContent = "Agora / Próximo";
+          liveRange.textContent = `${activeTask.startTime}–${activeTask.endTime}`;
+          liveTitle.textContent = activeTask.title;
+        } else {
+          liveBadge.textContent = "Agora";
+          liveRange.textContent = "";
+          liveTitle.textContent = "Livre no momento";
+        }
+      }
 
-      const accounts = state.cashflow?.accounts || [];
-      const pendings = state.cashflow?.pendings || [];
-      const cashTotal = accounts.reduce((s, a) => s + (Number(a.balanceBRL) || 0), 0);
-      const pendingsTotal = pendings.reduce((s, p) => s + (Number(p.amountBRL) || 0), 0);
-      const netCash = cashTotal - pendingsTotal;
+      // Life Trajectory
+      const birth = new Date((state.profile.birthDate || "1995-03-04") + "T00:00:00");
+      const expYears = Number(state.profile.expectancy) || 100;
+      const endLife = new Date(birth);
+      endLife.setFullYear(birth.getFullYear() + expYears);
+      const msDay = 86400000;
+      const lived = Math.max(0, Math.floor((now - birth) / msDay));
+      const remaining = Math.max(0, Math.floor((endLife - now) / msDay));
+      const totalLifeDays = Math.max(1, lived + remaining);
+      const pctLived = Math.min(100, Math.round((lived / totalLifeDays) * 100));
 
-      const cbEl = document.getElementById("homeCashBalanceValue");
-      if (cbEl) cbEl.textContent = formatCurrency(cashTotal);
-      const cbNetEl = document.getElementById("homeCashNetSub");
-      if (cbNetEl) cbNetEl.textContent = `líquido: ${formatCurrency(netCash)}`;
+      const livedEl = document.getElementById("lifeDaysLived");
+      const remEl = document.getElementById("lifeDaysRemaining");
+      const pctEl = document.getElementById("lifePctLived");
+      if (livedEl) livedEl.textContent = lived.toLocaleString("pt-BR");
+      if (remEl) remEl.textContent = remaining.toLocaleString("pt-BR");
+      if (pctEl) pctEl.textContent = `${pctLived}% vivido`;
 
-      // Runway / Autonomia Financeira
-      const safeDaily = Math.max(1, dailyCostBRL);
-      const runwayPortfolioDays = Math.floor(Math.max(0, totalPortfolioBRL) / safeDaily);
-      const rwCashEl = document.getElementById("homeRunwayCashDays");
-      if (rwCashEl) rwCashEl.textContent = `${runwayPortfolioDays.toLocaleString("pt-BR")} dias`;
+      // Daily Cost & Cashflow
+      const dailyCostBRL = calcDailyCostBRL("all");
+      const dailyCostEl = document.getElementById("homeDailyCostValue");
+      if (dailyCostEl) dailyCostEl.textContent = formatMoney(dailyCostBRL, true);
 
-      // Pendências Financeiras
-      const pendValEl = document.getElementById("homePendingsTotalVal");
+      const cash = calcCashBalances();
+      const cashBalEl = document.getElementById("homeCashBalanceValue");
+      const cashNetEl = document.getElementById("homeCashNetSub");
+      if (cashBalEl) cashBalEl.textContent = formatMoney(cash.totalAccounts, true);
+      if (cashNetEl) cashNetEl.textContent = `líquido: ${formatMoney(cash.netCash, true)}`;
+
+      // Pendings Banner
+      const pendList = state.pendings || [];
+      const pendTotalEl = document.getElementById("homePendingsTotalVal");
       const pendSubEl = document.getElementById("homePendingsNextSub");
       const pendDateEl = document.getElementById("homePendingsDateBadge");
-      const pendDotEl = document.getElementById("livePendingsDot");
-      if (pendValEl) pendValEl.textContent = formatCurrency(pendingsTotal);
-      if (pendSubEl) {
-        if (pendings.length === 0) {
-          pendSubEl.textContent = "Nenhuma pendência prevista";
-          if (pendDateEl) pendDateEl.textContent = "";
-          if (pendDotEl) pendDotEl.className = "w-2 h-2 rounded-full bg-emerald-400";
-        } else {
-          const sortedP = [...pendings].sort((a, b) => (a.dueDate || "9999").localeCompare(b.dueDate || "9999"));
-          const nextP = sortedP[0];
-          const dateShort = nextP.dueDate ? nextP.dueDate.slice(5).split("-").reverse().join("/") : "";
-          const extraCount = pendings.length > 1 ? ` (+${pendings.length - 1})` : "";
-          pendSubEl.textContent = `${nextP.name}${extraCount}`;
-          if (pendDateEl) pendDateEl.textContent = dateShort ? `• vence ${dateShort}` : "";
-          if (pendDotEl) pendDotEl.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+      if (pendTotalEl) pendTotalEl.textContent = formatMoney(cash.totalPendings, true);
+      if (pendList.length > 0) {
+        const sortedP = pendList.slice().sort((a, b) => (a.dueDate || "").localeCompare(b.dueDate || ""));
+        const nextP = sortedP[0];
+        if (pendSubEl) pendSubEl.textContent = nextP.name;
+        if (pendDateEl && nextP.dueDate) {
+          const [, m, d] = nextP.dueDate.split("-");
+          pendDateEl.textContent = `${d}/${m}`;
         }
+      } else {
+        if (pendSubEl) pendSubEl.textContent = "Nenhuma pendência";
+        if (pendDateEl) pendDateEl.textContent = "";
       }
 
-      // Agenda ao Vivo ("Agora")
-      renderLiveAgendaCard();
+      // Runway
+      const totalLiquidAndAssets = netWorthBRL + cash.netCash;
+      const runwayDays = dailyCostBRL > 0 ? Math.max(0, Math.floor(totalLiquidAndAssets / dailyCostBRL)) : 0;
+      const runwayEl = document.getElementById("homeRunwayCashDays");
+      if (runwayEl) runwayEl.textContent = `${runwayDays.toLocaleString("pt-BR")} dias`;
 
-      // BF%, Treino do Dia & Última Carga
-      renderFitnessHomeCard();
-
-      // Meta de Água (35 ml * peso)
-      renderHydrationCard();
-
-      // Checklist de Hábitos Diários (Streak)
-      renderHabitsCard();
-
-      const birth = new Date((state.life.birthDate || "1995-10-10") + "T00:00:00");
-      const now = new Date();
-      const livedMs = Math.max(0, now - birth);
-      const livedDays = Math.floor(livedMs / (1000 * 60 * 60 * 24));
-      const endDate = new Date(birth);
-      endDate.setFullYear(birth.getFullYear() + (Number(state.life.expectancyAge) || 100));
-      const totalDays = Math.max(1, Math.floor((endDate - birth) / (1000 * 60 * 60 * 24)));
-      const remDays = Math.max(0, totalDays - livedDays);
-      const pctLived = Math.min(100, Math.ceil((livedDays / totalDays) * 100));
-
-      const dlEl = document.getElementById("lifeDaysLived");
-      if (dlEl) dlEl.textContent = livedDays.toLocaleString("pt-BR");
-      const drEl = document.getElementById("lifeDaysRemaining");
-      if (drEl) drEl.textContent = remDays.toLocaleString("pt-BR");
-      const plEl = document.getElementById("lifePctLived");
-      if (plEl) plEl.textContent = `${pctLived}% vivido`;
-
-      updateRodizioLabel(state.car.plateDigits || "00");
-
-      const wLbl = document.getElementById("targetWeightLabel");
-      if (wLbl) wLbl.textContent = `${Math.round(parseFloat(String(state.body.weightKg || "80").replace(",", ".")) || 80)} kg`;
-
-      const kmInp = document.getElementById("inputCustomBox1Val");
-      if (kmInp && document.activeElement !== kmInp) kmInp.value = state.customBoxes.box1Val || "0";
-      updateTreadmillStepsDisplay();
-
-      const wkLbl = document.getElementById("dietWeekLabel");
-      if (wkLbl) wkLbl.textContent = `Sem ${state.body.dietWeek || 1}/12`;
-
-      const calInp = document.getElementById("inputDailyCalories");
-      if (calInp && document.activeElement !== calInp) calInp.value = state.body.dailyCalories || "3000";
-
-      const pInp = document.getElementById("inputMacroProtein");
-      const cInp = document.getElementById("inputMacroCarbs");
-      const fInp = document.getElementById("inputMacroFat");
-      if (pInp && document.activeElement !== pInp) pInp.value = state.body.proteinG || "168";
-      if (cInp && document.activeElement !== cInp) cInp.value = state.body.carbsG || "420";
-      if (fInp && document.activeElement !== fInp) fInp.value = state.body.fatG || "72";
-      updateCaloriesDisplay();
-    }
-
-    function getTodayDateKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
-    function getTodayAgendaDayId() {
-      const map = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
-      return map[new Date().getDay()] || "dom";
-    }
-
-    function renderLiveAgendaCard() {
-      const badgeEl = document.getElementById("liveAgendaBadge");
-      const timeEl = document.getElementById("liveAgendaTimeRange");
-      const titleEl = document.getElementById("liveAgendaTitle");
-      const dotEl = document.getElementById("liveAgendaDot");
-      if (!badgeEl || !titleEl) return;
-
-      const dayId = getTodayAgendaDayId();
-      const tasks = [...(state.agenda?.[dayId] || [])].sort((a, b) => (a.start || "").localeCompare(b.start || ""));
-      const now = new Date();
-      const nowMins = now.getHours() * 60 + now.getMinutes();
-
-      const parseMins = (hhmm) => {
-        const [h, m] = String(hhmm || "00:00").split(":").map(Number);
-        return (h || 0) * 60 + (m || 0);
+      // Car Plate & Rodízio
+      const plateInput = document.getElementById("inputCarPlateDigit");
+      const rodizioLabel = document.getElementById("carRodizioDayLabel");
+      const plateStr = String(state.profile.carPlate || "00");
+      if (plateInput && document.activeElement !== plateInput) plateInput.value = plateStr;
+      const lastChar = plateStr.trim().slice(-1);
+      const rodizioMap = {
+        "1": "Segunda", "2": "Segunda",
+        "3": "Terça", "4": "Terça",
+        "5": "Quarta", "6": "Quarta",
+        "7": "Quinta", "8": "Quinta",
+        "9": "Sexta", "0": "Sexta"
       };
-
-      const currentTask = tasks.find(t => !t.done && nowMins >= parseMins(t.start) && nowMins < parseMins(t.end));
-      if (currentTask) {
-        badgeEl.textContent = "Agora";
-        if (timeEl) timeEl.textContent = `• até ${currentTask.end}`;
-        titleEl.textContent = currentTask.title;
-        if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
-        return;
+      if (rodizioLabel) {
+        rodizioLabel.textContent = `Rodízio: ${rodizioMap[lastChar] || "Sexta"}`;
       }
 
-      const nextTask = tasks.find(t => !t.done && parseMins(t.start) > nowMins);
-      if (nextTask) {
-        badgeEl.textContent = "Próximo hoje";
-        if (timeEl) timeEl.textContent = `• às ${nextTask.start}`;
-        titleEl.textContent = nextTask.title;
-        if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-amber-400";
-        return;
+      // Treadmill Km & Steps
+      const kmInput = document.getElementById("inputCustomBox1Val");
+      const kmVal = parseFloat(String(state.profile.customBox1Val || "0").replace(",", ".")) || 0;
+      if (kmInput && document.activeElement !== kmInput) kmInput.value = state.profile.customBox1Val || "0";
+      const steps = Math.round(kmVal * 1320);
+      const mins = Math.round((kmVal / 7) * 60);
+      const stepsEl = document.getElementById("treadmillStepsVal");
+      const stepsSubEl = document.getElementById("treadmillStepsSub");
+      if (stepsEl) stepsEl.textContent = steps.toLocaleString("pt-BR");
+      if (stepsSubEl) stepsSubEl.textContent = `a 7 km/h • ${mins} min`;
+
+      // Macros & Water
+      const pVal = Number(state.profile.macroProtein) || 176;
+      const baseC = Number(state.profile.macroCarbs) || 433;
+      const week = Math.max(1, Number(state.profile.dietWeek) || 1);
+      const adjC = Math.max(0, Math.round(baseC - (week - 1) * 12.5));
+      const gVal = Number(state.profile.macroFat) || 64;
+
+      const mpEl = document.getElementById("homeMacroProteinVal");
+      const mcEl = document.getElementById("homeMacroCarbsVal");
+      const mgEl = document.getElementById("homeMacroFatVal");
+      if (mpEl) mpEl.textContent = `${pVal} g`;
+      if (mcEl) mcEl.textContent = `${adjC} g`;
+      if (mgEl) mgEl.textContent = `${gVal} g`;
+
+      const todayStr = now.toISOString().slice(0, 10);
+      if (state.profile.waterDate !== todayStr) {
+        state.profile.waterDate = todayStr;
+        state.profile.waterMl = 0;
+        saveState();
       }
-
-      badgeEl.textContent = "Agenda hoje";
-      if (timeEl) timeEl.textContent = "";
-      titleEl.textContent = "Livre no momento";
-      if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-zinc-400";
-    }
-
-    // =========================================================================
-    // 2. BF% MANUAL
-    // =========================================================================
-    function renderFitnessHomeCard() {
-      const bfInp = document.getElementById("inputHomeBfPct");
-      if (bfInp && document.activeElement !== bfInp) {
-        bfInp.value = state.fitness?.bfPct || "14.0";
-      }
-    }
-
-    function onHomeBfChange() {
-      const bfInp = document.getElementById("inputHomeBfPct");
-      if (!bfInp) return;
-      state.fitness.bfPct = bfInp.value.replace(/[^\d.,]/g, "");
-      saveState();
-    }
-
-    function openWorkoutModal() {
-      const dayId = getTodayAgendaDayId();
-      document.getElementById("workoutBfInput").value = state.fitness?.bfPct || "14.0";
-      document.getElementById("workoutDaySelect").value = dayId;
-      document.getElementById("workoutDayFocusInput").value = state.fitness?.schedule?.[dayId] || "";
-      renderWorkoutExercisesModalList();
-      document.getElementById("workoutModal").classList.remove("hidden");
-    }
-
-    function onWorkoutDaySelectChange() {
-      const dayId = document.getElementById("workoutDaySelect")?.value || "seg";
-      document.getElementById("workoutDayFocusInput").value = state.fitness?.schedule?.[dayId] || "";
-    }
-
-    function renderWorkoutExercisesModalList() {
-      const list = document.getElementById("workoutExercisesList");
-      if (!list) return;
-      const exs = state.fitness?.exercises || [];
-      list.innerHTML = exs.length === 0
-        ? `<p class="text-xs text-zinc-400 text-center py-2">Nenhum exercício registrado</p>`
-        : exs.map(ex => `
-          <div class="bg-[#F4F5F7] rounded-2xl p-2.5 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-[#111214] truncate">${ex.name}</div>
-              <div class="text-[10px] font-semibold text-zinc-500 tabular-nums">Última carga: <strong class="text-[#111214]">${ex.load}</strong> • ${ex.reps || "4x10"}</div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="quickBumpExerciseLoad('${ex.id}')" title="Registrar nova carga" class="px-2.5 py-1 rounded-full bg-white text-[10px] font-extrabold text-[#111214] shadow-2xs">Editar</button>
-              <button type="button" onclick="deleteWorkoutExercise('${ex.id}')" class="text-xs text-zinc-400 hover:text-rose-600 px-1.5">✕</button>
-            </div>
-          </div>
-        `).join("");
-    }
-
-    function quickBumpExerciseLoad(exId) {
-      const ex = (state.fitness?.exercises || []).find(e => e.id === exId);
-      if (!ex) return;
-      document.getElementById("newExNameInput").value = ex.name;
-      document.getElementById("newExLoadInput").value = ex.load;
-      document.getElementById("newExRepsInput").value = ex.reps || "4x10";
-      state.fitness.exercises = state.fitness.exercises.filter(e => e.id !== exId);
-      renderWorkoutExercisesModalList();
-    }
-
-    function addWorkoutExercise() {
-      const name = (document.getElementById("newExNameInput")?.value || "").trim();
-      const load = (document.getElementById("newExLoadInput")?.value || "").trim();
-      const reps = (document.getElementById("newExRepsInput")?.value || "").trim() || "4x10";
-      if (!name || !load) return;
-      if (!Array.isArray(state.fitness.exercises)) state.fitness.exercises = [];
-      state.fitness.exercises.unshift({ id: "ex_" + Date.now(), name, load, reps });
-      document.getElementById("newExNameInput").value = "";
-      document.getElementById("newExLoadInput").value = "";
-      document.getElementById("newExRepsInput").value = "";
-      renderWorkoutExercisesModalList();
-    }
-
-    function deleteWorkoutExercise(exId) {
-      state.fitness.exercises = (state.fitness?.exercises || []).filter(e => e.id !== exId);
-      renderWorkoutExercisesModalList();
-    }
-
-    function saveWorkoutData() {
-      const bf = (document.getElementById("workoutBfInput")?.value || "").trim() || "14.0";
-      const dayId = document.getElementById("workoutDaySelect")?.value || getTodayAgendaDayId();
-      const focus = (document.getElementById("workoutDayFocusInput")?.value || "").trim() || "Treino";
-      state.fitness.bfPct = bf;
-      state.fitness.schedule[dayId] = focus;
-      saveState();
-      closeModal("workoutModal");
-      renderHome();
-      showToast("Treino e BF% salvos");
-    }
-
-    // =========================================================================
-    // 5. META DE ÁGUA / HIDRATAÇÃO (35 ML * PESO)
-    // =========================================================================
-    function syncHydrationDay() {
-      const today = getTodayDateKey();
-      if (state.hydration.dateKey !== today) {
-        state.hydration.dateKey = today;
-        state.hydration.consumedMl = 0;
-      }
-    }
-
-    function renderHydrationCard() {
-      syncHydrationDay();
-      const weight = parseFloat(String(state.body?.weightKg || "80").replace(",", ".")) || 80;
-      const goalMl = Math.ceil(weight * 35);
-      const consumed = Number(state.hydration.consumedMl) || 0;
-      const valEl = document.getElementById("homeWaterConsumedVal");
-      const subEl = document.getElementById("homeWaterGoalSub");
-      if (valEl) valEl.textContent = `${consumed.toLocaleString("pt-BR")} ml`;
-      if (subEl) subEl.textContent = `meta: ${goalMl.toLocaleString("pt-BR")} ml`;
-    }
-
-    function addWaterMl(ml) {
-      syncHydrationDay();
-      state.hydration.consumedMl = (Number(state.hydration.consumedMl) || 0) + ml;
-      saveState();
-      renderHydrationCard();
-    }
-
-    function resetWaterToday() {
-      syncHydrationDay();
-      state.hydration.consumedMl = 0;
-      saveState();
-      renderHydrationCard();
-      showToast("Consumo de água zerado");
-    }
-
-    // =========================================================================
-    // 6. CHECKLIST DE HÁBITOS DIÁRIOS (STREAK)
-    // =========================================================================
-    function syncHabitsDay() {
-      const today = getTodayDateKey();
-      if (state.habits.dateKey !== today) {
-        state.habits.dateKey = today;
-        state.habits.items = (state.habits.items || []).map(h => ({ ...h, done: false }));
-      }
-    }
-
-    function renderHabitsCard() {
-      syncHabitsDay();
-      const list = document.getElementById("homeHabitsList");
-      const streakEl = document.getElementById("homeHabitStreakBadge");
-      if (streakEl) streakEl.textContent = `${state.habits.streak || 0}d`;
-      if (!list) return;
-
-      const items = state.habits.items || [];
-      list.innerHTML = items.slice(0, 4).map(h => `
-        <button type="button" onclick="toggleDailyHabit('${h.id}')" class="w-full flex items-center gap-1.5 text-left py-0.5 active:scale-[0.98] transition-transform">
-          <span class="w-3.5 h-3.5 rounded-full border ${h.done ? "bg-[#111214] border-[#111214] text-white" : "border-zinc-300 bg-white"} flex items-center justify-center text-[8px] shrink-0">${h.done ? "✓" : ""}</span>
-          <span class="text-[11px] font-bold truncate ${h.done ? "line-through text-zinc-400" : "text-[#111214]"}">${h.title}</span>
-        </button>
-      `).join("");
-    }
-
-    function toggleDailyHabit(habitId) {
-      syncHabitsDay();
-      state.habits.items = (state.habits.items || []).map(h => h.id === habitId ? { ...h, done: !h.done } : h);
-      const allDone = state.habits.items.length > 0 && state.habits.items.every(h => h.done);
-      const today = getTodayDateKey();
-      if (allDone && state.habits.lastCompletedDate !== today) {
-        state.habits.streak = (Number(state.habits.streak) || 0) + 1;
-        state.habits.lastCompletedDate = today;
-        showToast(`Dia completo! Streak: ${state.habits.streak} dias`);
-      }
-      saveState();
-      renderHabitsCard();
-    }
-
-    function openHabitsModal() {
-      renderEditHabitsModalList();
-      document.getElementById("habitsModal").classList.remove("hidden");
-    }
-
-    function renderEditHabitsModalList() {
-      const list = document.getElementById("editHabitsModalList");
-      if (!list) return;
-      const items = state.habits.items || [];
-      list.innerHTML = items.map(h => `
-        <div class="bg-[#F4F5F7] rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-[#111214] truncate">${h.title}</span>
-          <button type="button" onclick="deleteDailyHabit('${h.id}')" class="text-xs text-zinc-400 hover:text-rose-600 px-1.5">✕</button>
-        </div>
-      `).join("");
-    }
-
-    function addDailyHabit() {
-      const inp = document.getElementById("newHabitTitleInput");
-      const title = (inp?.value || "").trim();
-      if (!title) return;
-      state.habits.items.push({ id: "h_" + Date.now(), title, done: false });
-      inp.value = "";
-      saveState();
-      renderEditHabitsModalList();
-      renderHabitsCard();
-    }
-
-    function deleteDailyHabit(habitId) {
-      state.habits.items = (state.habits.items || []).filter(h => h.id !== habitId);
-      saveState();
-      renderEditHabitsModalList();
-      renderHabitsCard();
+      const weightKg = Number(state.profile.targetWeight) || 80;
+      const waterGoal = weightKg * 35;
+      const waterCons = Number(state.profile.waterMl) || 0;
+      const wConsEl = document.getElementById("homeWaterConsumedVal");
+      const wGoalEl = document.getElementById("homeWaterGoalSub");
+      if (wConsEl) wConsEl.textContent = `${waterCons.toLocaleString("pt-BR")} ml`;
+      if (wGoalEl) wGoalEl.textContent = `meta: ${waterGoal.toLocaleString("pt-BR")} ml`;
     }
 
     function onCarPlateChange() {
       const inp = document.getElementById("inputCarPlateDigit");
       if (!inp) return;
-      state.car.plateDigits = inp.value.replace(/\D/g, "").slice(0, 2);
-      inp.value = state.car.plateDigits;
-      updateRodizioLabel(state.car.plateDigits);
+      state.profile.carPlate = inp.value.replace(/\D/g, "").slice(0, 2);
       saveState();
+      renderHome();
     }
 
     function onCustomBoxesChange() {
-      const kmInp = document.getElementById("inputCustomBox1Val");
-      if (kmInp) {
-        state.customBoxes.box1Val = kmInp.value.replace(/[^\d.,]/g, "");
-      }
-      updateTreadmillStepsDisplay();
-      saveState();
-    }
-
-    function updateTreadmillStepsDisplay() {
-      const km = parseFloat(String(state.customBoxes.box1Val || "0").replace(",", ".")) || 0;
-      const steps = Math.ceil(km * 1243);
-      const minutes = km > 0 ? Math.ceil((km / 7) * 60) : 0;
-      const stepsEl = document.getElementById("treadmillStepsVal");
-      const subEl = document.getElementById("treadmillStepsSub");
-      if (stepsEl) stepsEl.textContent = steps.toLocaleString("pt-BR");
-      if (subEl) subEl.textContent = `a 7 km/h • ${minutes} min`;
-    }
-
-    function recalculateDietMacros() {
-      const weight = parseFloat(String(state.body.weightKg || "80").replace(",", ".")) || 0;
-      const targetKcal = parseFloat(String(state.body.dailyCalories || "3000").replace(/\D/g, "")) || 0;
-      const wk = Math.min(12, Math.max(1, Number(state.body.dietWeek) || 1));
-
-      const protein = Math.round(weight * 2.1);
-      const fat = Math.round(weight * 0.9);
-      const remainingKcal = targetKcal - (protein * 4 + fat * 9);
-      const baseCarbs = Math.max(0, remainingKcal / 4);
-      const carbs = Math.max(0, Math.round(baseCarbs - (wk - 1) * 12.5));
-
-      state.body.proteinG = String(protein);
-      state.body.fatG = String(fat);
-      state.body.baseCarbsG = Math.round(baseCarbs);
-      state.body.carbsG = String(carbs);
-    }
-
-    function changeDietWeek(delta) {
-      const next = Math.min(12, Math.max(1, (Number(state.body.dietWeek) || 1) + delta));
-      state.body.dietWeek = next;
-      recalculateDietMacros();
+      const inp = document.getElementById("inputCustomBox1Val");
+      if (!inp) return;
+      state.profile.customBox1Val = inp.value;
       saveState();
       renderHome();
     }
 
-    function changeTargetWeight(delta) {
-      const current = Math.round(parseFloat(String(state.body.weightKg || "80").replace(",", ".")) || 80);
-      const next = Math.min(250, Math.max(30, current + delta));
-      state.body.weightKg = String(next);
-      recalculateDietMacros();
-      renderHydrationCard();
+    function addWaterMl(ml) {
+      state.profile.waterMl = (Number(state.profile.waterMl) || 0) + ml;
       saveState();
       renderHome();
     }
 
-    function onBodyMetricsChange() {
-      const calInp = document.getElementById("inputDailyCalories");
-      const pInp = document.getElementById("inputMacroProtein");
-      const cInp = document.getElementById("inputMacroCarbs");
-      const fInp = document.getElementById("inputMacroFat");
-
-      if (calInp && document.activeElement === calInp) {
-        state.body.dailyCalories = calInp.value.replace(/\D/g, "");
-        recalculateDietMacros();
-        if (pInp) pInp.value = state.body.proteinG;
-        if (cInp) cInp.value = state.body.carbsG;
-        if (fInp) fInp.value = state.body.fatG;
-      } else {
-        if (pInp) state.body.proteinG = pInp.value.replace(/\D/g, "");
-        if (cInp) state.body.carbsG = cInp.value.replace(/\D/g, "");
-        if (fInp) state.body.fatG = fInp.value.replace(/\D/g, "");
-      }
-      updateCaloriesDisplay();
-      saveState();
-    }
-
-    function updateCaloriesDisplay() {
-      const p = parseFloat(state.body.proteinG) || 0;
-      const c = parseFloat(state.body.carbsG) || 0;
-      const f = parseFloat(state.body.fatG) || 0;
-      const pKcal = p * 4;
-      const cKcal = c * 4;
-      const fKcal = f * 9;
-      const kcal = parseFloat(String(state.body.dailyCalories || "0").replace(/\D/g, "")) || Math.ceil(pKcal + cKcal + fKcal);
-
-      const homeKcalBadge = document.getElementById("homeMacroKcalBadge");
-      if (homeKcalBadge) homeKcalBadge.textContent = `${kcal.toLocaleString("pt-BR")} kcal`;
-
-      const hp = document.getElementById("homeMacroProteinVal");
-      const hc = document.getElementById("homeMacroCarbsVal");
-      const hf = document.getElementById("homeMacroFatVal");
-      if (hp) hp.textContent = `${Math.round(p)} g`;
-      if (hc) hc.textContent = `${Math.round(c)} g`;
-      if (hf) hf.textContent = `${Math.round(f)} g`;
-    }
-
-    function openCalorieCalculator(event) {
-      if (event) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-      const url = "https://www.calculator.net/calorie-calculator.html";
-      const win = window.open(url, "_blank", "noopener,noreferrer");
-      if (!win) {
-        try {
-          window.top.location.href = url;
-        } catch (e) {
-          window.location.href = url;
-        }
-      }
-    }
-
-    function updateProfileExpectancyTag() {
-      const bdVal = document.getElementById("profileBirthDateInput")?.value || state.life.birthDate || "1995-10-10";
-      const birth = new Date(bdVal + "T00:00:00");
-      const age = Number(state.life.expectancyAge) || 100;
-      const targetYear = birth.getFullYear() + age;
-      const tag = document.getElementById("expValueTag");
-      if (tag) tag.textContent = `${age} anos (até ${targetYear})`;
-    }
-
-    function setLifeExpectancy(age) {
-      state.life.expectancyAge = Number(age) || 100;
-      updateProfileExpectancyTag();
-
-      document.querySelectorAll(".exp-pill").forEach(btn => {
-        const isSel = Number(btn.getAttribute("data-exp")) === state.life.expectancyAge;
-        btn.className = isSel
-          ? "exp-pill py-2 rounded-full text-xs font-bold bg-[#111214] text-white transition-all"
-          : "exp-pill py-2 rounded-full text-xs font-bold bg-[#F4F5F7] text-zinc-600 transition-all";
-      });
+    function resetWaterToday() {
+      state.profile.waterMl = 0;
       saveState();
       renderHome();
-    }
-
-    function adjustProfileRetirementYear(delta) {
-      const retInp = document.getElementById("profileRetirementYearInput");
-      const current = Number(retInp?.value) || Number(state.life.retirementYear) || 2040;
-      const next = Math.min(2120, Math.max(2026, current + delta));
-      if (retInp) retInp.value = String(next);
-      state.life.retirementYear = next;
-      saveState();
-      renderHome();
-    }
-
-    // =========================================================================
-    // PERFIL DO USUÁRIO (FOTO, NOME E DATA DE NASCIMENTO)
-    // =========================================================================
-    let tempProfilePhoto = "";
-
-    function openProfileModal() {
-      tempProfilePhoto = state.profile?.photo || "";
-      const nameInp = document.getElementById("profileNameInput");
-      const bdInp = document.getElementById("profileBirthDateInput");
-      if (nameInp) nameInp.value = state.profile?.name || "";
-      if (bdInp) bdInp.value = state.life?.birthDate || "1995-10-10";
-      setLifeExpectancy(state.life?.expectancyAge || 100);
-      updateModalAvatarPreview(tempProfilePhoto);
-      document.getElementById("profileModal").classList.remove("hidden");
-    }
-
-    function updateModalAvatarPreview(dataUrl) {
-      const img = document.getElementById("modalProfileAvatar");
-      const fb = document.getElementById("modalProfileFallback");
-      const rmBtn = document.getElementById("removeProfilePhotoBtn");
-      if (dataUrl) {
-        if (img) { img.src = dataUrl; img.classList.remove("hidden"); }
-        if (fb) fb.classList.add("hidden");
-        if (rmBtn) rmBtn.classList.remove("hidden");
-      } else {
-        if (img) { img.src = ""; img.classList.add("hidden"); }
-        if (fb) fb.classList.remove("hidden");
-        if (rmBtn) rmBtn.classList.add("hidden");
-      }
-    }
-
-    function handleProfilePhotoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = new Image();
-        img.onload = function () {
-          const canvas = document.createElement("canvas");
-          const size = 240;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          const minSide = Math.min(img.width, img.height);
-          const sx = (img.width - minSide) / 2;
-          const sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-          tempProfilePhoto = canvas.toDataURL("image/jpeg", 0.85);
-          updateModalAvatarPreview(tempProfilePhoto);
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      event.target.value = "";
-    }
-
-    function removeProfilePhoto() {
-      tempProfilePhoto = "";
-      updateModalAvatarPreview("");
-    }
-
-    function saveProfileData() {
-      const nameVal = (document.getElementById("profileNameInput")?.value || "").trim();
-      const bdVal = document.getElementById("profileBirthDateInput")?.value || state.life.birthDate;
-      state.profile = {
-        name: nameVal,
-        photo: tempProfilePhoto
-      };
-      if (bdVal) {
-        state.life.birthDate = bdVal;
-      }
-      setLifeExpectancy(state.life.expectancyAge || 100);
-      saveState();
-      closeModal("profileModal");
-      renderAll();
-      showToast("Perfil atualizado");
-    }
-
-    function renderProfileHeader() {
-      const nameEl = document.getElementById("headerProfileName");
-      const avatarImg = document.getElementById("headerProfileAvatar");
-      const avatarFb = document.getElementById("headerProfileFallback");
-
-      const displayName = (state.profile?.name || "").trim();
-      if (nameEl) {
-        if (displayName) {
-          nameEl.textContent = displayName;
-          nameEl.className = "font-display text-lg font-extrabold tracking-tight text-[#111214] truncate";
-        } else {
-          nameEl.textContent = "PLANEJAR";
-          nameEl.className = "font-stencil-dream text-xl font-extrabold tracking-tight text-[#111214] truncate";
-        }
-      }
-
-      const photo = state.profile?.photo || "";
-      if (photo) {
-        if (avatarImg) { avatarImg.src = photo; avatarImg.classList.remove("hidden"); }
-        if (avatarFb) avatarFb.classList.add("hidden");
-      } else {
-        if (avatarImg) { avatarImg.src = ""; avatarImg.classList.add("hidden"); }
-        if (avatarFb) avatarFb.classList.remove("hidden");
-      }
-    }
-
-    // =========================================================================
-    // HEADER & GLOBAL RENDER
-    // =========================================================================
-    function renderHeaderCurrency() {
-      const pill = document.getElementById("currencyPillLabel");
-      if (pill) pill.textContent = state.currency;
-
-      ["BRL", "USD", "CHF", "NOK", "SATS"].forEach(c => {
-        const chk = document.getElementById("check-" + c);
-        if (chk) chk.classList.toggle("hidden", state.currency !== c);
-      });
-
-      const dropUsd = document.getElementById("dropUsdRate");
-      if (dropUsd) dropUsd.textContent = `R$ ${(state.rates.usdToBrl || 5.73).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
-      const dropChf = document.getElementById("dropChfRate");
-      if (dropChf) dropChf.textContent = `R$ ${(state.rates.chfToBrl || 6.45).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
-      const dropNok = document.getElementById("dropNokRate");
-      if (dropNok) dropNok.textContent = `R$ ${(state.rates.nokToBrl || 0.52).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
-      const dropBtc = document.getElementById("dropBtcRate");
-      if (dropBtc) dropBtc.textContent = `BTC R$ ${Math.ceil(state.rates.btcToBrl || 271960).toLocaleString("pt-BR", { maximumFractionDigits: 0 })}`;
     }
 
     // =========================================================================
     // TAB 2: CUSTO DE VIDA & INFLAÇÃO PESSOAL
     // =========================================================================
+    function renderBrazilCost() {
+      const catFilter = state.selectedCategory || "all";
+      const dailyBRL = calcDailyCostBRL(catFilter);
+      const parts = formatMoneyParts(dailyBRL, false);
+
+      const prefixEl = document.getElementById("heroPrefix");
+      const valEl = document.getElementById("heroDailyValue");
+      const suffixEl = document.getElementById("heroSuffix");
+      const monthlyEl = document.getElementById("heroMonthlyValue");
+      const yearlyEl = document.getElementById("heroYearlyValue");
+
+      if (prefixEl) {
+        prefixEl.textContent = parts.prefix;
+        prefixEl.classList.toggle("hidden", !parts.prefix);
+      }
+      if (valEl) valEl.textContent = parts.number;
+      if (suffixEl) {
+        suffixEl.textContent = parts.suffix;
+        suffixEl.classList.toggle("hidden", !parts.suffix);
+      }
+      if (monthlyEl) monthlyEl.textContent = formatMoney(dailyBRL * 30, false);
+      if (yearlyEl) yearlyEl.textContent = formatMoney(dailyBRL * 365, false);
+
+      renderCategoriesList();
+      renderBrazilCostChart();
+    }
+
     function setChartType(type) {
-      state.chartType = type === "pie" ? "pie" : "bar";
+      state.chartType = type;
+      saveState();
       const btnBar = document.getElementById("btnChartBar");
       const btnPie = document.getElementById("btnChartPie");
       if (btnBar && btnPie) {
-        btnBar.className = state.chartType === "bar"
-          ? "px-2.5 py-1 rounded-full bg-[#111214] text-white transition-all"
-          : "px-2.5 py-1 rounded-full text-zinc-500 hover:text-[#111214] transition-all";
-        btnPie.className = state.chartType === "pie"
-          ? "px-2 py-1 rounded-full bg-[#111214] text-white transition-all flex items-center justify-center"
-          : "px-2 py-1 rounded-full text-zinc-500 hover:text-[#111214] transition-all flex items-center justify-center";
+        if (type === "bar") {
+          btnBar.classList.add("bg-[#111214]", "text-white");
+          btnBar.classList.remove("text-zinc-500");
+          btnPie.classList.remove("bg-[#111214]", "text-white");
+          btnPie.classList.add("text-zinc-500");
+        } else {
+          btnPie.classList.add("bg-[#111214]", "text-white");
+          btnPie.classList.remove("text-zinc-500");
+          btnBar.classList.remove("bg-[#111214]", "text-white");
+          btnBar.classList.add("text-zinc-500");
+        }
       }
-      saveState();
-      renderBrazilCost();
+      renderBrazilCostChart();
     }
 
-    function toggleCostCategory(catId) {
-      state.selectedCatId = state.selectedCatId === catId ? null : catId;
-      saveState();
-      renderBrazilCost();
-    }
-
-    function renderBrazilCost() {
-      const dailyBRL = getDailyCostTotalBRL();
-      const baseDailyBRL = getBaseDailyCostTotalBRL();
-      const inflationPct = baseDailyBRL > 0 ? ((dailyBRL - baseDailyBRL) / baseDailyBRL) * 100 : 0;
-
-      const prefixMap = { BRL: "R$", USD: "US$", CHF: "CHF", NOK: "kr", SATS: "" };
-      const pEl = document.getElementById("heroPrefix");
-      const sEl = document.getElementById("heroSuffix");
-      const vEl = document.getElementById("heroDailyValue");
-      if (pEl) {
-        pEl.textContent = prefixMap[state.currency] || "R$";
-        pEl.classList.toggle("hidden", state.currency === "SATS");
-      }
-      if (sEl) sEl.classList.toggle("hidden", state.currency !== "SATS");
-      if (vEl) vEl.textContent = formatNumberOnly(dailyBRL);
-
-      const mEl = document.getElementById("heroMonthlyValue");
-      const yEl = document.getElementById("heroYearlyValue");
-      if (mEl) mEl.textContent = formatCurrency(Math.ceil(dailyBRL) * 30);
-      if (yEl) yEl.textContent = formatCurrency(Math.ceil(dailyBRL) * 365);
-
-      const horEl = document.getElementById("chartHorizonTotal");
-      const eyeEl = document.getElementById("bcChartEyebrow");
-      const footEl = document.getElementById("inflationChartFooter");
-      if (eyeEl) {
-        eyeEl.textContent = state.chartType === "pie" ? "distribuição por categoria" : "paridade de poder de compra";
-      }
-      if (horEl) {
-        const roundedInf = Math.ceil(inflationPct);
-        const sign = roundedInf > 0 ? "+" : "";
-        horEl.textContent = `${sign}${roundedInf}%`;
-        horEl.className = roundedInf > 0
-          ? "font-display font-extrabold text-base text-rose-600 tabular-nums truncate block"
-          : "font-display font-extrabold text-base text-emerald-700 tabular-nums truncate block";
-      }
-      if (footEl) {
-        footEl.innerHTML = `<span>custo base 10 de outubro de 2025</span><span class="font-bold text-[#111214]">${formatCurrency(baseDailyBRL)}/dia</span>`;
-      }
-
-      renderBrazilCostChart(dailyBRL, baseDailyBRL);
-
-      const container = document.getElementById("categoryChips");
-      if (!container) return;
-      const cats = (state.categories || []).filter(c => c.id !== "all");
-      container.innerHTML = cats.map(cat => {
-        const catItems = (state.items || []).filter(it => it.catId === cat.id);
-        const catDaily = catItems.reduce((s, it) => s + ((Number(it.priceBRL) || 0) / Math.max(1, Number(it.days) || 30)), 0);
-        const isOpen = state.selectedCatId === cat.id;
-        const itemsHtml = isOpen
-          ? `<div class="mt-3 pt-3 border-t border-zinc-100 space-y-2">
-              ${catItems.length === 0
-                ? `<p class="text-xs text-zinc-400 text-center py-2">Nenhum item nesta categoria</p>`
-                : catItems.map(it => {
-                    const itDaily = (Number(it.priceBRL) || 0) / Math.max(1, Number(it.days) || 30);
-                    const itBase = Number(it.lastPriceBRL) || Number(it.priceBRL) || 0;
-                    const itDiff = itBase > 0 ? Math.ceil((((Number(it.priceBRL) || 0) - itBase) / itBase) * 100) : 0;
-                    return `
-                      <div onclick="event.stopPropagation(); openEditItemModal('${it.id}')" class="bg-[#F4F5F7] rounded-2xl p-3 flex items-center justify-between gap-2 cursor-pointer active:scale-[0.99]">
-                        <div class="min-w-0">
-                          <div class="text-xs font-bold text-[#111214] truncate">${it.name}</div>
-                          <div class="text-[10px] font-semibold text-zinc-500 mt-0.5 tabular-nums">${formatCurrency(it.priceBRL)} • a cada ${it.days}d (${itDiff > 0 ? "+" : ""}${itDiff}%)</div>
-                        </div>
-                        <div class="text-right shrink-0">
-                          <div class="font-display font-extrabold text-xs text-[#111214] tabular-nums">${formatCurrency(itDaily)}/dia</div>
-                        </div>
-                      </div>
-                    `;
-                  }).join("")}
-            </div>`
-          : "";
-
-        return `
-          <div onclick="toggleCostCategory('${cat.id}')" class="glass-card p-3.5 cursor-pointer transition-all">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-8 h-8 rounded-xl bg-[#F4F5F7] flex items-center justify-center text-sm shrink-0">${cat.icon || "📁"}</span>
-                <div class="min-w-0">
-                  <div class="text-xs font-extrabold text-[#111214] truncate">${cat.name}</div>
-                  <div class="text-[10px] font-semibold text-zinc-400">${catItems.length} ${catItems.length === 1 ? "item" : "itens"}</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="font-display font-extrabold text-xs text-[#111214] tabular-nums">${formatCurrency(catDaily)}/dia</span>
-                <span class="text-[10px] text-zinc-400">${isOpen ? "▲" : "▼"}</span>
-              </div>
-            </div>
-            ${itemsHtml}
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderBrazilCostChart(dailyBRL, baseDailyBRL) {
+    function renderBrazilCostChart() {
       const canvas = document.getElementById("brazilCostCanvas");
       if (!canvas || typeof Chart === "undefined") return;
-      if (brazilCostChart) {
-        brazilCostChart.destroy();
-        brazilCostChart = null;
+
+      const eyebrow = document.getElementById("bcChartEyebrow");
+      const totalBadge = document.getElementById("chartHorizonTotal");
+
+      if (brazilChartInstance) {
+        brazilChartInstance.destroy();
+        brazilChartInstance = null;
       }
-      const ctx = canvas.getContext("2d");
+
       if (state.chartType === "pie") {
-        const cats = (state.categories || []).filter(c => c.id !== "all");
-        const labels = [];
-        const values = [];
-        const colors = [];
-        cats.forEach(cat => {
-          const sum = (state.items || [])
-            .filter(it => it.catId === cat.id)
-            .reduce((s, it) => s + ((Number(it.priceBRL) || 0) / Math.max(1, Number(it.days) || 30)), 0);
-          if (sum > 0) {
-            labels.push(cat.name);
-            values.push(Math.ceil(sum));
-            colors.push(cat.color || "#111214");
-          }
-        });
-        brazilCostChart = new Chart(ctx, {
+        if (eyebrow) eyebrow.textContent = "composição mensal por categoria";
+        const nonAllCats = (state.categories || []).filter(c => c.id !== "all");
+        const slices = nonAllCats
+          .map(c => ({
+            label: c.name,
+            val: calcDailyCostBRL(c.id) * 30,
+            color: c.color || "#111214"
+          }))
+          .filter(s => s.val > 0);
+
+        const sumMonthly = slices.reduce((s, x) => s + x.val, 0);
+        if (totalBadge) {
+          totalBadge.textContent = formatMoney(sumMonthly, true) + "/mês";
+          totalBadge.className = "font-display font-extrabold text-base text-[#111214] tabular-nums truncate block";
+        }
+
+        brazilChartInstance = new Chart(canvas.getContext("2d"), {
           type: "doughnut",
           data: {
-            labels,
-            datasets: [{ data: values, backgroundColor: colors, borderWidth: 0 }]
+            labels: slices.map(s => s.label),
+            datasets: [{
+              data: slices.map(s => Number(s.val.toFixed(2))),
+              backgroundColor: slices.map(s => s.color),
+              borderWidth: 2,
+              borderColor: "#F4F5F7"
+            }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
             cutout: "62%",
             plugins: {
-              legend: { position: "right", labels: { boxWidth: 10, font: { size: 10, weight: "bold" } } }
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => {
+                    const v = ctx.parsed || 0;
+                    const pct = sumMonthly > 0 ? ((v / sumMonthly) * 100).toFixed(1) : "0.0";
+                    return ` ${ctx.label}: ${pct}%`;
+                  }
+                }
+              }
             }
           }
         });
-      } else {
-        brazilCostChart = new Chart(ctx, {
-          type: "bar",
-          data: {
-            labels: ["Base 10/10/25", "Custo Atual"],
-            datasets: [{
-              data: [Math.ceil(baseDailyBRL), Math.ceil(dailyBRL)],
-              backgroundColor: ["#A1A1AA", "#111214"],
-              borderRadius: 12,
-              barThickness: 44
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              x: { grid: { display: false }, ticks: { font: { size: 11, weight: "bold" } } },
-              y: { grid: { color: "rgba(0,0,0,0.05)" }, ticks: { font: { size: 10 } } }
-            }
-          }
-        });
+        return;
       }
+
+      // Bar Chart: Paridade de Poder de Compra (Carteira vs Inflação Pessoal vs Ganho Real)
+      if (eyebrow) eyebrow.textContent = "paridade de poder de compra";
+      const portPct = calcPortfolioReturnPct();
+      const infPct = calcPersonalInflationPct(state.selectedCategory || "all");
+      const realGainPct = portPct - infPct;
+
+      if (totalBadge) {
+        const sign = realGainPct >= 0 ? "+" : "";
+        totalBadge.textContent = `Ganho real: ${sign}${realGainPct.toFixed(2).replace(".", ",")}%`;
+        totalBadge.className = `font-display font-extrabold text-base tabular-nums truncate block ${realGainPct >= 0 ? "text-blue-600" : "text-rose-600"}`;
+      }
+
+      brazilChartInstance = new Chart(canvas.getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: ["Carteira", "Inflação", "Ganho Real"],
+          datasets: [{
+            data: [
+              Number(portPct.toFixed(2)),
+              Number(infPct.toFixed(2)),
+              Number(realGainPct.toFixed(2))
+            ],
+            backgroundColor: ["#111214", "#DC2626", "#2563EB"],
+            borderRadius: 10,
+            maxBarThickness: 44
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const val = ctx.parsed.y || 0;
+                  return ` ${val >= 0 ? "+" : ""}${val.toFixed(2).replace(".", ",")}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: "#52525B",
+                font: { family: "Inter", weight: "700", size: 11 }
+              }
+            },
+            y: {
+              grid: { color: "rgba(0,0,0,0.05)" },
+              ticks: {
+                color: "#71717A",
+                font: { family: "Inter", weight: "600", size: 10 },
+                callback: v => `${v}%`
+              }
+            }
+          }
+        }
+      });
     }
+
+    function toggleCategoryAccordion(catId) {
+      if (state.expandedCategory === catId) {
+        state.expandedCategory = null;
+        state.selectedCategory = "all";
+      } else {
+        state.expandedCategory = catId;
+        state.selectedCategory = catId;
+      }
+      saveState();
+      renderBrazilCost();
+    }
+
+    function renderCategoriesList() {
+      const container = document.getElementById("categoryChips");
+      if (!container) return;
+
+      const cats = (state.categories || []).filter(c => c.id !== "all");
+
+      const groupOrder = [
+        "CASA & DIA A DIA",
+        "PESSOAL & SAÚDE",
+        "MOBILIDADE & AUTOMÓVEL",
+        "TRABALHO & EQUIPAMENTOS",
+        "VIAGENS",
+        "OUTRAS"
+      ];
+
+      let html = "";
+
+      groupOrder.forEach(groupName => {
+        const groupCats = cats.filter(c => (c.group || "OUTRAS") === groupName);
+        if (groupCats.length === 0) return;
+
+        html += `
+          <div class="pt-2.5 pb-0.5 px-1 flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">${groupName}</span>
+            <span class="text-[10px] font-bold text-zinc-400 tabular-nums">${groupCats.length}</span>
+          </div>
+        `;
+        groupCats.forEach(cat => {
+          html += renderSingleCategoryCard(cat);
+        });
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderSingleCategoryCard(cat) {
+      const isSelected = state.selectedCategory === cat.id;
+      const isExpanded = state.expandedCategory === cat.id;
+      const catItems = (state.items || []).filter(i => cat.id === "all" ? true : i.category === cat.id);
+      const dailyVal = calcDailyCostBRL(cat.id);
+      const monthlyVal = dailyVal * 30;
+
+      const itemsHtml = isExpanded
+        ? `<div class="mt-3 pt-2.5 border-t border-zinc-100 space-y-2">
+            ${catItems.length === 0
+              ? `<div class="text-center py-3 text-xs text-zinc-400 font-medium">Nenhum item cadastrado</div>`
+              : catItems.map(it => {
+                  const dCost = (Number(it.price) || 0) / Math.max(1, Number(it.days) || 30);
+                  const diffPct = it.lastPrice > 0 ? (((it.price - it.lastPrice) / it.lastPrice) * 100) : 0;
+                  return `
+                    <div onclick="event.stopPropagation(); openEditItemModal('${it.id}')" class="flex items-center justify-between gap-2 bg-[#F4F5F7] hover:bg-zinc-200/70 rounded-2xl px-3 py-2.5 cursor-pointer transition-colors">
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold text-[#111214] truncate">${it.name}</div>
+                        <div class="text-[10px] font-semibold text-zinc-500 mt-0.5 tabular-nums">
+                          ${formatMoney(it.price, false)} / ${it.days}d •
+                          <span class="${diffPct > 0 ? "text-rose-600" : "text-emerald-600"} font-bold">
+                            ${diffPct >= 0 ? "+" : ""}${diffPct.toFixed(1)}%
+                          </span>
+                        </div>
+                      </div>
+                      <div class="text-right shrink-0 tabular-nums">
+                        <div class="text-xs font-extrabold text-[#111214]">${formatMoney(dCost, false)}</div>
+                        <div class="text-[10px] font-medium text-zinc-400">/ dia</div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")
+            }
+            <button type="button" onclick="event.stopPropagation(); openNewItemModal('${cat.id === "all" ? "moradia" : cat.id}')" class="w-full py-2 rounded-full bg-[#111214] text-white text-[11px] font-extrabold">
+              + Adicionar em ${cat.name}
+            </button>
+          </div>`
+        : "";
+
+      return `
+        <div onclick="toggleCategoryAccordion('${cat.id}')" class="glass-card p-3.5 cursor-pointer transition-all ${isSelected ? "ring-2 ring-[#111214]" : ""}">
+          <div class="flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-2xl bg-[#F4F5F7] flex items-center justify-center text-base shrink-0">${cat.icon || "📁"}</span>
+              <div class="min-w-0">
+                <div class="font-display font-extrabold text-xs text-[#111214] truncate">${cat.name}</div>
+                <div class="text-[10px] font-semibold text-zinc-400 mt-0.5 tabular-nums">${catItems.length} ${catItems.length === 1 ? "item" : "itens"}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="text-right tabular-nums">
+                <div class="font-display font-extrabold text-xs text-[#111214]">${formatMoney(monthlyVal, true)}<span class="text-[10px] font-semibold text-zinc-400">/mês</span></div>
+                <div class="text-[10px] font-bold text-zinc-500">${formatMoney(dailyVal, false)}/dia</div>
+              </div>
+              <span class="text-xs font-bold text-zinc-400 transition-transform ${isExpanded ? "rotate-180" : ""}">▾</span>
+            </div>
+          </div>
+          ${itemsHtml}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // KEYPAD MODAL (CUSTO DE VIDA ITEMS)
+    // =========================================================================
+    let editingItemId = null;
+    let keypadPriceMode = "current";
+    let keypadCurrentCents = 0;
+    let keypadBaseCents = 0;
 
     function populateItemCategorySelect(selectedId) {
       const sel = document.getElementById("itemCatSelect");
       if (!sel) return;
       const cats = (state.categories || []).filter(c => c.id !== "all");
-      sel.innerHTML = cats.map(c => `<option value="${c.id}" ${c.id === selectedId ? "selected" : ""}>${c.icon || "📁"} ${c.name}</option>`).join("");
+      sel.innerHTML = cats.map(c => `<option value="${c.id}" ${c.id === selectedId ? "selected" : ""}>${c.icon} ${c.name}</option>`).join("");
     }
 
-    function openNewItemModal() {
+    function openNewItemModal(defaultCatId) {
       editingItemId = null;
-      keypadMode = "current";
-      currentCents = 0;
-      lastCents = 0;
+      keypadPriceMode = "current";
+      keypadCurrentCents = 0;
+      keypadBaseCents = 0;
+
       document.getElementById("keypadModalTitle").textContent = "Novo compromisso";
       document.getElementById("itemNameInput").value = "";
       document.getElementById("itemDaysSelect").value = "30";
-      document.getElementById("itemCheckDateInput").value = "2025-10-10";
       document.getElementById("deleteItemBtn").classList.add("hidden");
-      populateItemCategorySelect(state.selectedCatId || "alimentacao");
+      populateItemCategorySelect(defaultCatId || (state.selectedCategory !== "all" ? state.selectedCategory : "moradia"));
+
       setKeypadPriceMode("current");
       document.getElementById("keypadModal").classList.remove("hidden");
     }
 
     function openEditItemModal(itemId) {
-      const it = (state.items || []).find(x => x.id === itemId);
-      if (!it) return;
-      editingItemId = it.id;
-      keypadMode = "current";
-      currentCents = Math.round((Number(it.priceBRL) || 0) * 100);
-      lastCents = Math.round((Number(it.lastPriceBRL) || Number(it.priceBRL) || 0) * 100);
+      const item = (state.items || []).find(i => i.id === itemId);
+      if (!item) return;
+
+      editingItemId = item.id;
+      keypadPriceMode = "current";
+      keypadCurrentCents = Math.round((Number(item.price) || 0) * 100);
+      keypadBaseCents = Math.round((Number(item.lastPrice) || Number(item.price) || 0) * 100);
+
       document.getElementById("keypadModalTitle").textContent = "Editar compromisso";
-      document.getElementById("itemNameInput").value = it.name || "";
-      document.getElementById("itemDaysSelect").value = String(it.days || 30);
-      document.getElementById("itemCheckDateInput").value = it.checkDate || "2025-10-10";
+      document.getElementById("itemNameInput").value = item.name;
+      document.getElementById("itemDaysSelect").value = String(item.days || 30);
       document.getElementById("deleteItemBtn").classList.remove("hidden");
-      populateItemCategorySelect(it.catId || "alimentacao");
+      populateItemCategorySelect(item.category);
+
       setKeypadPriceMode("current");
       document.getElementById("keypadModal").classList.remove("hidden");
     }
 
     function setKeypadPriceMode(mode) {
-      keypadMode = mode;
+      keypadPriceMode = mode;
       const btnCur = document.getElementById("bcPriceMode-current");
       const btnLast = document.getElementById("bcPriceMode-last");
-      const lbl = document.getElementById("keypadModeLabel");
-      if (btnCur && btnLast) {
-        btnCur.className = mode === "current"
-          ? "py-2 px-2 rounded-xl bg-zinc-900 text-white transition-all"
-          : "py-2 px-2 rounded-xl text-zinc-500 hover:text-zinc-900 transition-all";
-        btnLast.className = mode === "last"
-          ? "py-2 px-2 rounded-xl bg-zinc-900 text-white transition-all"
-          : "py-2 px-2 rounded-xl text-zinc-500 hover:text-zinc-900 transition-all";
+      const label = document.getElementById("keypadModeLabel");
+
+      if (mode === "current") {
+        btnCur.classList.add("bg-zinc-900", "text-white");
+        btnCur.classList.remove("text-zinc-500");
+        btnLast.classList.remove("bg-zinc-900", "text-white");
+        btnLast.classList.add("text-zinc-500");
+        label.textContent = "Preço Atual (Hoje)";
+      } else {
+        btnLast.classList.add("bg-zinc-900", "text-white");
+        btnLast.classList.remove("text-zinc-500");
+        btnCur.classList.remove("bg-zinc-900", "text-white");
+        btnCur.classList.add("text-zinc-500");
+        label.textContent = "Preço Base (Anterior)";
       }
-      if (lbl) lbl.textContent = mode === "current" ? "Preço Atual (Hoje)" : "Preço em 10/10/2025";
       updateKeypadPreview();
     }
 
     function pressKey(digit) {
-      const mult = digit === "00" ? 100 : 10;
-      const add = digit === "00" ? 0 : Number(digit);
-      if (keypadMode === "current") {
-        currentCents = Math.min(999999999, currentCents * mult + add);
+      if (keypadPriceMode === "current") {
+        keypadCurrentCents = Math.min(999999999, Number(`${keypadCurrentCents}${digit}`));
       } else {
-        lastCents = Math.min(999999999, lastCents * mult + add);
+        keypadBaseCents = Math.min(999999999, Number(`${keypadBaseCents}${digit}`));
       }
       updateKeypadPreview();
     }
 
     function pressBackspace() {
-      if (keypadMode === "current") {
-        currentCents = Math.floor(currentCents / 10);
+      if (keypadPriceMode === "current") {
+        keypadCurrentCents = Math.floor(keypadCurrentCents / 10);
       } else {
-        lastCents = Math.floor(lastCents / 10);
+        keypadBaseCents = Math.floor(keypadBaseCents / 10);
       }
       updateKeypadPreview();
     }
 
     function updateKeypadPreview() {
-      const activeCents = keypadMode === "current" ? currentCents : lastCents;
-      const disp = document.getElementById("keypadDisplay");
-      if (disp) disp.textContent = (activeCents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const activeCents = keypadPriceMode === "current" ? keypadCurrentCents : keypadBaseCents;
+      const val = activeCents / 100;
+      document.getElementById("keypadDisplay").textContent = val.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-      const days = Math.max(1, Number(document.getElementById("itemDaysSelect")?.value) || 30);
-      const curBRL = currentCents / 100;
-      const lastBRL = lastCents > 0 ? lastCents / 100 : curBRL;
-      const daily = curBRL / days;
-      const prevEl = document.getElementById("keypadDailyPreview");
-      if (prevEl) prevEl.textContent = `Impacto diário: ${formatCurrency(daily)} / dia`;
+      const curVal = keypadCurrentCents / 100;
+      const baseVal = keypadBaseCents > 0 ? keypadBaseCents / 100 : curVal;
+      const days = Math.max(1, Number(document.getElementById("itemDaysSelect").value) || 30);
+      const dailyImpact = curVal / days;
 
-      const pct = lastBRL > 0 ? Math.ceil(((curBRL - lastBRL) / lastBRL) * 100) : 0;
+      document.getElementById("keypadDailyPreview").textContent = `Impacto diário: R$ ${dailyImpact.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / dia`;
+      document.getElementById("itemLastPriceSummary").textContent = `R$ ${baseVal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById("itemCurrentPriceSummary").textContent = `R$ ${curVal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      const pct = baseVal > 0 ? ((curVal - baseVal) / baseVal) * 100 : 0;
       const badge = document.getElementById("itemHistoryPctBadge");
-      const lSum = document.getElementById("itemLastPriceSummary");
-      const cSum = document.getElementById("itemCurrentPriceSummary");
-      if (badge) badge.textContent = `${pct > 0 ? "+" : ""}${pct}%`;
-      if (lSum) lSum.textContent = formatCurrency(lastBRL);
-      if (cSum) cSum.textContent = formatCurrency(curBRL);
+      badge.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
     }
 
     function saveKeypadItem() {
-      const name = (document.getElementById("itemNameInput")?.value || "").trim() || "Novo Item";
-      const catId = document.getElementById("itemCatSelect")?.value || "alimentacao";
-      const days = Math.max(1, Number(document.getElementById("itemDaysSelect")?.value) || 30);
-      const checkDate = document.getElementById("itemCheckDateInput")?.value || "2025-10-10";
-      const priceBRL = currentCents / 100;
-      const lastPriceBRL = lastCents > 0 ? lastCents / 100 : priceBRL;
+      const name = (document.getElementById("itemNameInput").value || "").trim();
+      if (!name) {
+        showToast("Digite a descrição do item");
+        return;
+      }
+      const category = document.getElementById("itemCatSelect").value || "moradia";
+      const days = Math.max(1, Number(document.getElementById("itemDaysSelect").value) || 30);
+      const price = keypadCurrentCents / 100;
+      const lastPrice = keypadBaseCents > 0 ? keypadBaseCents / 100 : price;
 
       if (editingItemId) {
-        state.items = state.items.map(it => it.id === editingItemId ? { ...it, name, catId, priceBRL, lastPriceBRL, days, checkDate } : it);
+        const idx = state.items.findIndex(i => i.id === editingItemId);
+        if (idx >= 0) {
+          state.items[idx] = { ...state.items[idx], name, category, days, price, lastPrice };
+        }
       } else {
-        state.items.push({ id: "item_" + Date.now(), name, catId, priceBRL, lastPriceBRL, days, checkDate });
+        state.items.push({
+          id: "it-" + Date.now(),
+          name,
+          category,
+          days,
+          price,
+          lastPrice,
+          checkDate: new Date().toISOString().slice(0, 10)
+        });
       }
-      state.selectedCatId = catId;
+
       saveState();
       closeModal("keypadModal");
       renderAll();
-      showToast("Compromisso salvo");
+      showToast("Item salvo");
     }
 
     function deleteEditingItem() {
       if (!editingItemId) return;
-      state.items = state.items.filter(it => it.id !== editingItemId);
+      state.items = state.items.filter(i => i.id !== editingItemId);
       saveState();
       closeModal("keypadModal");
       renderAll();
-      showToast("Item removido");
+      showToast("Item excluído");
     }
+
+    // =========================================================================
+    // NEW CATEGORY MODAL
+    // =========================================================================
+    let selectedNewCatIcon = "📁";
+    let selectedNewCatColor = "#0EA5E9";
 
     function openNewCategoryModal() {
       document.getElementById("newCatNameInput").value = "";
@@ -2633,295 +2271,300 @@
     function selectNewCatIcon(icon, btn) {
       selectedNewCatIcon = icon;
       document.querySelectorAll(".cat-icon-btn").forEach(b => {
-        b.className = "cat-icon-btn py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-lg";
+        b.classList.remove("bg-zinc-900", "text-white");
+        b.classList.add("bg-[#F4F5F7]");
       });
-      if (btn) btn.className = "cat-icon-btn py-2.5 rounded-2xl bg-zinc-900 text-white text-lg";
+      btn.classList.add("bg-zinc-900", "text-white");
+      btn.classList.remove("bg-[#F4F5F7]");
     }
 
     function selectNewCatColor(color, btn) {
       selectedNewCatColor = color;
-      document.querySelectorAll(".cat-color-btn").forEach(b => b.classList.remove("ring-2", "ring-offset-2", "ring-offset-white", "ring-zinc-900"));
-      if (btn) btn.classList.add("ring-2", "ring-offset-2", "ring-offset-white", "ring-zinc-900");
+      document.querySelectorAll(".cat-color-btn").forEach(b => b.classList.remove("ring-2", "ring-offset-2", "ring-zinc-900"));
+      btn.classList.add("ring-2", "ring-offset-2", "ring-zinc-900");
     }
 
     function saveNewCategory() {
-      const name = (document.getElementById("newCatNameInput")?.value || "").trim();
-      if (!name) return;
-      const newId = "cat_" + Date.now();
-      state.categories.push({ id: newId, name, icon: selectedNewCatIcon, color: selectedNewCatColor });
-      state.selectedCatId = newId;
+      const name = (document.getElementById("newCatNameInput").value || "").trim().toUpperCase();
+      if (!name) {
+        showToast("Informe o nome da categoria");
+        return;
+      }
+      state.categories.push({
+        id: "cat-" + Date.now(),
+        name,
+        icon: selectedNewCatIcon,
+        color: selectedNewCatColor,
+        group: "OUTRAS"
+      });
       saveState();
       closeModal("newCategoryModal");
-      renderAll();
+      renderBrazilCost();
       showToast("Categoria criada");
     }
 
     // =========================================================================
-    // TAB 3: PATRIMÔNIO (PORTFÓLIO & SAQUE SEGURO)
+    // TAB 3: PATRIMÔNIO (PORTFOLIO & SAFE WITHDRAWAL)
     // =========================================================================
-    let expandedAssetId = null;
-
-    function toggleAssetExpand(assetId) {
-      expandedAssetId = expandedAssetId === assetId ? null : assetId;
-      renderPortfolio();
-    }
-
     function renderPortfolio() {
-      const totalBRL = getPortfolioTotalBRL();
-      const prefixMap = { BRL: "R$", USD: "US$", CHF: "CHF", NOK: "kr", SATS: "" };
-      const pEl = document.getElementById("portHeroPrefix");
-      const sEl = document.getElementById("portHeroSuffix");
-      const vEl = document.getElementById("portHeroValue");
-      if (pEl) {
-        pEl.textContent = prefixMap[state.currency] || "R$";
-        pEl.classList.toggle("hidden", state.currency === "SATS");
-      }
-      if (sEl) sEl.classList.toggle("hidden", state.currency !== "SATS");
-      if (vEl) vEl.textContent = formatNumberOnly(totalBRL);
+      const totalBRL = calcTotalPortfolioBRL();
+      const parts = formatMoneyParts(totalBRL, true);
 
-      const annualSwr = totalBRL * 0.05;
+      const prefixEl = document.getElementById("portHeroPrefix");
+      const valEl = document.getElementById("portHeroValue");
+      const suffixEl = document.getElementById("portHeroSuffix");
+
+      if (prefixEl) {
+        prefixEl.textContent = parts.prefix;
+        prefixEl.classList.toggle("hidden", !parts.prefix);
+      }
+      if (valEl) {
+        valEl.textContent = parts.number;
+        fitDynamicFont(valEl, parts.number.length, [
+          { maxLen: 7, size: "clamp(54px, 16.5vw, 84px)" },
+          { maxLen: 9, size: "clamp(46px, 13.8vw, 70px)" },
+          { maxLen: 11, size: "clamp(38px, 11.2vw, 56px)" },
+          { maxLen: 99, size: "clamp(30px, 9vw, 44px)" }
+        ]);
+      }
+      if (suffixEl) {
+        suffixEl.textContent = parts.suffix;
+        suffixEl.classList.toggle("hidden", !parts.suffix);
+      }
+
+      // Safe Withdrawal Rate (5% p.a.)
+      const annualSWR = totalBRL * 0.05;
+      const monthlySWR = annualSWR / 12;
+      const dailySWR = annualSWR / 365;
+
       const annEl = document.getElementById("swrPortAnnualVal");
       const monEl = document.getElementById("swrPortMonthlyVal");
       const dayEl = document.getElementById("swrPortDailyVal");
-      if (annEl) annEl.textContent = formatCurrency(annualSwr);
-      if (monEl) monEl.textContent = formatCurrency(annualSwr / 12);
-      if (dayEl) dayEl.textContent = formatCurrency(annualSwr / 365);
+      if (annEl) annEl.textContent = formatMoney(annualSWR, false);
+      if (monEl) monEl.textContent = formatMoney(monthlySWR, false);
+      if (dayEl) dayEl.textContent = formatMoney(dailySWR, false);
 
-      const container = document.getElementById("assetsListContainer");
-      if (!container) return;
-      if (!state.assets || state.assets.length === 0) {
-        container.innerHTML = `<div class="glass-card p-5 text-center text-xs text-zinc-400">Nenhum investimento cadastrado. Toque em <strong>+ Ativo</strong> para adicionar.</div>`;
+      const listEl = document.getElementById("assetsListContainer");
+      if (!listEl) return;
+
+      const assets = state.assets || [];
+      if (assets.length === 0) {
+        listEl.innerHTML = `<div class="glass-card p-6 text-center text-xs text-zinc-400 font-medium">Nenhum ativo cadastrado</div>`;
         return;
       }
-      container.innerHTML = (state.assets || []).map(a => {
-        const positionBRL = (Number(a.priceBRL) || 0) * (Number(a.qty) || 0);
-        const pct = totalBRL > 0 ? Math.ceil((positionBRL / totalBRL) * 100) : 0;
-        const isOpen = expandedAssetId === a.id;
+
+      listEl.innerHTML = assets.map(a => {
+        const val = (Number(a.qty) || 0) * (Number(a.price) || 0);
+        const actualPct = totalBRL > 0 ? (val / totalBRL) * 100 : 0;
+        const retPct = a.basePrice > 0 ? (((a.price - a.basePrice) / a.basePrice) * 100) : 0;
+
         return `
-          <div onclick="toggleAssetExpand('${a.id}')" class="glass-card p-4 cursor-pointer transition-all">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="w-10 h-10 rounded-2xl bg-[#F4F5F7] flex items-center justify-center text-lg shrink-0">${a.icon || "📈"}</span>
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span class="font-display font-extrabold text-sm text-[#111214]">${a.ticker}</span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${pct}%</span>
-                  </div>
-                  <div class="text-[11px] font-medium text-zinc-400 truncate">${a.name}</div>
+          <div onclick="openEditAssetModal('${a.id}')" class="glass-card p-3.5 flex items-center justify-between gap-2.5 cursor-pointer active:scale-[0.99] transition-transform">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-2xl bg-[#F4F5F7] flex items-center justify-center text-lg shrink-0">${a.icon || "📈"}</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-display font-extrabold text-sm text-[#111214]">${a.ticker}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${actualPct.toFixed(1)}% / ${a.targetPct || 0}%</span>
                 </div>
-              </div>
-              <div class="text-right shrink-0">
-                <div class="font-display font-extrabold text-sm text-[#111214] tabular-nums">${formatCurrency(positionBRL)}</div>
-                <div class="text-[10px] font-bold text-zinc-400">Alvo ${a.targetPct || 0}%</div>
+                <div class="text-[11px] font-medium text-zinc-400 truncate mt-0.5">${a.name}</div>
               </div>
             </div>
-            ${isOpen ? `
-              <div class="mt-3 pt-3 border-t border-zinc-100 flex items-center justify-between gap-2 text-xs tabular-nums">
-                <div class="text-zinc-500 min-w-0 truncate">
-                  <span>Cotas: <strong class="text-[#111214]">${(Number(a.qty) || 0).toLocaleString("pt-BR", { maximumFractionDigits: 4 })}</strong></span>
-                  <span class="mx-1.5">•</span>
-                  <span>Preço: <strong class="text-[#111214]">${formatCurrency(a.priceBRL)}</strong></span>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="event.stopPropagation(); openAssetEditModal('${a.id}')" class="px-3.5 py-1.5 rounded-full bg-[#111214] text-white font-bold text-[11px]">
-                    Editar
-                  </button>
-                  <button type="button" onclick="event.stopPropagation(); deleteAssetById('${a.id}')" title="Remover ativo" class="px-2.5 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px]">
-                    ✕
-                  </button>
-                </div>
+            <div class="text-right shrink-0 tabular-nums">
+              <div class="font-display font-extrabold text-sm text-[#111214]">${formatMoney(val, true)}</div>
+              <div class="text-[10px] font-bold ${retPct >= 0 ? "text-emerald-600" : "text-rose-600"} mt-0.5">
+                ${retPct >= 0 ? "+" : ""}${retPct.toFixed(1)}%
               </div>
-            ` : ""}
+            </div>
           </div>
         `;
       }).join("");
     }
 
-    function syncAssetModalHeaderPreview() {
-      const ticker = (document.getElementById("assetTickerInput")?.value || "").trim().toUpperCase() || "NOVO ATIVO";
-      const jur = document.getElementById("assetJurSelect")?.value || "Brasil";
-      const icon = document.getElementById("assetIconSelect")?.value || "📈";
-      document.getElementById("editAssetTicker").textContent = ticker;
-      document.getElementById("editAssetJurBadge").textContent = jur;
-      document.getElementById("editAssetIcon").textContent = icon;
-    }
+    // Asset Modal Logic
+    let editingAssetId = null;
+    let activeAssetField = "price";
+    let assetDraft = { priceCents: 0, qtyScaled: 0, basePriceCents: 0 };
 
     function openNewAssetModal() {
       editingAssetId = null;
-      draftAsset = { priceBRL: 0, basePriceBRL: 0, qty: 0 };
+      activeAssetField = "price";
+      assetDraft = { priceCents: 0, qtyScaled: 100, basePriceCents: 0 };
+
       document.getElementById("assetTickerInput").value = "";
       document.getElementById("assetNameInput").value = "";
       document.getElementById("assetTargetInput").value = "10";
       document.getElementById("assetJurSelect").value = "Brasil";
       document.getElementById("assetIconSelect").value = "📈";
       document.getElementById("deleteAssetBtn").classList.add("hidden");
+
       syncAssetModalHeaderPreview();
       selectAssetEditField("price");
       document.getElementById("assetEditModal").classList.remove("hidden");
     }
 
-    function openAssetEditModal(assetId) {
-      const a = (state.assets || []).find(x => x.id === assetId);
-      if (!a) return;
-      editingAssetId = a.id;
-      draftAsset = {
-        priceBRL: Number(a.priceBRL) || 0,
-        basePriceBRL: Number(a.basePriceBRL) || Number(a.priceBRL) || 0,
-        qty: Number(a.qty) || 0
+    function openEditAssetModal(assetId) {
+      const asset = (state.assets || []).find(a => a.id === assetId);
+      if (!asset) return;
+
+      editingAssetId = asset.id;
+      activeAssetField = "price";
+      assetDraft = {
+        priceCents: Math.round((Number(asset.price) || 0) * 100),
+        qtyScaled: Math.round((Number(asset.qty) || 0) * 1000),
+        basePriceCents: Math.round((Number(asset.basePrice) || Number(asset.price) || 0) * 100)
       };
-      document.getElementById("assetTickerInput").value = a.ticker || "";
-      document.getElementById("assetNameInput").value = a.name || "";
-      document.getElementById("assetTargetInput").value = String(a.targetPct ?? 0);
-      document.getElementById("assetJurSelect").value = a.jurisdiction || "Brasil";
-      document.getElementById("assetIconSelect").value = a.icon || "📈";
+
+      document.getElementById("assetTickerInput").value = asset.ticker;
+      document.getElementById("assetNameInput").value = asset.name;
+      document.getElementById("assetTargetInput").value = asset.targetPct || 0;
+      document.getElementById("assetJurSelect").value = asset.jur || "Brasil";
+      document.getElementById("assetIconSelect").value = asset.icon || "📈";
       document.getElementById("deleteAssetBtn").classList.remove("hidden");
+
       syncAssetModalHeaderPreview();
       selectAssetEditField("price");
       document.getElementById("assetEditModal").classList.remove("hidden");
     }
 
-    function commitCurrentAssetFieldToDraft() {
-      const raw = Number(assetInputDigits || 0);
-      if (assetEditField === "price") draftAsset.priceBRL = raw / 100;
-      if (assetEditField === "basePrice") draftAsset.basePriceBRL = raw / 100;
-      if (assetEditField === "qty") draftAsset.qty = raw / 10000;
+    function syncAssetModalHeaderPreview() {
+      const ticker = (document.getElementById("assetTickerInput").value || "").trim().toUpperCase() || "Novo Ativo";
+      const jur = document.getElementById("assetJurSelect").value;
+      const icon = document.getElementById("assetIconSelect").value;
+      document.getElementById("editAssetTicker").textContent = ticker;
+      document.getElementById("editAssetJurBadge").textContent = jur;
+      document.getElementById("editAssetIcon").textContent = icon;
     }
 
     function selectAssetEditField(field) {
-      if (assetInputDigits !== "") {
-        commitCurrentAssetFieldToDraft();
-      }
-      assetEditField = field;
-      ["price", "basePrice", "qty"].forEach(f => {
-        const btn = document.getElementById("fieldBtn-" + f);
-        if (btn) {
-          btn.className = f === field
-            ? "py-2 px-2 rounded-xl bg-zinc-900 text-white text-center transition-all"
-            : "py-2 px-2 rounded-xl text-zinc-500 hover:text-zinc-900 text-center transition-all";
+      activeAssetField = field;
+      ["price", "qty", "basePrice"].forEach(f => {
+        const btn = document.getElementById(`fieldBtn-${f}`);
+        if (!btn) return;
+        if (f === field) {
+          btn.classList.add("bg-zinc-900", "text-white");
+          btn.classList.remove("text-zinc-500");
+        } else {
+          btn.classList.remove("bg-zinc-900", "text-white");
+          btn.classList.add("text-zinc-500");
         }
       });
-      const labelMap = { price: "Preço Atualizado (R$)", basePrice: "Preço Base / Registro (R$)", qty: "Quantidade de Cotas" };
-      document.getElementById("editAssetFieldLabel").textContent = labelMap[field];
-      document.getElementById("editAssetPrefix").classList.toggle("hidden", field === "qty");
-      if (field === "price") assetInputDigits = String(Math.round((draftAsset.priceBRL || 0) * 100));
-      if (field === "basePrice") assetInputDigits = String(Math.round((draftAsset.basePriceBRL || 0) * 100));
-      if (field === "qty") assetInputDigits = String(Math.round((draftAsset.qty || 0) * 10000));
-      updateAssetEditPreview();
+      updateAssetModalDisplay();
     }
 
-    function pressAssetKey(d) {
-      assetInputDigits = (assetInputDigits === "0" ? "" : assetInputDigits) + d;
-      if (assetInputDigits.length > 11) assetInputDigits = assetInputDigits.slice(0, 11);
-      commitCurrentAssetFieldToDraft();
-      updateAssetEditPreview();
+    function pressAssetKey(digit) {
+      if (activeAssetField === "price") {
+        assetDraft.priceCents = Math.min(9999999999, Number(`${assetDraft.priceCents}${digit}`));
+      } else if (activeAssetField === "qty") {
+        assetDraft.qtyScaled = Math.min(9999999999, Number(`${assetDraft.qtyScaled}${digit}`));
+      } else {
+        assetDraft.basePriceCents = Math.min(9999999999, Number(`${assetDraft.basePriceCents}${digit}`));
+      }
+      updateAssetModalDisplay();
     }
 
     function pressAssetBackspace() {
-      assetInputDigits = assetInputDigits.slice(0, -1) || "0";
-      commitCurrentAssetFieldToDraft();
-      updateAssetEditPreview();
+      if (activeAssetField === "price") {
+        assetDraft.priceCents = Math.floor(assetDraft.priceCents / 10);
+      } else if (activeAssetField === "qty") {
+        assetDraft.qtyScaled = Math.floor(assetDraft.qtyScaled / 10);
+      } else {
+        assetDraft.basePriceCents = Math.floor(assetDraft.basePriceCents / 10);
+      }
+      updateAssetModalDisplay();
     }
 
-    function updateAssetEditPreview() {
-      const raw = Number(assetInputDigits || 0);
-      if (assetEditField === "qty") {
-        const qtyVal = raw / 10000;
-        document.getElementById("editAssetValueDisplay").textContent = qtyVal.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 4 });
+    function updateAssetModalDisplay() {
+      const labelEl = document.getElementById("editAssetFieldLabel");
+      const prefixEl = document.getElementById("editAssetPrefix");
+      const valEl = document.getElementById("editAssetValueDisplay");
+      const subEl = document.getElementById("editAssetSummarySub");
+
+      const price = assetDraft.priceCents / 100;
+      const qty = assetDraft.qtyScaled / 1000;
+      const basePrice = assetDraft.basePriceCents / 100;
+
+      if (activeAssetField === "price") {
+        labelEl.textContent = "Preço Atualizado";
+        prefixEl.classList.remove("hidden");
+        valEl.textContent = price.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      } else if (activeAssetField === "qty") {
+        labelEl.textContent = "Quantidade de Cotas";
+        prefixEl.classList.add("hidden");
+        valEl.textContent = qty.toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
       } else {
-        const val = raw / 100;
-        document.getElementById("editAssetValueDisplay").textContent = val.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        labelEl.textContent = "Preço Base (Custo)";
+        prefixEl.classList.remove("hidden");
+        valEl.textContent = basePrice.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
-      const totalPos = (draftAsset.priceBRL || 0) * (draftAsset.qty || 0);
-      document.getElementById("editAssetSummarySub").textContent = `Saldo: ${formatCurrency(totalPos)} • ${(draftAsset.qty || 0).toLocaleString("pt-BR", { maximumFractionDigits: 4 })} cotas`;
+
+      const totalVal = price * qty;
+      subEl.textContent = `Saldo: R$ ${totalVal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} • ${qty.toLocaleString("pt-BR", { maximumFractionDigits: 3 })} cotas`;
     }
 
     function saveAssetEdits() {
-      commitCurrentAssetFieldToDraft();
-      const ticker = (document.getElementById("assetTickerInput")?.value || "").trim().toUpperCase() || "ATIVO";
-      const name = (document.getElementById("assetNameInput")?.value || "").trim() || ticker;
-      const targetPct = Math.max(0, Math.min(100, Number(document.getElementById("assetTargetInput")?.value) || 0));
-      const jurisdiction = document.getElementById("assetJurSelect")?.value || "Brasil";
-      const icon = document.getElementById("assetIconSelect")?.value || "📈";
-      const priceBRL = Number(draftAsset.priceBRL) || 0;
-      const basePriceBRL = Number(draftAsset.basePriceBRL) || priceBRL;
-      const qty = Number(draftAsset.qty) || 0;
+      const ticker = (document.getElementById("assetTickerInput").value || "").trim().toUpperCase();
+      if (!ticker) {
+        showToast("Digite o código/ticker do ativo");
+        return;
+      }
+      const name = (document.getElementById("assetNameInput").value || "").trim() || ticker;
+      const targetPct = Number(document.getElementById("assetTargetInput").value) || 0;
+      const jur = document.getElementById("assetJurSelect").value || "Brasil";
+      const icon = document.getElementById("assetIconSelect").value || "📈";
+      const price = assetDraft.priceCents / 100;
+      const qty = assetDraft.qtyScaled / 1000;
+      const basePrice = assetDraft.basePriceCents > 0 ? assetDraft.basePriceCents / 100 : price;
 
       if (editingAssetId) {
-        state.assets = state.assets.map(a => a.id === editingAssetId
-          ? { ...a, ticker, name, targetPct, jurisdiction, icon, priceBRL, basePriceBRL, qty }
-          : a
-        );
-        showToast("Ativo atualizado");
+        const idx = state.assets.findIndex(a => a.id === editingAssetId);
+        if (idx >= 0) {
+          state.assets[idx] = { ...state.assets[idx], ticker, name, targetPct, jur, icon, price, qty, basePrice };
+        }
       } else {
-        const newId = "asset_" + Date.now();
-        state.assets.push({ id: newId, ticker, name, targetPct, jurisdiction, icon, priceBRL, basePriceBRL, qty });
-        expandedAssetId = newId;
-        showToast("Ativo adicionado");
+        state.assets.push({
+          id: "as-" + Date.now(),
+          ticker,
+          name,
+          targetPct,
+          jur,
+          icon,
+          price,
+          qty,
+          basePrice
+        });
       }
-      assetInputDigits = "";
+
       saveState();
       closeModal("assetEditModal");
       renderAll();
-    }
-
-    function deleteAssetById(assetId) {
-      state.assets = (state.assets || []).filter(a => a.id !== assetId);
-      if (expandedAssetId === assetId) expandedAssetId = null;
-      saveState();
-      renderAll();
-      showToast("Ativo removido");
+      showToast("Ativo salvo");
     }
 
     function deleteEditingAsset() {
       if (!editingAssetId) return;
-      const targetId = editingAssetId;
-      editingAssetId = null;
-      assetInputDigits = "";
+      state.assets = state.assets.filter(a => a.id !== editingAssetId);
+      saveState();
       closeModal("assetEditModal");
-      deleteAssetById(targetId);
+      renderAll();
+      showToast("Ativo excluído");
     }
 
     // =========================================================================
-    // TAB 4: AGENDA SEMANAL (ACORDEÃO EXCLUSIVO POR DIA)
+    // TAB 4: AGENDA SEMANAL (ACORDEÃO EXCLUSIVO)
     // =========================================================================
-    function toggleAgendaDay(dayId) {
-      const isOpen = (state.expandedDays || []).includes(dayId);
-      state.expandedDays = isOpen ? [] : [dayId];
-      saveState();
-      renderAgenda();
-    }
+    const AGENDA_DAYS = [
+      { key: "dom", label: "Domingo" },
+      { key: "seg", label: "Segunda-feira" },
+      { key: "ter", label: "Terça-feira" },
+      { key: "qua", label: "Quarta-feira" },
+      { key: "qui", label: "Quinta-feira" },
+      { key: "sex", label: "Sexta-feira" },
+      { key: "sab", label: "Sábado" }
+    ];
 
-    function openAgendaModal(dayId) {
-      activeAgendaDayId = dayId;
-      const dayObj = AGENDA_DAYS.find(d => d.id === dayId);
-      document.getElementById("agendaModalDayBadge").textContent = dayObj ? dayObj.label : dayId;
-      document.getElementById("agendaTitleInput").value = "";
-      document.getElementById("agendaModal").classList.remove("hidden");
-    }
-
-    function saveAgendaTask() {
-      const start = document.getElementById("agendaStartTimeInput")?.value || "09:00";
-      const end = document.getElementById("agendaEndTimeInput")?.value || "10:00";
-      const title = (document.getElementById("agendaTitleInput")?.value || "").trim();
-      if (!title) return;
-      if (!Array.isArray(state.agenda[activeAgendaDayId])) state.agenda[activeAgendaDayId] = [];
-      state.agenda[activeAgendaDayId].push({ id: "task_" + Date.now(), start, end, title, done: false });
-      state.agenda[activeAgendaDayId].sort((a, b) => (a.start || "").localeCompare(b.start || ""));
-      state.expandedDays = [activeAgendaDayId];
-      saveState();
-      closeModal("agendaModal");
-      renderAgenda();
-      showToast("Compromisso adicionado");
-    }
-
-    function toggleAgendaTaskDone(dayId, taskId) {
-      state.agenda[dayId] = (state.agenda[dayId] || []).map(t => t.id === taskId ? { ...t, done: !t.done } : t);
-      saveState();
-      renderAgenda();
-    }
-
-    function deleteAgendaTask(dayId, taskId) {
-      state.agenda[dayId] = (state.agenda[dayId] || []).filter(t => t.id !== taskId);
+    function toggleAgendaDay(dayKey) {
+      state.expandedAgendaDay = state.expandedAgendaDay === dayKey ? null : dayKey;
       saveState();
       renderAgenda();
     }
@@ -2929,173 +2572,267 @@
     function renderAgenda() {
       const container = document.getElementById("agendaDaysContainer");
       if (!container) return;
-      container.innerHTML = AGENDA_DAYS.map(day => {
-        const tasks = state.agenda?.[day.id] || [];
-        const isOpen = (state.expandedDays || []).includes(day.id);
-        return `
-          <div onclick="toggleAgendaDay('${day.id}')" class="glass-card p-4 cursor-pointer transition-all">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span class="font-display font-extrabold text-sm text-[#111214]">${day.label}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${tasks.length}</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="event.stopPropagation(); openAgendaModal('${day.id}')" class="px-3 py-1 rounded-full bg-[#111214] text-white text-[10px] font-bold">+ Tarefa</button>
-                <span class="text-[10px] text-zinc-400">${isOpen ? "▲" : "▼"}</span>
-              </div>
-            </div>
-            ${isOpen ? `
-              <div class="mt-3 pt-3 border-t border-zinc-100 space-y-2">
-                ${tasks.length === 0
-                  ? `<p class="text-xs text-zinc-400 text-center py-2">Dia livre</p>`
-                  : tasks.map(t => `
-                    <div onclick="event.stopPropagation(); toggleAgendaTaskDone('${day.id}', '${t.id}')" class="bg-[#F4F5F7] rounded-2xl p-3 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="w-5 h-5 rounded-full border ${t.done ? "bg-[#111214] border-[#111214] text-white" : "border-zinc-300 bg-white"} flex items-center justify-center text-[10px] shrink-0">${t.done ? "✓" : ""}</span>
+
+      container.innerHTML = AGENDA_DAYS.map(d => {
+        const tasks = (state.agenda[d.key] || []).slice().sort((a, b) => (a.startTime || "").localeCompare(b.startTime || ""));
+        const isExpanded = state.expandedAgendaDay === d.key;
+
+        const tasksHtml = isExpanded
+          ? `<div class="mt-3 pt-2.5 border-t border-zinc-100 space-y-2">
+              ${tasks.length === 0
+                ? `<div class="text-center py-3 text-xs text-zinc-400 font-medium">Nenhum compromisso</div>`
+                : tasks.map(t => `
+                    <div class="flex items-center justify-between gap-2 bg-[#F4F5F7] rounded-2xl px-3 py-2.5">
+                      <div onclick="event.stopPropagation(); toggleAgendaTaskDone('${d.key}', '${t.id}')" class="flex items-center gap-2.5 min-w-0 cursor-pointer flex-1">
+                        <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center text-[10px] font-bold shrink-0 ${t.done ? "bg-[#111214] border-[#111214] text-white" : "border-zinc-300 bg-white"}">
+                          ${t.done ? "✓" : ""}
+                        </span>
                         <div class="min-w-0">
-                          <div class="text-xs font-bold ${t.done ? "line-through text-zinc-400" : "text-[#111214]"} truncate">${t.title}</div>
-                          <div class="text-[10px] font-semibold text-zinc-500 tabular-nums">${t.start} – ${t.end}</div>
+                          <div class="text-xs font-bold text-[#111214] truncate ${t.done ? "line-through text-zinc-400" : ""}">${t.title}</div>
+                          <div class="text-[10px] font-semibold text-zinc-500 tabular-nums">${t.startTime} – ${t.endTime}</div>
                         </div>
                       </div>
-                      <button type="button" onclick="event.stopPropagation(); deleteAgendaTask('${day.id}', '${t.id}')" class="text-xs text-zinc-400 hover:text-rose-600 px-2">✕</button>
+                      <button type="button" onclick="event.stopPropagation(); deleteAgendaTask('${d.key}', '${t.id}')" class="w-7 h-7 rounded-full text-zinc-400 hover:text-rose-600 text-xs font-bold">✕</button>
                     </div>
-                  `).join("")}
+                  `).join("")
+              }
+              <button type="button" onclick="event.stopPropagation(); openAgendaModal('${d.key}', '${d.label}')" class="w-full py-2.5 rounded-full bg-[#111214] text-white text-xs font-extrabold">
+                + Novo Compromisso
+              </button>
+            </div>`
+          : "";
+
+        return `
+          <div onclick="toggleAgendaDay('${d.key}')" class="glass-card p-4 cursor-pointer transition-all">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="font-display font-extrabold text-sm text-[#111214]">${d.label}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-500 tabular-nums">${tasks.length}</span>
               </div>
-            ` : ""}
+              <span class="text-xs font-bold text-zinc-400 transition-transform ${isExpanded ? "rotate-180" : ""}">▾</span>
+            </div>
+            ${tasksHtml}
           </div>
         `;
       }).join("");
+    }
+
+    let editingAgendaDayKey = "dom";
+
+    function openAgendaModal(dayKey, dayLabel) {
+      editingAgendaDayKey = dayKey;
+      document.getElementById("agendaModalDayBadge").textContent = dayLabel;
+      document.getElementById("agendaStartTimeInput").value = "09:00";
+      document.getElementById("agendaEndTimeInput").value = "10:00";
+      document.getElementById("agendaTitleInput").value = "";
+      document.getElementById("agendaModal").classList.remove("hidden");
+    }
+
+    function saveAgendaTask() {
+      const title = (document.getElementById("agendaTitleInput").value || "").trim();
+      if (!title) {
+        showToast("Digite o compromisso");
+        return;
+      }
+      const startTime = document.getElementById("agendaStartTimeInput").value || "09:00";
+      const endTime = document.getElementById("agendaEndTimeInput").value || "10:00";
+      if (!state.agenda[editingAgendaDayKey]) state.agenda[editingAgendaDayKey] = [];
+      state.agenda[editingAgendaDayKey].push({
+        id: "ag-" + Date.now(),
+        startTime,
+        endTime,
+        title,
+        done: false
+      });
+      saveState();
+      closeModal("agendaModal");
+      renderAll();
+      showToast("Compromisso adicionado");
+    }
+
+    function toggleAgendaTaskDone(dayKey, taskId) {
+      const list = state.agenda[dayKey] || [];
+      const item = list.find(t => t.id === taskId);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function deleteAgendaTask(dayKey, taskId) {
+      state.agenda[dayKey] = (state.agenda[dayKey] || []).filter(t => t.id !== taskId);
+      saveState();
+      renderAll();
     }
 
     // =========================================================================
     // TAB 5: FLUXO DE CAIXA (CONTAS & PENDÊNCIAS)
     // =========================================================================
     function renderCashflow() {
-      const accounts = state.cashflow?.accounts || [];
-      const pendings = state.cashflow?.pendings || [];
-      const totalBRL = accounts.reduce((s, a) => s + (Number(a.balanceBRL) || 0), 0);
-
-      const totEl = document.getElementById("cashflowTotalBalance");
-      if (totEl) totEl.textContent = formatCurrency(totalBRL);
+      const cash = calcCashBalances();
+      const totalEl = document.getElementById("cashflowTotalBalance");
+      if (totalEl) totalEl.textContent = formatMoney(cash.totalAccounts, false);
 
       const accList = document.getElementById("cashflowAccountsList");
       if (accList) {
-        accList.innerHTML = accounts.map(acc => `
-          <div onclick="openAccountModal('${acc.id}')" class="glass-card p-4 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition-transform">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="font-display font-extrabold text-sm text-[#111214] truncate">${acc.name}</span>
-                ${acc.tag ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${acc.tag}</span>` : ""}
+        const accs = state.accounts || [];
+        accList.innerHTML = accs.length === 0
+          ? `<div class="glass-card p-5 text-center text-xs text-zinc-400">Nenhuma conta cadastrada</div>`
+          : accs.map(a => `
+              <div onclick="openAccountModal('${a.id}')" class="glass-card p-3.5 flex items-center justify-between gap-2 cursor-pointer active:scale-[0.99] transition-transform">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-display font-extrabold text-sm text-[#111214] truncate">${a.name}</span>
+                    ${a.tag ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${a.tag}</span>` : ""}
+                  </div>
+                </div>
+                <div class="font-display font-extrabold text-sm text-[#111214] tabular-nums shrink-0">${formatMoney(a.balance, false)}</div>
               </div>
-              <span class="text-[10px] font-medium text-zinc-400">toque para movimentar</span>
-            </div>
-            <div class="font-display font-extrabold text-sm text-[#111214] tabular-nums shrink-0">
-              ${formatCurrency(acc.balanceBRL)}
-            </div>
-          </div>
-        `).join("");
+            `).join("");
       }
 
       const pendList = document.getElementById("cashflowPendingsList");
       if (pendList) {
-        pendList.innerHTML = pendings.length === 0
-          ? `<div class="glass-card p-4 text-center text-xs text-zinc-400">Nenhuma pendência cadastrada</div>`
-          : pendings.map(p => `
-            <div onclick="openPendingModal('${p.id}')" class="glass-card p-4 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition-transform">
-              <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="font-display font-extrabold text-sm text-[#111214] truncate">${p.name}</span>
-                  ${p.tag ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${p.tag}</span>` : ""}
+        const pends = state.pendings || [];
+        pendList.innerHTML = pends.length === 0
+          ? `<div class="glass-card p-5 text-center text-xs text-zinc-400">Nenhuma pendência</div>`
+          : pends.map(p => {
+              const dateFmt = p.dueDate ? p.dueDate.split("-").reverse().join("/") : "";
+              return `
+                <div onclick="openPendingModal('${p.id}')" class="glass-card p-3.5 flex items-center justify-between gap-2 cursor-pointer active:scale-[0.99] transition-transform">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-display font-extrabold text-sm text-[#111214] truncate">${p.name}</span>
+                      ${p.tag ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${p.tag}</span>` : ""}
+                    </div>
+                    ${dateFmt ? `<div class="text-[10px] font-semibold text-zinc-400 mt-0.5 tabular-nums">Vence: ${dateFmt}</div>` : ""}
+                  </div>
+                  <div class="font-display font-extrabold text-sm text-rose-600 tabular-nums shrink-0">${formatMoney(p.amount, false)}</div>
                 </div>
-                <span class="text-[10px] font-semibold text-zinc-400 tabular-nums">Vencimento: ${p.dueDate || "—"}</span>
-              </div>
-              <div class="font-display font-extrabold text-sm text-rose-600 tabular-nums shrink-0">
-                ${formatCurrency(p.amountBRL)}
-              </div>
-            </div>
-          `).join("");
+              `;
+            }).join("");
       }
     }
 
-    function openAccountModal(accId) {
-      editingAccountId = accId || null;
-      const acc = (state.cashflow?.accounts || []).find(a => a.id === accId);
-      document.getElementById("accountModalTitle").textContent = acc ? "Movimentar / Editar Conta" : "Nova Conta";
-      document.getElementById("accNameInput").value = acc ? acc.name : "";
-      document.getElementById("accTagInput").value = acc ? (acc.tag || "") : "PF";
-      document.getElementById("accAmountInput").value = acc ? acc.balanceBRL : "";
-      document.getElementById("deleteAccountBtn").classList.toggle("hidden", !acc);
+    let editingAccountId = null;
+    let accountOperation = "set";
+
+    function openAccountModal(accId = null) {
+      editingAccountId = accId;
       setAccountOperation("set");
+      if (accId) {
+        const acc = (state.accounts || []).find(a => a.id === accId);
+        if (!acc) return;
+        document.getElementById("accountModalTitle").textContent = "Movimentar / Editar Conta";
+        document.getElementById("accNameInput").value = acc.name;
+        document.getElementById("accTagInput").value = acc.tag || "";
+        document.getElementById("accAmountInput").value = acc.balance;
+        document.getElementById("deleteAccountBtn").classList.remove("hidden");
+      } else {
+        document.getElementById("accountModalTitle").textContent = "Nova Conta";
+        document.getElementById("accNameInput").value = "";
+        document.getElementById("accTagInput").value = "PF";
+        document.getElementById("accAmountInput").value = "";
+        document.getElementById("deleteAccountBtn").classList.add("hidden");
+      }
       document.getElementById("accountModal").classList.remove("hidden");
     }
 
     function setAccountOperation(op) {
-      accountOp = op;
-      ["add", "sub", "set"].forEach(k => {
-        const btn = document.getElementById("accOp-" + k);
-        if (btn) {
-          btn.className = k === op
-            ? "py-2 rounded-full bg-[#111214] text-white transition-all"
-            : "py-2 rounded-full text-zinc-600 transition-all";
+      accountOperation = op;
+      ["add", "sub", "set"].forEach(o => {
+        const btn = document.getElementById(`accOp-${o}`);
+        if (!btn) return;
+        if (o === op) {
+          btn.classList.add("bg-[#111214]", "text-white");
+          btn.classList.remove("text-zinc-600");
+        } else {
+          btn.classList.remove("bg-[#111214]", "text-white");
+          btn.classList.add("text-zinc-600");
         }
       });
-      const lbl = document.getElementById("accAmountLabel");
-      if (lbl) lbl.textContent = op === "set" ? "Saldo Atual (R$)" : (op === "add" ? "Valor a Somar (R$)" : "Valor a Subtrair (R$)");
+      const label = document.getElementById("accAmountLabel");
+      if (label) {
+        label.textContent = op === "add" ? "Valor a Somar (R$)" : op === "sub" ? "Valor a Subtrair (R$)" : "Saldo Atual (R$)";
+      }
     }
 
     function saveAccount() {
-      const name = (document.getElementById("accNameInput")?.value || "").trim() || "Conta";
-      const tag = (document.getElementById("accTagInput")?.value || "").trim();
-      const val = parseFloat(document.getElementById("accAmountInput")?.value) || 0;
+      const name = (document.getElementById("accNameInput").value || "").trim();
+      if (!name) {
+        showToast("Digite o nome da conta");
+        return;
+      }
+      const tag = (document.getElementById("accTagInput").value || "").trim();
+      const val = parseFloat(document.getElementById("accAmountInput").value) || 0;
 
       if (editingAccountId) {
-        state.cashflow.accounts = state.cashflow.accounts.map(a => {
-          if (a.id !== editingAccountId) return a;
-          let nextBal = val;
-          if (accountOp === "add") nextBal = (Number(a.balanceBRL) || 0) + val;
-          if (accountOp === "sub") nextBal = Math.max(0, (Number(a.balanceBRL) || 0) - val);
-          return { ...a, name, tag, balanceBRL: nextBal };
-        });
+        const idx = state.accounts.findIndex(a => a.id === editingAccountId);
+        if (idx >= 0) {
+          const cur = Number(state.accounts[idx].balance) || 0;
+          const nextBal = accountOperation === "add" ? cur + val : accountOperation === "sub" ? cur - val : val;
+          state.accounts[idx] = { ...state.accounts[idx], name, tag, balance: nextBal };
+        }
       } else {
-        state.cashflow.accounts.push({ id: "acc_" + Date.now(), name, tag, balanceBRL: val });
+        state.accounts.push({ id: "acc-" + Date.now(), name, tag, balance: val });
       }
       saveState();
       closeModal("accountModal");
       renderAll();
-      showToast("Conta atualizada");
+      showToast("Conta salva");
     }
 
     function deleteAccount() {
       if (!editingAccountId) return;
-      state.cashflow.accounts = state.cashflow.accounts.filter(a => a.id !== editingAccountId);
+      state.accounts = state.accounts.filter(a => a.id !== editingAccountId);
       saveState();
       closeModal("accountModal");
       renderAll();
-      showToast("Conta removida");
+      showToast("Conta excluída");
     }
 
-    function openPendingModal(pendId) {
-      editingPendingId = pendId || null;
-      const p = (state.cashflow?.pendings || []).find(x => x.id === pendId);
-      document.getElementById("pendingModalTitle").textContent = p ? "Editar Pendência" : "Nova Pendência";
-      document.getElementById("pendNameInput").value = p ? p.name : "";
-      document.getElementById("pendTagInput").value = p ? (p.tag || "") : "PF";
-      document.getElementById("pendAmountInput").value = p ? p.amountBRL : "";
-      document.getElementById("pendDateInput").value = p ? (p.dueDate || "") : new Date().toISOString().slice(0, 10);
-      document.getElementById("deletePendingBtn").classList.toggle("hidden", !p);
+    let editingPendingId = null;
+
+    function openPendingModal(pendId = null) {
+      editingPendingId = pendId;
+      if (pendId) {
+        const p = (state.pendings || []).find(x => x.id === pendId);
+        if (!p) return;
+        document.getElementById("pendingModalTitle").textContent = "Editar Pendência";
+        document.getElementById("pendNameInput").value = p.name;
+        document.getElementById("pendTagInput").value = p.tag || "";
+        document.getElementById("pendAmountInput").value = p.amount;
+        document.getElementById("pendDateInput").value = p.dueDate || "";
+        document.getElementById("deletePendingBtn").classList.remove("hidden");
+      } else {
+        document.getElementById("pendingModalTitle").textContent = "Nova Pendência";
+        document.getElementById("pendNameInput").value = "";
+        document.getElementById("pendTagInput").value = "PF";
+        document.getElementById("pendAmountInput").value = "";
+        document.getElementById("pendDateInput").value = new Date().toISOString().slice(0, 10);
+        document.getElementById("deletePendingBtn").classList.add("hidden");
+      }
       document.getElementById("pendingModal").classList.remove("hidden");
     }
 
     function savePending() {
-      const name = (document.getElementById("pendNameInput")?.value || "").trim() || "Pendência";
-      const tag = (document.getElementById("pendTagInput")?.value || "").trim();
-      const amountBRL = parseFloat(document.getElementById("pendAmountInput")?.value) || 0;
-      const dueDate = document.getElementById("pendDateInput")?.value || "";
+      const name = (document.getElementById("pendNameInput").value || "").trim();
+      if (!name) {
+        showToast("Digite a descrição");
+        return;
+      }
+      const tag = (document.getElementById("pendTagInput").value || "").trim();
+      const amount = parseFloat(document.getElementById("pendAmountInput").value) || 0;
+      const dueDate = document.getElementById("pendDateInput").value || "";
 
       if (editingPendingId) {
-        state.cashflow.pendings = state.cashflow.pendings.map(p => p.id === editingPendingId ? { ...p, name, tag, amountBRL, dueDate } : p);
+        const idx = state.pendings.findIndex(x => x.id === editingPendingId);
+        if (idx >= 0) {
+          state.pendings[idx] = { ...state.pendings[idx], name, tag, amount, dueDate };
+        }
       } else {
-        state.cashflow.pendings.push({ id: "pend_" + Date.now(), name, tag, amountBRL, dueDate });
+        state.pendings.push({ id: "pend-" + Date.now(), name, tag, amount, dueDate });
       }
       saveState();
       closeModal("pendingModal");
@@ -3105,40 +2842,156 @@
 
     function deletePending() {
       if (!editingPendingId) return;
-      state.cashflow.pendings = state.cashflow.pendings.filter(p => p.id !== editingPendingId);
+      state.pendings = state.pendings.filter(x => x.id !== editingPendingId);
       saveState();
       closeModal("pendingModal");
       renderAll();
-      showToast("Pendência removida");
+      showToast("Pendência excluída");
+    }
+
+    // =========================================================================
+    // PROFILE MODAL & DIET SETTINGS
+    // =========================================================================
+    function renderProfileAvatar() {
+      const headerImg = document.getElementById("headerProfileAvatar");
+      const headerFb = document.getElementById("headerProfileFallback");
+      const modalImg = document.getElementById("modalProfileAvatar");
+      const modalFb = document.getElementById("modalProfileFallback");
+      const remBtn = document.getElementById("removeProfilePhotoBtn");
+
+      if (state.profile.photo) {
+        if (headerImg) { headerImg.src = state.profile.photo; headerImg.classList.remove("hidden"); }
+        if (headerFb) headerFb.classList.add("hidden");
+        if (modalImg) { modalImg.src = state.profile.photo; modalImg.classList.remove("hidden"); }
+        if (modalFb) modalFb.classList.add("hidden");
+        if (remBtn) remBtn.classList.remove("hidden");
+      } else {
+        if (headerImg) headerImg.classList.add("hidden");
+        if (headerFb) headerFb.classList.remove("hidden");
+        if (modalImg) modalImg.classList.add("hidden");
+        if (modalFb) modalFb.classList.remove("hidden");
+        if (remBtn) remBtn.classList.add("hidden");
+      }
+    }
+
+    function openProfileModal() {
+      document.getElementById("profileNameInput").value = state.profile.name || "";
+      document.getElementById("profileBirthDateInput").value = state.profile.birthDate || "1995-03-04";
+      document.getElementById("inputDailyCalories").value = state.profile.dailyCalories || "3000";
+      document.getElementById("inputMacroProtein").value = state.profile.macroProtein || "176";
+      document.getElementById("inputMacroCarbs").value = state.profile.macroCarbs || "433";
+      document.getElementById("inputMacroFat").value = state.profile.macroFat || "64";
+      setLifeExpectancy(state.profile.expectancy || 100);
+      updateDietUI();
+      renderProfileAvatar();
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+
+    function handleProfilePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.profile.photo = reader.result;
+        saveState();
+        renderProfileAvatar();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeProfilePhoto() {
+      state.profile.photo = "";
+      saveState();
+      renderProfileAvatar();
+    }
+
+    function setLifeExpectancy(years) {
+      state.profile.expectancy = years;
+      document.querySelectorAll(".exp-pill").forEach(btn => {
+        if (Number(btn.dataset.exp) === years) {
+          btn.classList.add("bg-[#111214]", "text-white");
+          btn.classList.remove("bg-[#F4F5F7]", "text-zinc-600");
+        } else {
+          btn.classList.remove("bg-[#111214]", "text-white");
+          btn.classList.add("bg-[#F4F5F7]", "text-zinc-600");
+        }
+      });
+      updateProfileExpectancyTag();
+    }
+
+    function updateProfileExpectancyTag() {
+      const bd = document.getElementById("profileBirthDateInput").value || "1995-03-04";
+      const birthYear = Number(bd.split("-")[0]) || 1995;
+      const exp = state.profile.expectancy || 100;
+      const tag = document.getElementById("expValueTag");
+      if (tag) tag.textContent = `${exp} anos (até ${birthYear + exp})`;
+    }
+
+    function changeDietWeek(delta) {
+      const next = Math.min(12, Math.max(1, (Number(state.profile.dietWeek) || 1) + delta));
+      state.profile.dietWeek = next;
+      updateDietUI();
+    }
+
+    function changeTargetWeight(delta) {
+      const next = Math.min(200, Math.max(40, (Number(state.profile.targetWeight) || 80) + delta));
+      state.profile.targetWeight = next;
+      updateDietUI();
+    }
+
+    function updateDietUI() {
+      const wLabel = document.getElementById("dietWeekLabel");
+      const twLabel = document.getElementById("targetWeightLabel");
+      if (wLabel) wLabel.textContent = `Sem ${state.profile.dietWeek || 1}/12`;
+      if (twLabel) twLabel.textContent = `${state.profile.targetWeight || 80} kg`;
+    }
+
+    function onBodyMetricsChange() {
+      state.profile.dailyCalories = document.getElementById("inputDailyCalories").value;
+      state.profile.macroProtein = document.getElementById("inputMacroProtein").value;
+      state.profile.macroCarbs = document.getElementById("inputMacroCarbs").value;
+      state.profile.macroFat = document.getElementById("inputMacroFat").value;
+    }
+
+    function openCalorieCalculator(e) {
+      e.stopPropagation();
+    }
+
+    function saveProfileData() {
+      state.profile.name = document.getElementById("profileNameInput").value;
+      state.profile.birthDate = document.getElementById("profileBirthDateInput").value || "1995-03-04";
+      onBodyMetricsChange();
+      saveState();
+      closeModal("profileModal");
+      renderAll();
+      showToast("Perfil salvo");
+    }
+
+    // =========================================================================
+    // MODAL & GLOBAL RENDER
+    // =========================================================================
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
     }
 
     function renderAll() {
-      renderProfileHeader();
-      renderHeaderCurrency();
+      const curLabel = document.getElementById("currencyPillLabel");
+      if (curLabel) curLabel.textContent = state.currency || "BRL";
+
+      applyHomeWallpaper();
+      renderProfileAvatar();
       renderHome();
       renderBrazilCost();
       renderPortfolio();
       renderAgenda();
       renderCashflow();
+      switchTab(state.activeTab || "home");
     }
 
-    window.addEventListener("click", function (e) {
-      const dd = document.getElementById("currencyDropdown");
-      const btn = document.getElementById("currencyPillBtn");
-      if (dd && !dd.classList.contains("hidden") && !dd.contains(e.target) && btn && !btn.contains(e.target)) {
-        dd.classList.add("hidden");
-      }
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAll();
     });
-
-    window.onload = function () {
-      loadState();
-      requestPersistentStorage();
-      setLifeExpectancy(state.life.expectancyAge || 100);
-      setChartType(state.chartType || "bar");
-      switchTab(state.activeTab || "home");
-      fetchLiveExchangeRates();
-      setInterval(renderLiveAgendaCard, 60000);
-    };
   </script>
 </body>
 </html>
