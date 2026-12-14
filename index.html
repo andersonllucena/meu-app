@@ -1736,6 +1736,11 @@
       if (dailyCostEl) dailyCostEl.textContent = formatMoney(dailyCostBRL, true);
 
       const cash = calcCashBalances();
+      const homeCashBalEl = document.getElementById("homeCashBalanceValue");
+      const homeCashNetEl = document.getElementById("homeCashNetSub");
+      if (homeCashBalEl) homeCashBalEl.textContent = formatMoney(cash.totalAccounts, true);
+      if (homeCashNetEl) homeCashNetEl.textContent = `líquido: ${formatMoney(cash.netCash, true)}`;
+
       // Pendings Banner (próxima pendência individual, não a soma)
       const pendList = state.pendings || [];
       const pendTotalEl = document.getElementById("homePendingsTotalVal");
