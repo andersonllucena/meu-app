@@ -572,39 +572,87 @@
         </div>
       </section>
 
+      <!-- =================================================================== -->
+      <!-- TAB 6: DIETA (15 CARDS HORIZONTAIS)                                 -->
+      <!-- =================================================================== -->
+      <section id="view-diet" class="hidden space-y-3.5 pb-6">
+        <div class="flex items-baseline justify-between pt-1">
+          <h1 class="font-display font-extrabold text-[28px] tracking-tight text-[#111214]">Dieta</h1>
+          <span id="dietTargetMacroHeader" class="text-xs font-extrabold text-zinc-500 tabular-nums">200P • 300C • 60G</span>
+        </div>
+
+        <div class="hero-card p-4 text-white grid grid-cols-4 gap-2 text-center tabular-nums">
+          <div>
+            <span class="text-[10px] font-bold uppercase text-zinc-400 block">Calorias</span>
+            <strong id="dietHeroKcal" class="font-display font-extrabold text-base text-white">2.540</strong>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase text-zinc-400 block">Proteína</span>
+            <strong id="dietHeroProt" class="font-display font-extrabold text-base text-emerald-400">200g</strong>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase text-zinc-400 block">Carbo</span>
+            <strong id="dietHeroCarb" class="font-display font-extrabold text-base text-amber-400">300g</strong>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase text-zinc-400 block">Gordura</span>
+            <strong id="dietHeroFat" class="font-display font-extrabold text-base text-sky-400">60g</strong>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[11px] font-bold text-zinc-500">Cardápio rotativo (15 dias)</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="scrollDietCard(-1)" aria-label="Dia anterior" class="w-7 h-7 rounded-full bg-white border border-[#E2E5EA] text-xs font-extrabold text-[#111214] flex items-center justify-center active:scale-90">◀</button>
+            <span id="dietCurrentDayPill" class="px-2.5 py-1 rounded-full bg-[#111214] text-white text-[10px] font-extrabold tabular-nums">Dia 1 / 15</span>
+            <button type="button" onclick="scrollDietCard(1)" aria-label="Próximo dia" class="w-7 h-7 rounded-full bg-white border border-[#E2E5EA] text-xs font-extrabold text-[#111214] flex items-center justify-center active:scale-90">▶</button>
+          </div>
+        </div>
+
+        <div id="dietDayPillsRow" class="flex items-center gap-1.5 overflow-x-auto py-0.5" style="scrollbar-width: none; touch-action: pan-x;"></div>
+
+        <div id="dietCardsCarousel" onscroll="onDietCarouselScroll()" class="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-3" style="scrollbar-width: none; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch;"></div>
+      </section>
+
     </main>
 
     <!-- ===================================================================== -->
-    <!-- BOTTOM NAVIGATION BAR (5 ABAS)                                        -->
+    <!-- BOTTOM NAVIGATION BAR (6 ABAS)                                        -->
     <!-- ===================================================================== -->
-    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-white/90 backdrop-blur-md border border-[#E2E5EA] rounded-full px-2.5 py-2 shadow-xl flex items-center gap-1.5">
-      <button type="button" id="nav-home" onclick="switchTab('home')" title="Início" aria-label="Início" class="nav-btn w-11 h-11 rounded-full bg-[#111214] text-white flex items-center justify-center transition-all">
+    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-white/90 backdrop-blur-md border border-[#E2E5EA] rounded-full px-2 py-2 shadow-xl flex items-center gap-1">
+      <button type="button" id="nav-home" onclick="switchTab('home')" title="Início" aria-label="Início" class="nav-btn w-10 h-10 rounded-full bg-[#111214] text-white flex items-center justify-center transition-all">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
         </svg>
       </button>
 
-      <button type="button" id="nav-brazilcost" onclick="switchTab('brazilcost')" title="Custo de vida" aria-label="Custo de vida" class="nav-btn w-11 h-11 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
+      <button type="button" id="nav-brazilcost" onclick="switchTab('brazilcost')" title="Custo de vida" aria-label="Custo de vida" class="nav-btn w-10 h-10 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
         </svg>
       </button>
 
-      <button type="button" id="nav-allweather" onclick="switchTab('allweather')" title="Patrimônio" aria-label="Patrimônio" class="nav-btn w-11 h-11 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
+      <button type="button" id="nav-allweather" onclick="switchTab('allweather')" title="Patrimônio" aria-label="Patrimônio" class="nav-btn w-10 h-10 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
         </svg>
       </button>
 
-      <button type="button" id="nav-cashflow" onclick="switchTab('cashflow')" title="Fluxo de Caixa" aria-label="Fluxo de Caixa" class="nav-btn w-11 h-11 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
+      <button type="button" id="nav-cashflow" onclick="switchTab('cashflow')" title="Fluxo de Caixa" aria-label="Fluxo de Caixa" class="nav-btn w-10 h-10 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
         </svg>
       </button>
 
-      <button type="button" id="nav-agenda" onclick="switchTab('agenda')" title="Agenda" aria-label="Agenda" class="nav-btn w-11 h-11 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
+      <button type="button" id="nav-agenda" onclick="switchTab('agenda')" title="Agenda" aria-label="Agenda" class="nav-btn w-10 h-10 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+      </button>
+
+      <button type="button" id="nav-diet" onclick="switchTab('diet')" title="Dieta & Macros" aria-label="Dieta & Macros" class="nav-btn w-10 h-10 rounded-full text-zinc-400 hover:text-[#111214] flex items-center justify-center transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
         </svg>
       </button>
     </nav>
@@ -665,9 +713,16 @@
         </div>
 
         <div class="bg-[#F4F5F7] border border-[#E2E5EA] rounded-2xl p-3.5 text-center mb-2">
-          <span id="keypadModeLabel" class="text-[10px] font-bold uppercase text-zinc-500 block">Preço Atual (Hoje)</span>
+          <div class="flex items-center justify-between mb-1">
+            <span class="w-16"></span>
+            <span id="keypadModeLabel" class="text-[10px] font-bold uppercase text-zinc-500">Preço Atual (Hoje)</span>
+            <div class="inline-flex bg-white border border-[#E2E5EA] rounded-full p-0.5 text-[10px] font-extrabold">
+              <button type="button" id="itemCurBtn-BRL" onclick="setKeypadCurrency('BRL')" class="px-2 py-0.5 rounded-full bg-zinc-900 text-white transition-all">R$</button>
+              <button type="button" id="itemCurBtn-USD" onclick="setKeypadCurrency('USD')" class="px-2 py-0.5 rounded-full text-zinc-500 transition-all">US$</button>
+            </div>
+          </div>
           <div class="inline-flex items-baseline justify-center gap-1 mt-1">
-            <span class="text-sm font-bold text-zinc-400">R$</span>
+            <span id="keypadCurrencySymbol" class="text-sm font-bold text-zinc-400">R$</span>
             <span id="keypadDisplay" class="font-display font-extrabold text-3xl text-zinc-900 tabular-nums">0,00</span>
           </div>
           <div id="keypadDailyPreview" class="text-[11px] text-zinc-600 mt-1 tabular-nums">Impacto diário: R$ 0 / dia</div>
@@ -1247,166 +1302,155 @@
       </div>
     </div>
 
+    <!-- ===================================================================== -->
+    <!-- MODAL 10: EDIÇÃO DE CARDÁPIO (DIETA)                                  -->
+    <!-- ===================================================================== -->
+    <div id="dietDayModal" class="hidden fixed inset-0 z-50 flex items-end justify-center">
+      <div onclick="closeModal('dietDayModal')" class="fixed inset-0 bg-zinc-950/40 backdrop-blur-xs"></div>
+      <div class="relative w-full max-w-[440px] bg-white border-t border-[#E2E5EA] rounded-t-[32px] p-6 pb-8 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
+        <div class="w-10 h-1 bg-zinc-300 rounded-full mx-auto mb-4"></div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <span id="dietModalDayBadge" class="text-[10px] font-bold uppercase tracking-wider text-zinc-600 bg-[#F4F5F7] border border-[#E2E5EA] px-2.5 py-0.5 rounded-full">Dia 1</span>
+            <h3 class="font-display font-extrabold text-lg text-zinc-900 mt-1">Editar Cardápio do Dia</h3>
+          </div>
+          <button type="button" onclick="closeModal('dietDayModal')" class="w-8 h-8 rounded-full bg-zinc-100 text-zinc-600 flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Título / Foco do Dia</label>
+            <input id="dietDayTitleInput" type="text" placeholder="Ex.: Frango & Arroz Clássico" class="w-full px-4 py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-sm font-bold text-zinc-900 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Café da Manhã</label>
+            <textarea id="dietMeal1Input" rows="2" class="w-full px-3.5 py-2 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Almoço</label>
+            <textarea id="dietMeal2Input" rows="2" class="w-full px-3.5 py-2 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Pré-Treino / Lanche</label>
+            <textarea id="dietMeal3Input" rows="2" class="w-full px-3.5 py-2 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Jantar</label>
+            <textarea id="dietMeal4Input" rows="2" class="w-full px-3.5 py-2 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <button type="button" onclick="saveDietDayEdits()" class="w-full mt-5 py-3.5 rounded-full bg-[#111214] text-white font-extrabold text-sm">
+          Salvar Cardápio
+        </button>
+      </div>
+    </div>
+
   </div>
 
   <script>
     const STORAGE_KEY = "planfin_mist_v12";
     const SATS_PER_BTC = 100000000;
-
-    const DEFAULT_CATEGORIES = [
-      // 1. CASA & DIA A DIA
-      { id: "moradia", name: "HABITAÇÃO", icon: "🏠", color: "#8B5CF6", group: "CASA & DIA A DIA" },
-      { id: "alimentacao", name: "ALIMENTAÇÃO", icon: "🥩", color: "#10B981", group: "CASA & DIA A DIA" },
-      { id: "moveis_lar", name: "MÓVEIS", icon: "🛋️", color: "#854D0E", group: "CASA & DIA A DIA" },
-      { id: "limpeza_higiene", name: "LIMPEZA & HIGIENE", icon: "🧴", color: "#06B6D4", group: "CASA & DIA A DIA" },
-      { id: "servicos", name: "SERVIÇOS", icon: "💻", color: "#64748B", group: "CASA & DIA A DIA" },
-      { id: "assinaturas", name: "ASSINATURAS", icon: "🔁", color: "#14B8A6", group: "CASA & DIA A DIA" },
-      { id: "custos_fixos", name: "CUSTOS FIXOS", icon: "📌", color: "#334155", group: "CASA & DIA A DIA" },
-      // 2. PESSOAL & SAÚDE
-      { id: "saude", name: "SAÚDE", icon: "💪", color: "#0EA5E9", group: "PESSOAL & SAÚDE" },
-      { id: "vestimenta", name: "VESTIMENTA", icon: "👕", color: "#EC4899", group: "PESSOAL & SAÚDE" },
-      { id: "procedimentos_esteticos", name: "ESTÉTICA", icon: "✨", color: "#F43F5E", group: "PESSOAL & SAÚDE" },
-      { id: "skin_care", name: "SKIN CARE", icon: "💧", color: "#DB2777", group: "PESSOAL & SAÚDE" },
-      { id: "planos", name: "PLANOS", icon: "📋", color: "#0284C7", group: "PESSOAL & SAÚDE" },
-      // 3. MOBILIDADE & AUTOMÓVEL
-      { id: "transporte", name: "TRANSPORTE", icon: "🚗", color: "#F97316", group: "MOBILIDADE & AUTOMÓVEL" },
-      { id: "automovel", name: "AUTOMÓVEL", icon: "🚘", color: "#EA580C", group: "MOBILIDADE & AUTOMÓVEL" },
-      { id: "estetica_automotiva", name: "ESTÉTICA AUTO", icon: "🧼", color: "#0891B2", group: "MOBILIDADE & AUTOMÓVEL" },
-      // 4. TRABALHO, EQUIPAMENTOS & CAPEX
-      { id: "comercial", name: "COMERCIAL", icon: "🏢", color: "#475569", group: "TRABALHO & EQUIPAMENTOS" },
-      { id: "freelancers", name: "FREELANCERS", icon: "🧑‍💻", color: "#6366F1", group: "TRABALHO & EQUIPAMENTOS" },
-      { id: "capex", name: "CAPEX", icon: "🏗️", color: "#D97706", group: "TRABALHO & EQUIPAMENTOS" },
-      { id: "ferramentas", name: "FERRAMENTAS", icon: "🛠️", color: "#78716C", group: "TRABALHO & EQUIPAMENTOS" },
-      { id: "eletronicos", name: "ELETRÔNICOS", icon: "🔌", color: "#2563EB", group: "TRABALHO & EQUIPAMENTOS" },
-      // 5. VIAGENS
-      { id: "eixo_sul", name: "EIXO SUL", icon: "🧭", color: "#16A34A", group: "VIAGENS" },
-      { id: "eixo_transiberiano", name: "EIXO TRANSIBERIANO", icon: "🚂", color: "#4F46E5", group: "VIAGENS" },
-      { id: "eixo_asiatico", name: "EIXO ASIÁTICO", icon: "🌏", color: "#E11D48", group: "VIAGENS" },
-      { id: "eixo_americano", name: "EIXO AMERICANO", icon: "🌎", color: "#9333EA", group: "VIAGENS" }
-    ];
+    const BASE_USD_RATE_2025_10_10 = 5.50;
+    const CURRENCY_ORDER = ["BRL", "USD", "SATS"];
 
     const DEFAULT_STATE = {
       activeTab: "home",
       currency: "BRL",
-      selectedCategory: "all",
-      expandedCategory: null,
-      chartType: "bar",
-      horizonDays: 30,
       rates: {
-        USD: 5.75,
-        CHF: 6.45,
-        NOK: 0.52,
-        BTC_BRL: 520000
+        USD: 5.75
       },
       profile: {
         name: "Lucas",
         photo: "",
         birthDate: "1995-03-04",
         expectancy: 100,
-        carPlate: "00",
-        customBox1Title: "Quilômetros",
-        customBox1Val: "0",
-        customBox2Title: "Passos na Esteira",
-        customBox2Val: "0",
         dailyCalories: "2540",
-        dietWeek: 1,
         targetWeight: 100,
         macroProtein: "200",
         macroCarbs: "300",
         macroFat: "60",
+        carPlate: "00",
+        kmTreadmill: "0",
         waterMl: 0,
         waterDate: ""
       },
-      homeBgImage: "",
-      categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
+      wallpaper: "",
+      selectedCategory: "all",
+      expandedCategoryId: null,
+      chartType: "bar",
+      expandedAgendaDay: null,
+      categories: [
+        { id: "moradia", name: "Habitação", icon: "🏠", color: "#0EA5E9", group: "CASA & DIA A DIA" },
+        { id: "alimentacao", name: "Mercado & Alimentação", icon: "🥩", color: "#10B981", group: "CASA & DIA A DIA" },
+        { id: "transporte", name: "Transporte", icon: "🚗", color: "#F97316", group: "CASA & DIA A DIA" },
+        { id: "saude", name: "Saúde & Treino", icon: "💪", color: "#8B5CF6", group: "ESTILO DE VIDA" },
+        { id: "assinaturas", name: "Software & Assinaturas", icon: "💻", color: "#6366F1", group: "ESTILO DE VIDA" }
+      ],
       items: [
-        { id: "it-1", name: "Aluguel & Condomínio", category: "moradia", qty: 1, price: 2200, lastPrice: 2050, days: 30, checkDate: "2025-10-10" },
-        { id: "it-2", name: "Supermercado & Açougue", category: "alimentacao", qty: 1, price: 1100, lastPrice: 980, days: 30, checkDate: "2025-10-10" },
-        { id: "it-3", name: "Internet & Energia", category: "servicos", qty: 1, price: 320, lastPrice: 295, days: 30, checkDate: "2025-10-10" },
-        { id: "it-4", name: "Academia & Suplementos", category: "saude", qty: 1, price: 280, lastPrice: 260, days: 30, checkDate: "2025-10-10" },
-        { id: "it-5", name: "Combustível & Manutenção", category: "automovel", qty: 1, price: 450, lastPrice: 410, days: 30, checkDate: "2025-10-10" }
+        { id: "it-1", name: "Aluguel & Condomínio", qty: 1, category: "moradia", days: 30, price: 2400, lastPrice: 2250, currency: "BRL", checkDate: "2025-10-10" },
+        { id: "it-2", name: "Supermercado", qty: 1, category: "alimentacao", days: 15, price: 650, lastPrice: 600, currency: "BRL", checkDate: "2025-10-10" },
+        { id: "it-3", name: "Academia & Suplementos", qty: 1, category: "saude", days: 30, price: 280, lastPrice: 260, currency: "BRL", checkDate: "2025-10-10" }
       ],
       assets: [
-        { id: "as-1", ticker: "IVVB11", name: "iShares S&P 500 FIC", jur: "Brasil", icon: "🇺🇸", targetPct: 30, qty: 110, price: 365.50, basePrice: 315.00 },
-        { id: "as-2", ticker: "B5P211", name: "Itaú IMA-B5 P2 ETF", jur: "Brasil", icon: "🏛️", targetPct: 30, qty: 360, price: 94.20, basePrice: 84.50 },
-        { id: "as-3", ticker: "BTC", name: "Bitcoin Cold Storage", jur: "Cripto", icon: "₿", targetPct: 25, qty: 0.055, price: 520000, basePrice: 440000 },
-        { id: "as-4", ticker: "WRLD11", name: "Investo FTSE Global", jur: "Exterior", icon: "🌍", targetPct: 15, qty: 80, price: 121.80, basePrice: 108.00 }
+        { id: "as-1", ticker: "V3AA", name: "Vanguard ESG Global All Cap", targetPct: 60, jur: "Exterior", icon: "🌍", price: 45.0, qty: 1500, basePrice: 36.0 },
+        { id: "as-2", ticker: "B5P211", name: "It Now IMA-B5 P2 Fundo de Índice", targetPct: 20, jur: "Brasil", icon: "🏛️", price: 92.5, qty: 260, basePrice: 80.0 },
+        { id: "as-3", ticker: "BTC", name: "Bitcoin", targetPct: 20, jur: "Cripto", icon: "₿", price: 520000, qty: 0.04, basePrice: 410000 }
       ],
       accounts: [
-        { id: "acc-1", name: "Nubank Conta", tag: "PF", balance: 6450.00 },
-        { id: "acc-2", name: "Banco Inter PJ", tag: "PJ", balance: 3200.00 }
+        { id: "acc-1", name: "Nubank", tag: "PF", balance: 6450 },
+        { id: "acc-2", name: "Conta Empresa", tag: "PJ", balance: 3200 }
       ],
       pendings: [
-        { id: "pend-1", name: "Cartão & Parcelamentos", tag: "PF", amount: 1450.00, dueDate: "2025-12-15" }
+        { id: "pend-1", name: "Cartão & Parcelamentos", tag: "PF", amount: 1450, dueDate: "2026-12-20" }
       ],
       agenda: {
-        dom: [{ id: "ag-1", startTime: "09:00", endTime: "10:30", title: "Planejamento Semanal", done: false }],
-        seg: [{ id: "ag-2", startTime: "07:00", endTime: "08:00", title: "Treino & Cardio", done: false }],
+        dom: [],
+        seg: [
+          { id: "ag-1", startTime: "07:30", endTime: "08:45", title: "Musculação", done: false }
+        ],
         ter: [],
         qua: [],
         qui: [],
         sex: [],
         sab: []
       },
-      expandedAgendaDay: null,
       workout: {
         bf: "14.0",
         selectedDay: "seg",
-        days: {
-          dom: { focus: "Descanso Ativo", exercises: [] },
-          seg: { focus: "Peito & Tríceps", exercises: [{ id: "ex-1", name: "Supino Inclinado", load: "36kg", reps: "4x10" }] },
-          ter: { focus: "Costas & Bíceps", exercises: [] },
-          qua: { focus: "Pernas Completo", exercises: [] },
-          qui: { focus: "Ombros & Trapézio", exercises: [] },
-          sex: { focus: "Full Body / Ponto Fraco", exercises: [] },
-          sab: { focus: "Cardio & Mobilidade", exercises: [] }
-        }
+        days: {}
       },
-      habits: [
-        { id: "hb-1", title: "Bater meta de proteína", done: false },
-        { id: "hb-2", title: "Treino do dia concluído", done: false },
-        { id: "hb-3", title: "Sem gastos impulsivos", done: false }
-      ]
+      habits: [],
+      dietDays: null
     };
-
-    let state = loadState();
-    let brazilChartInstance = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const parsed = JSON.parse(raw);
-        const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
-        merged.profile = Object.assign({}, DEFAULT_STATE.profile, parsed.profile || {});
-        merged.rates = Object.assign({}, DEFAULT_STATE.rates, parsed.rates || {});
-        merged.agenda = Object.assign({}, DEFAULT_STATE.agenda, parsed.agenda || {});
-        if (Array.isArray(parsed.categories) && parsed.categories.length > 0) {
-          const defaultMap = new Map(DEFAULT_CATEGORIES.map(c => [c.id, c]));
-          merged.categories = parsed.categories
-            .filter(cat => cat.id !== "all")
-            .map(cat => {
-              const def = defaultMap.get(cat.id);
-              return def ? { ...def, ...cat, group: def.group } : { group: "OUTRAS", ...cat };
-            });
-          DEFAULT_CATEGORIES.forEach(def => {
-            if (!merged.categories.some(c => c.id === def.id)) {
-              merged.categories.push({ ...def });
-            }
-          });
-        } else {
-          merged.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
-        }
-        return merged;
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          rates: { ...DEFAULT_STATE.rates, ...(parsed.rates || {}) },
+          profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+          agenda: { ...DEFAULT_STATE.agenda, ...(parsed.agenda || {}) },
+          workout: { ...DEFAULT_STATE.workout, ...(parsed.workout || {}) }
+        };
       } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
     }
 
+    let state = loadState();
+    let brazilCostChartInstance = null;
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      } catch (e) {
+        console.warn("Erro ao salvar estado:", e);
+      }
     }
 
     function showToast(msg) {
@@ -1415,7 +1459,9 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2000);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add("hidden");
+      }, 2000);
     }
 
     function manualSyncState() {
@@ -1426,20 +1472,22 @@
         void icon.offsetWidth;
         icon.classList.add("spin-refresh");
       }
+      renderAll();
       showToast("Dados salvos");
     }
 
     // =========================================================================
-    // CURRENCY HELPERS
+    // CURRENCY & FORMATTING HELPERS
     // =========================================================================
-    const CURRENCY_ORDER = ["BRL", "USD", "SATS"];
-
     function getBtcPriceBRL() {
       const btcAsset = (state.assets || []).find(a =>
-        String(a.ticker || "").trim().toUpperCase() === "BTC" || a.icon === "₿"
+        String(a.ticker || "").toUpperCase().includes("BTC") ||
+        String(a.name || "").toUpperCase().includes("BITCOIN")
       );
-      const assetPrice = btcAsset ? Number(btcAsset.price) : 0;
-      return assetPrice > 0 ? assetPrice : (Number(state.rates.BTC_BRL) || 520000);
+      if (btcAsset && Number(btcAsset.price) > 0) {
+        return Number(btcAsset.price);
+      }
+      return 520000;
     }
 
     function cycleCurrency() {
@@ -1449,44 +1497,33 @@
       renderAll();
     }
 
-    function convertFromBRL(valBRL) {
-      const v = Number(valBRL) || 0;
-      switch (state.currency) {
-        case "USD": return v / (state.rates.USD || 5.75);
-        case "SATS": return (v / getBtcPriceBRL()) * SATS_PER_BTC;
-        default: return v;
+    function convertFromBRL(amountBRL) {
+      const val = Number(amountBRL) || 0;
+      if (state.currency === "USD") {
+        const usd = Number(state.rates.USD) || 5.75;
+        return val / usd;
       }
-    }
-
-    function formatMoney(valBRL, compact = false) {
-      const conv = convertFromBRL(valBRL);
       if (state.currency === "SATS") {
-        return Math.round(conv).toLocaleString("pt-BR") + " sats";
+        const btcPrice = getBtcPriceBRL();
+        return (val / btcPrice) * SATS_PER_BTC;
       }
-      const symMap = { BRL: "R$", USD: "US$" };
-      const sym = symMap[state.currency] || "R$";
-      const decimals = compact ? 0 : 2;
-      const formatted = conv.toLocaleString("pt-BR", {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals
-      });
-      return `${sym} ${formatted}`;
+      return val;
     }
 
-    function formatMoneyParts(valBRL, compact = false) {
-      const conv = convertFromBRL(valBRL);
+    function formatMoneyParts(amountBRL, compact = false) {
+      const converted = convertFromBRL(amountBRL);
       if (state.currency === "SATS") {
         return {
           prefix: "",
-          number: Math.round(conv).toLocaleString("pt-BR"),
+          number: Math.round(converted).toLocaleString("pt-BR"),
           suffix: "sats"
         };
       }
-      const symMap = { BRL: "R$", USD: "US$" };
+      const prefix = state.currency === "USD" ? "US$" : "R$";
       const decimals = compact ? 0 : 2;
       return {
-        prefix: symMap[state.currency] || "R$",
-        number: conv.toLocaleString("pt-BR", {
+        prefix,
+        number: converted.toLocaleString("pt-BR", {
           minimumFractionDigits: decimals,
           maximumFractionDigits: decimals
         }),
@@ -1494,42 +1531,56 @@
       };
     }
 
-    // =========================================================================
-    // TAB NAVIGATION & WALLPAPER VISIBILITY
-    // =========================================================================
-    function switchTab(tabName) {
-      state.activeTab = tabName;
-      saveState();
+    function formatMoney(amountBRL, compact = false) {
+      const parts = formatMoneyParts(amountBRL, compact);
+      if (parts.suffix) return `${parts.number} ${parts.suffix}`;
+      return `${parts.prefix} ${parts.number}`;
+    }
 
-      const tabs = ["home", "brazilcost", "allweather", "cashflow", "agenda"];
-      tabs.forEach(t => {
-        const view = document.getElementById(`view-${t}`);
-        const btn = document.getElementById(`nav-${t}`);
-        if (view) view.classList.toggle("hidden", t !== tabName);
-        if (btn) {
-          if (t === tabName) {
-            btn.classList.add("bg-[#111214]", "text-white");
-            btn.classList.remove("text-zinc-400");
-          } else {
-            btn.classList.remove("bg-[#111214]", "text-white");
-            btn.classList.add("text-zinc-400");
-          }
+    function fitDynamicFont(el, length, rules) {
+      if (!el) return;
+      for (const r of rules) {
+        if (length <= r.maxLen) {
+          el.style.fontSize = r.size;
+          return;
         }
-      });
-
-      const bgWrapper = document.getElementById("appBgWrapper");
-      if (bgWrapper) {
-        bgWrapper.classList.toggle("hidden", tabName !== "home");
-      }
-
-      if (tabName === "brazilcost") {
-        renderBrazilCostChart();
       }
     }
 
     // =========================================================================
-    // WALLPAPER & BACKUP
+    // NAVIGATION & WALLPAPER
     // =========================================================================
+    function switchTab(tabId) {
+      const validTabs = ["home", "brazilcost", "allweather", "cashflow", "agenda", "diet"];
+      const target = validTabs.includes(tabId) ? tabId : "home";
+      state.activeTab = target;
+      saveState();
+
+      validTabs.forEach(t => {
+        const sec = document.getElementById(`view-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (sec) sec.classList.toggle("hidden", t !== target);
+        if (nav) {
+          if (t === target) {
+            nav.classList.add("bg-[#111214]", "text-white");
+            nav.classList.remove("text-zinc-400");
+          } else {
+            nav.classList.remove("bg-[#111214]", "text-white");
+            nav.classList.add("text-zinc-400");
+          }
+        }
+      });
+
+      const viewport = document.getElementById("mainViewport");
+      if (viewport) viewport.scrollTop = 0;
+
+      if (target === "brazilcost") {
+        renderBrazilCost();
+      } else if (target === "diet") {
+        renderDiet();
+      }
+    }
+
     function triggerBgImageUpload() {
       const inp = document.getElementById("homeBgUploadInput");
       if (inp) inp.click();
@@ -1540,7 +1591,7 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        state.homeBgImage = reader.result;
+        state.wallpaper = reader.result;
         saveState();
         applyHomeWallpaper();
         showToast("Plano de fundo atualizado");
@@ -1550,27 +1601,34 @@
 
     function applyHomeWallpaper() {
       const img = document.getElementById("homeBgImageEl");
-      const wrapper = document.getElementById("appBgWrapper");
-      if (!img || !wrapper) return;
-      if (state.homeBgImage) {
-        img.src = state.homeBgImage;
+      if (!img) return;
+      if (state.wallpaper) {
+        img.src = state.wallpaper;
         img.classList.remove("hidden");
+        img.style.opacity = "0.14";
       } else {
-        img.src = "";
         img.classList.add("hidden");
       }
-      wrapper.classList.toggle("hidden", state.activeTab !== "home");
     }
 
+    // =========================================================================
+    // BACKUP & RESTORE
+    // =========================================================================
     function exportPlanfinBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `planejar-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Backup exportado");
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `planejar-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Backup exportado");
+      } catch (e) {
+        showToast("Erro ao exportar backup");
+      }
     }
 
     function triggerPlanfinRestore() {
@@ -1584,39 +1642,40 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          state = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+          const restored = JSON.parse(reader.result);
+          state = {
+            ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+            ...restored,
+            rates: { ...DEFAULT_STATE.rates, ...(restored.rates || {}) },
+            profile: { ...DEFAULT_STATE.profile, ...(restored.profile || {}) }
+          };
           saveState();
           renderAll();
           showToast("Backup restaurado");
         } catch (err) {
-          showToast("Arquivo inválido");
+          showToast("Arquivo de backup inválido");
         }
       };
       reader.readAsText(file);
     }
 
     // =========================================================================
-    // CALCULATIONS (PORTFOLIO, COST, CASHFLOW, LIFE)
+    // CORE FINANCIAL & LIFE CALCULATIONS
     // =========================================================================
-    function calcTotalPortfolioBRL() {
-      return (state.assets || []).reduce((sum, a) => sum + (Number(a.qty) || 0) * (Number(a.price) || 0), 0);
-    }
-
-    function calcPortfolioReturnPct() {
-      let currentTotal = 0;
-      let baseTotal = 0;
-      (state.assets || []).forEach(a => {
-        const q = Number(a.qty) || 0;
-        const p = Number(a.price) || 0;
-        const b = Number(a.basePrice) || 0;
-        if (q > 0 && p > 0 && b > 0) {
-          currentTotal += q * p;
-          baseTotal += q * b;
-        }
-      });
-      if (baseTotal <= 0) return 0;
-      return ((currentTotal - baseTotal) / baseTotal) * 100;
+    function getItemUnitPricesBRL(item) {
+      const rawPrice = Number(item.price) || 0;
+      const rawLast = Number(item.lastPrice) || rawPrice;
+      if (item.currency === "USD") {
+        const curUsd = Number(state.rates.USD) || 5.75;
+        return {
+          priceBRL: rawPrice * curUsd,
+          lastPriceBRL: rawLast * BASE_USD_RATE_2025_10_10
+        };
+      }
+      return {
+        priceBRL: rawPrice,
+        lastPriceBRL: rawLast
+      };
     }
 
     function calcDailyCostBRL(catFilter = "all") {
@@ -1624,7 +1683,8 @@
         if (catFilter !== "all" && item.category !== catFilter) return sum;
         const days = Math.max(1, Number(item.days) || 30);
         const qty = Math.max(0.001, Number(item.qty) || 1);
-        return sum + ((Number(item.price) || 0) * qty) / days;
+        const { priceBRL } = getItemUnitPricesBRL(item);
+        return sum + (priceBRL * qty) / days;
       }, 0);
     }
 
@@ -1636,8 +1696,9 @@
         const days = Math.max(1, Number(item.days) || 30);
         const qty = Math.max(0.001, Number(item.qty) || 1);
         const factor = 365 / days;
-        const cur = (Number(item.price) || 0) * qty;
-        const base = (Number(item.lastPrice) || 0) * qty;
+        const { priceBRL, lastPriceBRL } = getItemUnitPricesBRL(item);
+        const cur = priceBRL * qty;
+        const base = lastPriceBRL * qty;
         if (cur > 0 && base > 0) {
           currentYearly += cur * factor;
           baseYearly += base * factor;
@@ -1647,9 +1708,31 @@
       return ((currentYearly - baseYearly) / baseYearly) * 100;
     }
 
+    function calcTotalPortfolioBRL() {
+      return (state.assets || []).reduce((sum, a) => {
+        return sum + (Number(a.qty) || 0) * (Number(a.price) || 0);
+      }, 0);
+    }
+
+    function calcPortfolioReturnPct() {
+      let currentTotal = 0;
+      let baseTotal = 0;
+      (state.assets || []).forEach(a => {
+        const qty = Number(a.qty) || 0;
+        const curPrice = Number(a.price) || 0;
+        const basePrice = Number(a.basePrice) || 0;
+        if (qty > 0 && curPrice > 0 && basePrice > 0) {
+          currentTotal += qty * curPrice;
+          baseTotal += qty * basePrice;
+        }
+      });
+      if (baseTotal <= 0) return 0;
+      return ((currentTotal - baseTotal) / baseTotal) * 100;
+    }
+
     function calcCashBalances() {
-      const totalAccounts = (state.accounts || []).reduce((s, a) => s + (Number(a.balance) || 0), 0);
-      const totalPendings = (state.pendings || []).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+      const totalAccounts = (state.accounts || []).reduce((sum, a) => sum + (Number(a.balance) || 0), 0);
+      const totalPendings = (state.pendings || []).reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
       return {
         totalAccounts,
         totalPendings,
@@ -1657,32 +1740,19 @@
       };
     }
 
-    function fitDynamicFont(el, textLen, tiers) {
-      if (!el) return;
-      let chosen = tiers[tiers.length - 1].size;
-      for (const tier of tiers) {
-        if (textLen <= tier.maxLen) {
-          chosen = tier.size;
-          break;
-        }
-      }
-      el.style.fontSize = chosen;
-    }
-
     // =========================================================================
-    // HOME RENDERING
+    // TAB 1: HOME RENDERING & INTERACTIONS
     // =========================================================================
     function renderHome() {
       const netWorthBRL = calcTotalPortfolioBRL();
-      const homeNetEl = document.getElementById("homeNetWorthValue");
-      if (homeNetEl) {
-        const txt = formatMoney(netWorthBRL, true);
-        homeNetEl.textContent = txt;
-        fitDynamicFont(homeNetEl, txt.length, [
+      const nwEl = document.getElementById("homeNetWorthValue");
+      if (nwEl) {
+        const formatted = formatMoney(netWorthBRL, true);
+        nwEl.textContent = formatted;
+        fitDynamicFont(nwEl, formatted.length, [
           { maxLen: 10, size: "clamp(2.3rem, 10.5vw, 3rem)" },
-          { maxLen: 13, size: "clamp(1.95rem, 8.8vw, 2.5rem)" },
-          { maxLen: 16, size: "clamp(1.6rem, 7.2vw, 2.1rem)" },
-          { maxLen: 99, size: "clamp(1.3rem, 6vw, 1.75rem)" }
+          { maxLen: 13, size: "clamp(1.85rem, 8.2vw, 2.4rem)" },
+          { maxLen: 99, size: "clamp(1.45rem, 6.6vw, 1.95rem)" }
         ]);
       }
 
@@ -1692,169 +1762,197 @@
       const todayKey = dayKeys[now.getDay()];
       const nowMins = now.getHours() * 60 + now.getMinutes();
       const todayTasks = (state.agenda[todayKey] || []).slice().sort((a, b) => (a.startTime || "").localeCompare(b.startTime || ""));
-      let activeTask = todayTasks.find(t => {
+
+      let currentTask = null;
+      let nextTask = null;
+      for (const t of todayTasks) {
         const [sh, sm] = (t.startTime || "00:00").split(":").map(Number);
         const [eh, em] = (t.endTime || "23:59").split(":").map(Number);
-        return nowMins >= sh * 60 + sm && nowMins <= eh * 60 + em;
-      });
-      if (!activeTask) {
-        activeTask = todayTasks.find(t => {
-          const [sh, sm] = (t.startTime || "00:00").split(":").map(Number);
-          return sh * 60 + sm > nowMins;
-        });
-      }
-      const liveTitle = document.getElementById("liveAgendaTitle");
-      const liveRange = document.getElementById("liveAgendaTimeRange");
-      const liveBadge = document.getElementById("liveAgendaBadge");
-      if (liveTitle && liveRange && liveBadge) {
-        if (activeTask) {
-          liveBadge.textContent = "Agora / Próximo";
-          liveRange.textContent = `${activeTask.startTime}–${activeTask.endTime}`;
-          liveTitle.textContent = activeTask.title;
-        } else {
-          liveBadge.textContent = "Agora";
-          liveRange.textContent = "";
-          liveTitle.textContent = "Livre no momento";
+        const startM = sh * 60 + sm;
+        const endM = eh * 60 + em;
+        if (nowMins >= startM && nowMins <= endM && !t.done) {
+          currentTask = t;
+          break;
+        }
+        if (startM > nowMins && !t.done && !nextTask) {
+          nextTask = t;
         }
       }
 
+      const badgeEl = document.getElementById("liveAgendaBadge");
+      const rangeEl = document.getElementById("liveAgendaTimeRange");
+      const titleEl = document.getElementById("liveAgendaTitle");
+      const dotEl = document.getElementById("liveAgendaDot");
+      if (currentTask) {
+        if (badgeEl) badgeEl.textContent = "Agora";
+        if (rangeEl) rangeEl.textContent = `${currentTask.startTime}–${currentTask.endTime}`;
+        if (titleEl) titleEl.textContent = currentTask.title;
+        if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+      } else if (nextTask) {
+        if (badgeEl) badgeEl.textContent = "Próximo";
+        if (rangeEl) rangeEl.textContent = `${nextTask.startTime}–${nextTask.endTime}`;
+        if (titleEl) titleEl.textContent = nextTask.title;
+        if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-amber-400";
+      } else {
+        if (badgeEl) badgeEl.textContent = "Agora";
+        if (rangeEl) rangeEl.textContent = "";
+        if (titleEl) titleEl.textContent = "Livre no momento";
+        if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-zinc-400";
+      }
+
       // Life Trajectory
-      const birth = new Date((state.profile.birthDate || "1995-03-04") + "T00:00:00");
+      const birthStr = state.profile.birthDate || "1995-03-04";
+      const birthDate = new Date(birthStr + "T00:00:00");
       const expYears = Number(state.profile.expectancy) || 100;
-      const endLife = new Date(birth);
-      endLife.setFullYear(birth.getFullYear() + expYears);
-      const msDay = 86400000;
-      const lived = Math.max(0, Math.floor((now - birth) / msDay));
-      const remaining = Math.max(0, Math.floor((endLife - now) / msDay));
-      const totalLifeDays = Math.max(1, lived + remaining);
-      const pctLived = Math.min(100, Math.round((lived / totalLifeDays) * 100));
+      const endDate = new Date(birthDate);
+      endDate.setFullYear(birthDate.getFullYear() + expYears);
+
+      const msPerDay = 86400000;
+      const livedDays = Math.max(0, Math.floor((now - birthDate) / msPerDay));
+      const remDays = Math.max(0, Math.floor((endDate - now) / msPerDay));
+      const totalLifeDays = Math.max(1, livedDays + remDays);
+      const pctLived = Math.min(100, Math.round((livedDays / totalLifeDays) * 100));
 
       const livedEl = document.getElementById("lifeDaysLived");
       const remEl = document.getElementById("lifeDaysRemaining");
       const pctEl = document.getElementById("lifePctLived");
-      if (livedEl) livedEl.textContent = lived.toLocaleString("pt-BR");
-      if (remEl) remEl.textContent = remaining.toLocaleString("pt-BR");
+      if (livedEl) livedEl.textContent = livedDays.toLocaleString("pt-BR");
+      if (remEl) remEl.textContent = remDays.toLocaleString("pt-BR");
       if (pctEl) pctEl.textContent = `${pctLived}% vivido`;
 
-      // Daily Cost & Cashflow
+      // Daily Cost & Cash Balance
       const dailyCostBRL = calcDailyCostBRL("all");
       const dailyCostEl = document.getElementById("homeDailyCostValue");
       if (dailyCostEl) dailyCostEl.textContent = formatMoney(dailyCostBRL, true);
 
       const cash = calcCashBalances();
-      const homeCashBalEl = document.getElementById("homeCashBalanceValue");
-      const homeCashNetEl = document.getElementById("homeCashNetSub");
-      if (homeCashBalEl) homeCashBalEl.textContent = formatMoney(cash.totalAccounts, true);
-      if (homeCashNetEl) homeCashNetEl.textContent = `líquido: ${formatMoney(cash.netCash, true)}`;
+      const cashEl = document.getElementById("homeCashBalanceValue");
+      const netSubEl = document.getElementById("homeCashNetSub");
+      if (cashEl) cashEl.textContent = formatMoney(cash.totalAccounts, true);
+      if (netSubEl) netSubEl.textContent = `líquido: ${formatMoney(cash.netCash, true)}`;
 
-      // Pendings Banner (próxima pendência individual, não a soma)
-      const pendList = state.pendings || [];
-      const pendTotalEl = document.getElementById("homePendingsTotalVal");
-      const pendSubEl = document.getElementById("homePendingsNextSub");
-      const pendDateEl = document.getElementById("homePendingsDateBadge");
-      if (pendList.length > 0) {
-        const sortedP = pendList.slice().sort((a, b) => (a.dueDate || "9999-12-31").localeCompare(b.dueDate || "9999-12-31"));
-        const nextP = sortedP[0];
-        if (pendTotalEl) pendTotalEl.textContent = formatMoney(nextP.amount, true);
-        if (pendSubEl) pendSubEl.textContent = nextP.name;
-        if (pendDateEl) {
-          if (nextP.dueDate) {
-            const [, m, d] = nextP.dueDate.split("-");
-            pendDateEl.textContent = `${d}/${m}`;
-          } else {
-            pendDateEl.textContent = "";
-          }
-        }
+      // Next Pending Banner
+      const sortedPendings = (state.pendings || []).slice().sort((a, b) => (a.dueDate || "9999-12-31").localeCompare(b.dueDate || "9999-12-31"));
+      const nextPend = sortedPendings[0];
+      const pendDateBadge = document.getElementById("homePendingsDateBadge");
+      const pendNextSub = document.getElementById("homePendingsNextSub");
+      const pendTotalVal = document.getElementById("homePendingsTotalVal");
+      if (nextPend) {
+        const dParts = (nextPend.dueDate || "").split("-");
+        const shortDate = dParts.length === 3 ? `${dParts[2]}/${dParts[1]}` : "";
+        if (pendDateBadge) pendDateBadge.textContent = shortDate;
+        if (pendNextSub) pendNextSub.textContent = nextPend.name;
+        if (pendTotalVal) pendTotalVal.textContent = formatMoney(nextPend.amount, true);
       } else {
-        if (pendTotalEl) pendTotalEl.textContent = formatMoney(0, true);
-        if (pendSubEl) pendSubEl.textContent = "Nenhuma pendência";
-        if (pendDateEl) pendDateEl.textContent = "";
+        if (pendDateBadge) pendDateBadge.textContent = "ok";
+        if (pendNextSub) pendNextSub.textContent = "Nenhuma pendência";
+        if (pendTotalVal) pendTotalVal.textContent = formatMoney(0, true);
       }
 
       // Runway
-      const totalLiquidAndAssets = netWorthBRL + cash.netCash;
-      const runwayDays = dailyCostBRL > 0 ? Math.max(0, Math.floor(totalLiquidAndAssets / dailyCostBRL)) : 0;
       const runwayEl = document.getElementById("homeRunwayCashDays");
-      if (runwayEl) runwayEl.textContent = `${runwayDays.toLocaleString("pt-BR")} dias`;
+      if (runwayEl) {
+        if (dailyCostBRL > 0) {
+          const days = Math.max(0, Math.floor(cash.totalAccounts / dailyCostBRL));
+          runwayEl.textContent = `${days.toLocaleString("pt-BR")} dias`;
+        } else {
+          runwayEl.textContent = "∞ dias";
+        }
+      }
 
       // Car Plate & Rodízio
       const plateInput = document.getElementById("inputCarPlateDigit");
-      const rodizioLabel = document.getElementById("carRodizioDayLabel");
-      const plateStr = String(state.profile.carPlate || "00");
-      if (plateInput && document.activeElement !== plateInput) plateInput.value = plateStr;
-      const lastChar = plateStr.trim().slice(-1);
-      const rodizioMap = {
+      if (plateInput && document.activeElement !== plateInput) {
+        plateInput.value = state.profile.carPlate || "";
+      }
+      updateRodizioLabel(state.profile.carPlate || "00");
+
+      // Treadmill Km & Steps
+      const kmInput = document.getElementById("inputCustomBox1Val");
+      if (kmInput && document.activeElement !== kmInput) {
+        kmInput.value = state.profile.kmTreadmill || "0";
+      }
+      updateTreadmillDisplay();
+
+      // Macros & Water
+      const pEl = document.getElementById("homeMacroProteinVal");
+      const cEl = document.getElementById("homeMacroCarbsVal");
+      const fEl = document.getElementById("homeMacroFatVal");
+      if (pEl) pEl.textContent = `${state.profile.macroProtein || 200} g`;
+      if (cEl) cEl.textContent = `${state.profile.macroCarbs || 300} g`;
+      if (fEl) fEl.textContent = `${state.profile.macroFat || 60} g`;
+
+      const todayStr = now.toISOString().slice(0, 10);
+      if (state.profile.waterDate !== todayStr) {
+        state.profile.waterDate = todayStr;
+        state.profile.waterMl = 0;
+      }
+      const weight = Number(state.profile.targetWeight) || 100;
+      const waterGoal = Math.round(weight * 35);
+      const waterConsumedEl = document.getElementById("homeWaterConsumedVal");
+      const waterGoalEl = document.getElementById("homeWaterGoalSub");
+      if (waterConsumedEl) waterConsumedEl.textContent = `${(state.profile.waterMl || 0).toLocaleString("pt-BR")} ml`;
+      if (waterGoalEl) waterGoalEl.textContent = `meta: ${waterGoal.toLocaleString("pt-BR")} ml`;
+    }
+
+    function updateRodizioLabel(plateStr) {
+      const labelEl = document.getElementById("carRodizioDayLabel");
+      if (!labelEl) return;
+      const digits = String(plateStr || "").replace(/\D/g, "");
+      if (!digits) {
+        labelEl.textContent = "Rodízio: —";
+        return;
+      }
+      const last = digits[digits.length - 1];
+      const map = {
         "1": "Segunda", "2": "Segunda",
         "3": "Terça", "4": "Terça",
         "5": "Quarta", "6": "Quarta",
         "7": "Quinta", "8": "Quinta",
         "9": "Sexta", "0": "Sexta"
       };
-      if (rodizioLabel) {
-        rodizioLabel.textContent = `Rodízio: ${rodizioMap[lastChar] || "Sexta"}`;
-      }
-
-      // Treadmill Km & Steps
-      const kmInput = document.getElementById("inputCustomBox1Val");
-      const kmVal = parseFloat(String(state.profile.customBox1Val || "0").replace(",", ".")) || 0;
-      if (kmInput && document.activeElement !== kmInput) kmInput.value = state.profile.customBox1Val || "0";
-      const steps = Math.round(kmVal * 1320);
-      const mins = Math.round((kmVal / 7) * 60);
-      const stepsEl = document.getElementById("treadmillStepsVal");
-      const stepsSubEl = document.getElementById("treadmillStepsSub");
-      if (stepsEl) stepsEl.textContent = steps.toLocaleString("pt-BR");
-      if (stepsSubEl) stepsSubEl.textContent = `a 7 km/h • ${mins} min`;
-
-      // Macros & Water
-      const pVal = Number(state.profile.macroProtein) || 200;
-      const cVal = Number(state.profile.macroCarbs) || 300;
-      const gVal = Number(state.profile.macroFat) || 60;
-
-      const mpEl = document.getElementById("homeMacroProteinVal");
-      const mcEl = document.getElementById("homeMacroCarbsVal");
-      const mgEl = document.getElementById("homeMacroFatVal");
-      if (mpEl) mpEl.textContent = `${pVal} g`;
-      if (mcEl) mcEl.textContent = `${cVal} g`;
-      if (mgEl) mgEl.textContent = `${gVal} g`;
-
-      const todayStr = now.toISOString().slice(0, 10);
-      if (state.profile.waterDate !== todayStr) {
-        state.profile.waterDate = todayStr;
-        state.profile.waterMl = 0;
-        saveState();
-      }
-      const weightKg = Number(state.profile.targetWeight) || 100;
-      const waterGoal = weightKg * 35;
-      const waterCons = Number(state.profile.waterMl) || 0;
-      const wConsEl = document.getElementById("homeWaterConsumedVal");
-      const wGoalEl = document.getElementById("homeWaterGoalSub");
-      if (wConsEl) wConsEl.textContent = `${waterCons.toLocaleString("pt-BR")} ml`;
-      if (wGoalEl) wGoalEl.textContent = `meta: ${waterGoal.toLocaleString("pt-BR")} ml`;
+      labelEl.textContent = `Rodízio: ${map[last] || "—"}`;
     }
 
     function onCarPlateChange() {
       const inp = document.getElementById("inputCarPlateDigit");
       if (!inp) return;
-      state.profile.carPlate = inp.value.replace(/\D/g, "").slice(0, 2);
+      state.profile.carPlate = inp.value;
       saveState();
-      renderHome();
+      updateRodizioLabel(inp.value);
     }
 
     function onCustomBoxesChange() {
       const inp = document.getElementById("inputCustomBox1Val");
       if (!inp) return;
-      state.profile.customBox1Val = inp.value;
+      state.profile.kmTreadmill = inp.value;
       saveState();
-      renderHome();
+      updateTreadmillDisplay();
+    }
+
+    function updateTreadmillDisplay() {
+      const km = parseFloat(String(state.profile.kmTreadmill || "0").replace(",", ".")) || 0;
+      const steps = Math.round(km * 1250);
+      const mins = Math.round((km / 7) * 60);
+      const stepsEl = document.getElementById("treadmillStepsVal");
+      const subEl = document.getElementById("treadmillStepsSub");
+      if (stepsEl) stepsEl.textContent = steps.toLocaleString("pt-BR");
+      if (subEl) subEl.textContent = `a 7 km/h • ${mins} min`;
     }
 
     function addWaterMl(ml) {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      if (state.profile.waterDate !== todayStr) {
+        state.profile.waterDate = todayStr;
+        state.profile.waterMl = 0;
+      }
       state.profile.waterMl = (Number(state.profile.waterMl) || 0) + ml;
       saveState();
       renderHome();
     }
 
     function resetWaterToday() {
+      state.profile.waterDate = new Date().toISOString().slice(0, 10);
       state.profile.waterMl = 0;
       saveState();
       renderHome();
@@ -1863,33 +1961,6 @@
     // =========================================================================
     // TAB 2: CUSTO DE VIDA & INFLAÇÃO PESSOAL
     // =========================================================================
-    function renderBrazilCost() {
-      const catFilter = state.selectedCategory || "all";
-      const dailyBRL = calcDailyCostBRL(catFilter);
-      const parts = formatMoneyParts(dailyBRL, false);
-
-      const prefixEl = document.getElementById("heroPrefix");
-      const valEl = document.getElementById("heroDailyValue");
-      const suffixEl = document.getElementById("heroSuffix");
-      const monthlyEl = document.getElementById("heroMonthlyValue");
-      const yearlyEl = document.getElementById("heroYearlyValue");
-
-      if (prefixEl) {
-        prefixEl.textContent = parts.prefix;
-        prefixEl.classList.toggle("hidden", !parts.prefix);
-      }
-      if (valEl) valEl.textContent = parts.number;
-      if (suffixEl) {
-        suffixEl.textContent = parts.suffix;
-        suffixEl.classList.toggle("hidden", !parts.suffix);
-      }
-      if (monthlyEl) monthlyEl.textContent = formatMoney(dailyBRL * 30, false);
-      if (yearlyEl) yearlyEl.textContent = formatMoney(dailyBRL * 365, false);
-
-      renderCategoriesList();
-      renderBrazilCostChart();
-    }
-
     function setChartType(type) {
       state.chartType = type;
       saveState();
@@ -1911,44 +1982,80 @@
       renderBrazilCostChart();
     }
 
+    function renderBrazilCost() {
+      const dailyBRL = calcDailyCostBRL("all");
+      const monthlyBRL = dailyBRL * 30;
+      const yearlyBRL = dailyBRL * 365;
+
+      const dailyParts = formatMoneyParts(dailyBRL, false);
+      const pEl = document.getElementById("heroPrefix");
+      const vEl = document.getElementById("heroDailyValue");
+      const sEl = document.getElementById("heroSuffix");
+
+      if (pEl) {
+        pEl.textContent = dailyParts.prefix;
+        pEl.classList.toggle("hidden", !dailyParts.prefix);
+      }
+      if (vEl) vEl.textContent = dailyParts.number;
+      if (sEl) {
+        sEl.textContent = dailyParts.suffix;
+        sEl.classList.toggle("hidden", !dailyParts.suffix);
+      }
+
+      const mEl = document.getElementById("heroMonthlyValue");
+      const yEl = document.getElementById("heroYearlyValue");
+      if (mEl) mEl.textContent = formatMoney(monthlyBRL, false);
+      if (yEl) yEl.textContent = formatMoney(yearlyBRL, false);
+
+      renderBrazilCostChart();
+      renderCategoriesList();
+    }
+
     function renderBrazilCostChart() {
       const canvas = document.getElementById("brazilCostCanvas");
       if (!canvas || typeof Chart === "undefined") return;
 
-      const eyebrow = document.getElementById("bcChartEyebrow");
-      const totalBadge = document.getElementById("chartHorizonTotal");
+      const portRetPct = calcPortfolioReturnPct();
+      const inflationPct = calcPersonalInflationPct("all");
+      const realGainPct = portRetPct - inflationPct;
 
-      if (brazilChartInstance) {
-        brazilChartInstance.destroy();
-        brazilChartInstance = null;
+      const eyebrow = document.getElementById("bcChartEyebrow");
+      const totalLabel = document.getElementById("chartHorizonTotal");
+
+      if (brazilCostChartInstance) {
+        brazilCostChartInstance.destroy();
+        brazilCostChartInstance = null;
       }
 
       if (state.chartType === "pie") {
         if (eyebrow) eyebrow.textContent = "composição mensal por categoria";
-        const nonAllCats = (state.categories || []).filter(c => c.id !== "all");
-        const slices = nonAllCats
-          .map(c => ({
-            label: c.name,
-            val: calcDailyCostBRL(c.id) * 30,
-            color: c.color || "#111214"
-          }))
-          .filter(s => s.val > 0);
-
-        const sumMonthly = slices.reduce((s, x) => s + x.val, 0);
-        if (totalBadge) {
-          totalBadge.textContent = formatMoney(sumMonthly, true) + "/mês";
-          totalBadge.className = "font-display font-extrabold text-base text-[#111214] tabular-nums truncate block";
+        if (totalLabel) {
+          totalLabel.textContent = formatMoney(calcDailyCostBRL("all") * 30, true) + "/mês";
+          totalLabel.className = "font-display font-extrabold text-base text-[#111214] tabular-nums truncate block";
         }
 
-        brazilChartInstance = new Chart(canvas.getContext("2d"), {
+        const cats = (state.categories || []).filter(c => c.id !== "all");
+        const labels = [];
+        const dataVals = [];
+        const colors = [];
+
+        cats.forEach(c => {
+          const monthly = calcDailyCostBRL(c.id) * 30;
+          if (monthly > 0) {
+            labels.push(c.name);
+            dataVals.push(Number(monthly.toFixed(2)));
+            colors.push(c.color || "#111214");
+          }
+        });
+
+        brazilCostChartInstance = new Chart(canvas, {
           type: "doughnut",
           data: {
-            labels: slices.map(s => s.label),
+            labels: labels.length ? labels : ["Sem dados"],
             datasets: [{
-              data: slices.map(s => Number(s.val.toFixed(2))),
-              backgroundColor: slices.map(s => s.color),
-              borderWidth: 2,
-              borderColor: "#F4F5F7"
+              data: dataVals.length ? dataVals : [1],
+              backgroundColor: colors.length ? colors : ["#E2E5EA"],
+              borderWidth: 0
             }]
           },
           options: {
@@ -1956,15 +2063,9 @@
             maintainAspectRatio: false,
             cutout: "62%",
             plugins: {
-              legend: { display: false },
-              tooltip: {
-                callbacks: {
-                  label: ctx => {
-                    const v = ctx.parsed || 0;
-                    const pct = sumMonthly > 0 ? ((v / sumMonthly) * 100).toFixed(1) : "0.0";
-                    return ` ${ctx.label}: ${pct}%`;
-                  }
-                }
+              legend: {
+                position: "right",
+                labels: { boxWidth: 10, font: { size: 10, weight: "bold" } }
               }
             }
           }
@@ -1972,31 +2073,30 @@
         return;
       }
 
-      // Bar Chart: Paridade de Poder de Compra (Carteira vs Inflação Pessoal vs Ganho Real)
+      // Bar chart: Paridade de Poder de Compra (Carteira vs Inflação vs Ganho Real)
       if (eyebrow) eyebrow.textContent = "paridade de poder de compra";
-      const portPct = calcPortfolioReturnPct();
-      const infPct = calcPersonalInflationPct("all");
-      const realGainPct = portPct - infPct;
-
-      if (totalBadge) {
-        const sign = realGainPct >= 0 ? "+" : "";
-        totalBadge.textContent = `Ganho real: ${sign}${realGainPct.toFixed(2).replace(".", ",")}%`;
-        totalBadge.className = `font-display font-extrabold text-base tabular-nums truncate block ${realGainPct >= 0 ? "text-blue-600" : "text-rose-600"}`;
+      if (totalLabel) {
+        totalLabel.textContent = `Ganho real: ${realGainPct >= 0 ? "+" : ""}${realGainPct.toFixed(2)}%`;
+        totalLabel.className = `font-display font-extrabold text-base tabular-nums truncate block ${realGainPct >= 0 ? "text-emerald-700" : "text-rose-600"}`;
       }
 
-      brazilChartInstance = new Chart(canvas.getContext("2d"), {
+      brazilCostChartInstance = new Chart(canvas, {
         type: "bar",
         data: {
           labels: ["Carteira", "Inflação", "Ganho Real"],
           datasets: [{
             data: [
-              Number(portPct.toFixed(2)),
-              Number(infPct.toFixed(2)),
+              Number(portRetPct.toFixed(2)),
+              Number(inflationPct.toFixed(2)),
               Number(realGainPct.toFixed(2))
             ],
-            backgroundColor: ["#111214", "#DC2626", "#2563EB"],
+            backgroundColor: [
+              "#111214",
+              "#E11D48",
+              realGainPct >= 0 ? "#10B981" : "#2563EB"
+            ],
             borderRadius: 10,
-            maxBarThickness: 44
+            barPercentage: 0.45
           }]
         },
         options: {
@@ -2006,28 +2106,21 @@
             legend: { display: false },
             tooltip: {
               callbacks: {
-                label: ctx => {
-                  const val = ctx.parsed.y || 0;
-                  return ` ${val >= 0 ? "+" : ""}${val.toFixed(2).replace(".", ",")}%`;
-                }
+                label: ctx => `${ctx.parsed.y >= 0 ? "+" : ""}${ctx.parsed.y.toFixed(2)}%`
               }
             }
           },
           scales: {
-            x: {
-              grid: { display: false },
-              ticks: {
-                color: "#52525B",
-                font: { family: "Inter", weight: "700", size: 11 }
-              }
-            },
             y: {
               grid: { color: "rgba(0,0,0,0.05)" },
               ticks: {
-                color: "#71717A",
-                font: { family: "Inter", weight: "600", size: 10 },
+                font: { size: 10, weight: "600" },
                 callback: v => `${v}%`
               }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 11, weight: "700" } }
             }
           }
         }
@@ -2035,15 +2128,10 @@
     }
 
     function toggleCategoryAccordion(catId) {
-      if (state.expandedCategory === catId) {
-        state.expandedCategory = null;
-        state.selectedCategory = "all";
-      } else {
-        state.expandedCategory = catId;
-        state.selectedCategory = catId;
-      }
+      state.expandedCategoryId = state.expandedCategoryId === catId ? null : catId;
+      state.selectedCategory = state.expandedCategoryId || "all";
       saveState();
-      renderBrazilCost();
+      renderCategoriesList();
     }
 
     function renderCategoriesList() {
@@ -2051,58 +2139,56 @@
       if (!container) return;
 
       const cats = (state.categories || []).filter(c => c.id !== "all");
+      if (cats.length === 0) {
+        container.innerHTML = `<div class="glass-card p-5 text-center text-xs text-zinc-400">Nenhuma categoria cadastrada</div>`;
+        return;
+      }
 
-      const groupOrder = [
-        "CASA & DIA A DIA",
-        "PESSOAL & SAÚDE",
-        "MOBILIDADE & AUTOMÓVEL",
-        "TRABALHO & EQUIPAMENTOS",
-        "VIAGENS",
-        "OUTRAS"
-      ];
-
-      let html = "";
-      groupOrder.forEach(groupName => {
-        const groupCats = cats.filter(c => (c.group || "OUTRAS") === groupName);
-        if (groupCats.length === 0) return;
-
-        html += `
-          <div class="pt-2 pb-1 px-1 flex items-center justify-between">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">${groupName}</span>
-            <span class="text-[10px] font-bold text-zinc-400 tabular-nums">${groupCats.length}</span>
-          </div>
-        `;
-        groupCats.forEach(cat => {
-          html += renderSingleCategoryCard(cat);
-        });
+      const groups = {};
+      cats.forEach(c => {
+        const g = c.group || "CATEGORIAS";
+        if (!groups[g]) groups[g] = [];
+        groups[g].push(c);
       });
 
-      container.innerHTML = html;
+      container.innerHTML = Object.entries(groups).map(([groupName, groupCats]) => `
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">${groupName}</span>
+            <span class="text-[10px] font-bold text-zinc-400">${groupCats.length}</span>
+          </div>
+          <div class="space-y-2">
+            ${groupCats.map(cat => renderCategoryCard(cat)).join("")}
+          </div>
+        </div>
+      `).join("");
     }
 
-    function renderSingleCategoryCard(cat) {
-      const isSelected = state.selectedCategory === cat.id;
-      const isExpanded = state.expandedCategory === cat.id;
-      const catItems = (state.items || []).filter(i => cat.id === "all" ? true : i.category === cat.id);
+    function renderCategoryCard(cat) {
+      const catItems = (state.items || []).filter(i => i.category === cat.id);
       const dailyVal = calcDailyCostBRL(cat.id);
       const monthlyVal = dailyVal * 30;
+      const isExpanded = state.expandedCategoryId === cat.id;
+      const isSelected = state.selectedCategory === cat.id;
 
       const itemsHtml = isExpanded
         ? `<div class="mt-3 pt-2.5 border-t border-zinc-100 space-y-2">
             ${catItems.length === 0
-              ? `<div class="text-center py-3 text-xs text-zinc-400 font-medium">Nenhum item cadastrado</div>`
+              ? `<div class="text-center py-2 text-[11px] text-zinc-400 font-medium">Nenhum item nesta categoria</div>`
               : catItems.map(it => {
                   const qty = Math.max(0.001, Number(it.qty) || 1);
-                  const totalPrice = (Number(it.price) || 0) * qty;
+                  const { priceBRL, lastPriceBRL } = getItemUnitPricesBRL(it);
+                  const totalPrice = priceBRL * qty;
                   const dCost = totalPrice / Math.max(1, Number(it.days) || 30);
-                  const diffPct = it.lastPrice > 0 ? (((it.price - it.lastPrice) / it.lastPrice) * 100) : 0;
+                  const diffPct = lastPriceBRL > 0 ? (((priceBRL - lastPriceBRL) / lastPriceBRL) * 100) : 0;
                   const qtyBadge = qty !== 1 ? `${qty.toLocaleString("pt-BR")}× ` : "";
+                  const usdNote = it.currency === "USD" ? ` (US$ ${(Number(it.price) * qty).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })})` : "";
                   return `
                     <div onclick="event.stopPropagation(); openEditItemModal('${it.id}')" class="flex items-center justify-between gap-2 bg-[#F4F5F7] hover:bg-zinc-200/70 rounded-2xl px-3 py-2.5 cursor-pointer transition-colors">
                       <div class="min-w-0">
                         <div class="text-xs font-bold text-[#111214] truncate">${qtyBadge}${it.name}</div>
                         <div class="text-[10px] font-semibold text-zinc-500 mt-0.5 tabular-nums">
-                          ${qty !== 1 ? `${qty.toLocaleString("pt-BR")} × ${formatMoney(it.price, false)} = ` : ""}${formatMoney(totalPrice, false)} / ${it.days}d •
+                          ${qty !== 1 ? `${qty.toLocaleString("pt-BR")} × ${formatMoney(priceBRL, false)} = ` : ""}${formatMoney(totalPrice, false)}${usdNote} / ${it.days}d •
                           <span class="${diffPct > 0 ? "text-rose-600" : "text-emerald-600"} font-bold">
                             ${diffPct >= 0 ? "+" : ""}${diffPct.toFixed(1)}%
                           </span>
@@ -2150,6 +2236,7 @@
     // =========================================================================
     let editingItemId = null;
     let keypadPriceMode = "current";
+    let keypadCurrency = "BRL";
     let keypadCurrentCents = 0;
     let keypadBaseCents = 0;
 
@@ -2163,6 +2250,7 @@
     function openNewItemModal(defaultCatId) {
       editingItemId = null;
       keypadPriceMode = "current";
+      keypadCurrency = "BRL";
       keypadCurrentCents = 0;
       keypadBaseCents = 0;
 
@@ -2173,6 +2261,7 @@
       document.getElementById("deleteItemBtn").classList.add("hidden");
       populateItemCategorySelect(defaultCatId || (state.selectedCategory !== "all" ? state.selectedCategory : "moradia"));
 
+      setKeypadCurrency("BRL");
       setKeypadPriceMode("current");
       document.getElementById("keypadModal").classList.remove("hidden");
     }
@@ -2183,6 +2272,7 @@
 
       editingItemId = item.id;
       keypadPriceMode = "current";
+      keypadCurrency = item.currency === "USD" ? "USD" : "BRL";
       keypadCurrentCents = Math.round((Number(item.price) || 0) * 100);
       keypadBaseCents = Math.round((Number(item.lastPrice) || Number(item.price) || 0) * 100);
 
@@ -2193,28 +2283,53 @@
       document.getElementById("deleteItemBtn").classList.remove("hidden");
       populateItemCategorySelect(item.category);
 
+      setKeypadCurrency(keypadCurrency);
       setKeypadPriceMode("current");
       document.getElementById("keypadModal").classList.remove("hidden");
     }
 
+    function setKeypadCurrency(cur) {
+      keypadCurrency = cur === "USD" ? "USD" : "BRL";
+      const btnBrl = document.getElementById("itemCurBtn-BRL");
+      const btnUsd = document.getElementById("itemCurBtn-USD");
+      const symEl = document.getElementById("keypadCurrencySymbol");
+      if (btnBrl && btnUsd) {
+        if (keypadCurrency === "BRL") {
+          btnBrl.classList.add("bg-zinc-900", "text-white");
+          btnBrl.classList.remove("text-zinc-500");
+          btnUsd.classList.remove("bg-zinc-900", "text-white");
+          btnUsd.classList.add("text-zinc-500");
+        } else {
+          btnUsd.classList.add("bg-zinc-900", "text-white");
+          btnUsd.classList.remove("text-zinc-500");
+          btnBrl.classList.remove("bg-zinc-900", "text-white");
+          btnBrl.classList.add("text-zinc-500");
+        }
+      }
+      if (symEl) symEl.textContent = keypadCurrency === "USD" ? "US$" : "R$";
+      updateKeypadPreview();
+    }
+
     function setKeypadPriceMode(mode) {
-      keypadPriceMode = mode;
+      keypadPriceMode = mode === "last" ? "last" : "current";
       const btnCur = document.getElementById("bcPriceMode-current");
       const btnLast = document.getElementById("bcPriceMode-last");
-      const label = document.getElementById("keypadModeLabel");
+      const modeLabel = document.getElementById("keypadModeLabel");
 
-      if (mode === "current") {
-        btnCur.classList.add("bg-zinc-900", "text-white");
-        btnCur.classList.remove("text-zinc-500");
-        btnLast.classList.remove("bg-zinc-900", "text-white");
-        btnLast.classList.add("text-zinc-500");
-        label.textContent = "Preço Atual (Hoje)";
-      } else {
-        btnLast.classList.add("bg-zinc-900", "text-white");
-        btnLast.classList.remove("text-zinc-500");
-        btnCur.classList.remove("bg-zinc-900", "text-white");
-        btnCur.classList.add("text-zinc-500");
-        label.textContent = "Preço Base (Anterior)";
+      if (btnCur && btnLast) {
+        if (keypadPriceMode === "current") {
+          btnCur.classList.add("bg-zinc-900", "text-white");
+          btnCur.classList.remove("text-zinc-500");
+          btnLast.classList.remove("bg-zinc-900", "text-white");
+          btnLast.classList.add("text-zinc-500");
+          if (modeLabel) modeLabel.textContent = "Preço Atual (Hoje)";
+        } else {
+          btnLast.classList.add("bg-zinc-900", "text-white");
+          btnLast.classList.remove("text-zinc-500");
+          btnCur.classList.remove("bg-zinc-900", "text-white");
+          btnCur.classList.add("text-zinc-500");
+          if (modeLabel) modeLabel.textContent = "Base 10/10/25 (Dólar R$ 5,50)";
+        }
       }
       updateKeypadPreview();
     }
@@ -2243,10 +2358,17 @@
       document.getElementById("keypadDisplay").textContent = val.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
       const qty = Math.max(0.001, parseFloat(String(document.getElementById("itemQtyInput").value || "1").replace(",", ".")) || 1);
-      const curUnitVal = keypadCurrentCents / 100;
-      const baseUnitVal = keypadBaseCents > 0 ? keypadBaseCents / 100 : curUnitVal;
-      const curTotalVal = curUnitVal * qty;
-      const baseTotalVal = baseUnitVal * qty;
+      const curUnitRaw = keypadCurrentCents / 100;
+      const baseUnitRaw = keypadBaseCents > 0 ? keypadBaseCents / 100 : curUnitRaw;
+
+      const curRate = keypadCurrency === "USD" ? (Number(state.rates.USD) || 5.75) : 1;
+      const baseRate = keypadCurrency === "USD" ? BASE_USD_RATE_2025_10_10 : 1;
+
+      const curUnitBRL = curUnitRaw * curRate;
+      const baseUnitBRL = baseUnitRaw * baseRate;
+
+      const curTotalVal = curUnitBRL * qty;
+      const baseTotalVal = baseUnitBRL * qty;
       const days = Math.max(1, Number(document.getElementById("itemDaysSelect").value) || 30);
       const dailyImpact = curTotalVal / days;
 
@@ -2255,7 +2377,7 @@
       document.getElementById("itemLastPriceSummary").textContent = `R$ ${baseTotalVal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       document.getElementById("itemCurrentPriceSummary").textContent = `R$ ${curTotalVal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-      const pct = baseUnitVal > 0 ? ((curUnitVal - baseUnitVal) / baseUnitVal) * 100 : 0;
+      const pct = baseUnitBRL > 0 ? ((curUnitBRL - baseUnitBRL) / baseUnitBRL) * 100 : 0;
       const badge = document.getElementById("itemHistoryPctBadge");
       badge.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
     }
@@ -2271,11 +2393,12 @@
       const days = Math.max(1, Number(document.getElementById("itemDaysSelect").value) || 30);
       const price = keypadCurrentCents / 100;
       const lastPrice = keypadBaseCents > 0 ? keypadBaseCents / 100 : price;
+      const currency = keypadCurrency;
 
       if (editingItemId) {
         const idx = state.items.findIndex(i => i.id === editingItemId);
         if (idx >= 0) {
-          state.items[idx] = { ...state.items[idx], name, qty, category, days, price, lastPrice };
+          state.items[idx] = { ...state.items[idx], name, qty, category, days, price, lastPrice, currency };
         }
       } else {
         state.items.push({
@@ -2286,6 +2409,7 @@
           days,
           price,
           lastPrice,
+          currency,
           checkDate: new Date().toISOString().slice(0, 10)
         });
       }
@@ -2382,7 +2506,6 @@
         suffixEl.classList.toggle("hidden", !parts.suffix);
       }
 
-      // Safe Withdrawal Rate (5% p.a.)
       const annualSWR = totalBRL * 0.05;
       const monthlySWR = annualSWR / 12;
       const dailySWR = annualSWR / 365;
@@ -2431,7 +2554,6 @@
       }).join("");
     }
 
-    // Asset Modal Logic
     let editingAssetId = null;
     let activeAssetField = "price";
     let assetDraft = { priceCents: 0, qtyScaled: 0, basePriceCents: 0 };
@@ -2989,12 +3111,6 @@
       if (tag) tag.textContent = `${exp} anos (até ${birthYear + exp})`;
     }
 
-    function changeDietWeek(delta) {
-      const next = Math.min(12, Math.max(1, (Number(state.profile.dietWeek) || 1) + delta));
-      state.profile.dietWeek = next;
-      updateDietUI();
-    }
-
     function changeDailyCalories(delta) {
       const current = Number(String(state.profile.dailyCalories || "2540").replace(/\D/g, "")) || 0;
       const next = Math.max(0, current + delta);
@@ -3144,6 +3260,221 @@
     }
 
     // =========================================================================
+    // TAB 6: DIETA (15 CARDS HORIZONTAIS & MODAL DE EDIÇÃO)
+    // =========================================================================
+    let editingDietDayIndex = 0;
+    let activeDietDayIndex = 0;
+
+    function getDefaultDietDays() {
+      const templates = [
+        {
+          title: "Dia 1 • Frango & Arroz Clássico",
+          meals: [
+            { name: "Café da Manhã", items: "4 ovos inteiros + 3 fatias de pão integral + 1 banana + café preto", macros: "34g P • 58g C • 20g G" },
+            { name: "Almoço", items: "220g peito de frango grelhado + 250g arroz branco + 100g feijão + salada verde", macros: "74g P • 92g C • 10g G" },
+            { name: "Pré-Treino / Lanche", items: "40g Whey Protein + 80g aveia em flocos + 1 maçã", macros: "42g P • 68g C • 8g G" },
+            { name: "Jantar", items: "200g patinho moído + 220g batata inglesa assada + legumes no vapor", macros: "50g P • 82g C • 22g G" }
+          ]
+        },
+        {
+          title: "Dia 2 • Carne Vermelha & Mandioca",
+          meals: [
+            { name: "Café da Manhã", items: "3 ovos mexidos + 100g tapioca + 150g mamão papaia", macros: "24g P • 72g C • 16g G" },
+            { name: "Almoço", items: "220g alcatra magra grelhada + 240g arroz parboilizado + brócolis", macros: "70g P • 75g C • 22g G" },
+            { name: "Pré-Treino / Lanche", items: "200g iogurte natural desnatado + 30g Whey + 60g granola sem açúcar", macros: "42g P • 56g C • 9g G" },
+            { name: "Jantar", items: "220g filé de tilápia + 250g mandioca cozida + azeite 1 colher chá", macros: "64g P • 97g C • 13g G" }
+          ]
+        },
+        {
+          title: "Dia 3 • Peixe & Batata Doce",
+          meals: [
+            { name: "Café da Manhã", items: "Panqueca: 3 ovos + 60g aveia + 1 banana amassada + canela", macros: "28g P • 64g C • 18g G" },
+            { name: "Almoço", items: "240g filé de merluza/tilápia + 280g batata doce + 100g feijão preto", macros: "68g P • 88g C • 9g G" },
+            { name: "Pré-Treino / Lanche", items: "2 fatias pão de forma + 120g frango desfiado + 1 copo suco de uva integral", macros: "40g P • 66g C • 7g G" },
+            { name: "Jantar", items: "200g coxão mole + 230g arroz branco + abobrinha grelhada", macros: "64g P • 82g C • 26g G" }
+          ]
+        },
+        {
+          title: "Dia 4 • Macarrão & Frango",
+          meals: [
+            { name: "Café da Manhã", items: "4 ovos cozidos + 2 pães franceses sem miolo + café com leite desnatado", macros: "34g P • 62g C • 20g G" },
+            { name: "Almoço", items: "220g peito de frango + 260g macarrão integral cozido ao molho de tomate natural", macros: "74g P • 94g C • 11g G" },
+            { name: "Pré-Treino / Lanche", items: "40g Whey + 2 bananas prata + 30g aveia", macros: "38g P • 72g C • 5g G" },
+            { name: "Jantar", items: "180g carne moída magra + 200g arroz + salada de tomate e pepino", macros: "54g P • 72g C • 24g G" }
+          ]
+        },
+        {
+          title: "Dia 5 • Fígado & Tubérculos",
+          meals: [
+            { name: "Café da Manhã", items: "3 ovos mexidos + 3 fatias pão integral + 1 fatia queijo minas frescal", macros: "32g P • 48g C • 22g G" },
+            { name: "Almoço", items: "200g fígado bovino acebolado + 250g arroz branco + 120g feijão carioca", macros: "66g P • 96g C • 14g G" },
+            { name: "Pré-Treino / Lanche", items: "35g Whey Protein + 70g flocos de milho (cuscuz) hidratado", macros: "36g P • 62g C • 4g G" },
+            { name: "Jantar", items: "220g peito de frango + 260g purê de batata + aspargos/vagem", macros: "66g P • 94g C • 20g G" }
+          ]
+        }
+      ];
+
+      return Array.from({ length: 15 }, (_, idx) => {
+        const base = templates[idx % templates.length];
+        return {
+          day: idx + 1,
+          title: base.title.replace(/^Dia \d+/, `Dia ${idx + 1}`),
+          meals: base.meals.map(m => ({ ...m }))
+        };
+      });
+    }
+
+    function ensureDietDays() {
+      if (!Array.isArray(state.dietDays) || state.dietDays.length !== 15) {
+        state.dietDays = getDefaultDietDays();
+      }
+      return state.dietDays;
+    }
+
+    function updateDietDayIndicator(idx) {
+      activeDietDayIndex = Math.max(0, Math.min(14, idx));
+      const pill = document.getElementById("dietCurrentDayPill");
+      if (pill) pill.textContent = `Dia ${activeDietDayIndex + 1} / 15`;
+
+      document.querySelectorAll(".diet-day-jump-btn").forEach((btn, i) => {
+        if (i === activeDietDayIndex) {
+          btn.classList.add("bg-[#111214]", "text-white", "border-[#111214]");
+          btn.classList.remove("bg-white", "text-zinc-500", "border-[#E2E5EA]");
+        } else {
+          btn.classList.remove("bg-[#111214]", "text-white", "border-[#111214]");
+          btn.classList.add("bg-white", "text-zinc-500", "border-[#E2E5EA]");
+        }
+      });
+    }
+
+    function goToDietCard(idx) {
+      const targetIdx = Math.max(0, Math.min(14, idx));
+      const carousel = document.getElementById("dietCardsCarousel");
+      if (!carousel) return;
+      const cards = carousel.querySelectorAll("article");
+      const targetCard = cards[targetIdx];
+      if (targetCard) {
+        carousel.scrollTo({
+          left: targetCard.offsetLeft - carousel.offsetLeft,
+          behavior: "smooth"
+        });
+      }
+      updateDietDayIndicator(targetIdx);
+    }
+
+    function scrollDietCard(delta) {
+      goToDietCard(activeDietDayIndex + delta);
+    }
+
+    function onDietCarouselScroll() {
+      const carousel = document.getElementById("dietCardsCarousel");
+      if (!carousel) return;
+      const cards = carousel.querySelectorAll("article");
+      if (!cards.length) return;
+      const step = (cards[1] ? (cards[1].offsetLeft - cards[0].offsetLeft) : cards[0].offsetWidth) || 1;
+      const idx = Math.round(carousel.scrollLeft / step);
+      if (idx !== activeDietDayIndex && idx >= 0 && idx < 15) {
+        updateDietDayIndicator(idx);
+      }
+    }
+
+    function renderDiet() {
+      const kcal = state.profile.dailyCalories || "2540";
+      const prot = state.profile.macroProtein || "200";
+      const carb = state.profile.macroCarbs || "300";
+      const fat = state.profile.macroFat || "60";
+
+      const headerEl = document.getElementById("dietTargetMacroHeader");
+      if (headerEl) headerEl.textContent = `${prot}P • ${carb}C • ${fat}G`;
+
+      const hKcal = document.getElementById("dietHeroKcal");
+      const hProt = document.getElementById("dietHeroProt");
+      const hCarb = document.getElementById("dietHeroCarb");
+      const hFat = document.getElementById("dietHeroFat");
+      if (hKcal) hKcal.textContent = Number(kcal).toLocaleString("pt-BR");
+      if (hProt) hProt.textContent = `${prot}g`;
+      if (hCarb) hCarb.textContent = `${carb}g`;
+      if (hFat) hFat.textContent = `${fat}g`;
+
+      const pillsRow = document.getElementById("dietDayPillsRow");
+      if (pillsRow) {
+        pillsRow.innerHTML = Array.from({ length: 15 }, (_, i) => `
+          <button type="button" onclick="goToDietCard(${i})" class="diet-day-jump-btn px-2.5 py-1 rounded-full border text-[10px] font-extrabold shrink-0 transition-all tabular-nums ${i === activeDietDayIndex ? 'bg-[#111214] text-white border-[#111214]' : 'bg-white text-zinc-500 border-[#E2E5EA]'}">
+            D${i + 1}
+          </button>
+        `).join("");
+      }
+
+      const carousel = document.getElementById("dietCardsCarousel");
+      if (!carousel) return;
+
+      const days = ensureDietDays();
+      carousel.innerHTML = days.map((d, idx) => `
+        <article class="glass-card p-4 w-[88%] shrink-0 snap-center flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-zinc-100">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#111214] text-white">Dia ${d.day} / 15</span>
+                <h2 class="font-display font-extrabold text-sm text-[#111214] mt-1.5">${d.title}</h2>
+              </div>
+              <button type="button" onclick="openDietDayModal(${idx})" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-zinc-200 text-[10px] font-extrabold text-[#111214] shrink-0">
+                Editar
+              </button>
+            </div>
+
+            <div class="space-y-2.5 mt-3">
+              ${(d.meals || []).map(m => `
+                <div class="bg-[#F4F5F7] rounded-2xl p-3 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold text-[#111214]">${m.name}</span>
+                    <span class="text-[10px] font-bold text-zinc-500 tabular-nums">${m.macros || ""}</span>
+                  </div>
+                  <p class="text-xs font-medium text-zinc-700 leading-relaxed">${m.items}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-zinc-100 flex items-center justify-between text-[10px] font-bold text-zinc-400 tabular-nums">
+            <span>Meta fechada: ${prot}g P • ${carb}g C • ${fat}g G</span>
+            <span>${Number(kcal).toLocaleString("pt-BR")} kcal</span>
+          </div>
+        </article>
+      `).join("");
+
+      updateDietDayIndicator(activeDietDayIndex);
+    }
+
+    function openDietDayModal(dayIdx) {
+      const days = ensureDietDays();
+      const d = days[dayIdx];
+      if (!d) return;
+      editingDietDayIndex = dayIdx;
+      document.getElementById("dietModalDayBadge").textContent = `Dia ${d.day} de 15`;
+      document.getElementById("dietDayTitleInput").value = d.title || "";
+      document.getElementById("dietMeal1Input").value = (d.meals[0] && d.meals[0].items) || "";
+      document.getElementById("dietMeal2Input").value = (d.meals[1] && d.meals[1].items) || "";
+      document.getElementById("dietMeal3Input").value = (d.meals[2] && d.meals[2].items) || "";
+      document.getElementById("dietMeal4Input").value = (d.meals[3] && d.meals[3].items) || "";
+      document.getElementById("dietDayModal").classList.remove("hidden");
+    }
+
+    function saveDietDayEdits() {
+      const days = ensureDietDays();
+      const d = days[editingDietDayIndex];
+      if (!d) return;
+      d.title = (document.getElementById("dietDayTitleInput").value || "").trim() || `Dia ${d.day}`;
+      if (d.meals[0]) d.meals[0].items = document.getElementById("dietMeal1Input").value.trim();
+      if (d.meals[1]) d.meals[1].items = document.getElementById("dietMeal2Input").value.trim();
+      if (d.meals[2]) d.meals[2].items = document.getElementById("dietMeal3Input").value.trim();
+      if (d.meals[3]) d.meals[3].items = document.getElementById("dietMeal4Input").value.trim();
+      saveState();
+      closeModal("dietDayModal");
+      renderDiet();
+      showToast("Cardápio salvo");
+    }
+
+    // =========================================================================
     // MODAL & GLOBAL RENDERER
     // =========================================================================
     function closeModal(id) {
@@ -3165,6 +3496,7 @@
       renderPortfolio();
       renderCashflow();
       renderAgenda();
+      renderDiet();
       switchTab(state.activeTab || "home");
     }
 
