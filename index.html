@@ -249,6 +249,7 @@
             <div id="homeDailyCostValue" class="font-display font-extrabold text-xl text-[#111214] tracking-tight truncate">
               R$ 138
             </div>
+            <span id="homeDailyCostSub" class="text-[10px] font-medium text-zinc-400 mt-1.5">250 dias trab./ano</span>
           </div>
 
           <div onclick="switchTab('cashflow')" class="glass-card rounded-3xl p-3.5 flex flex-col items-center justify-center text-center min-h-[110px] min-w-0 cursor-pointer active:scale-[0.98] transition-transform">
@@ -396,6 +397,7 @@
         <div class="hero-card p-5 text-white">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-semibold text-zinc-400">Custo de vida diário</span>
+            <span id="heroWorkDaysLabel" class="text-[11px] font-semibold text-zinc-400 tabular-nums">250 dias trab./ano</span>
           </div>
 
           <div class="flex items-baseline justify-center gap-1.5 mt-3">
@@ -1117,94 +1119,64 @@
             </div>
           </div>
 
-          <!-- Calorias Diárias & Planejamento de Dieta no Perfil -->
-          <div class="pt-3 border-t border-zinc-100 space-y-3 tabular-nums">
-            <div class="bg-[#F4F5F7] p-3.5 rounded-2xl border border-[#E2E5EA] flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500">Calorias Diárias</span>
-                <div class="flex items-center gap-1.5 mt-0.5">
-                  <span class="text-[10px] font-medium text-zinc-400">meta diária •</span>
-                  <a
-                    href="https://www.calculator.net/calorie-calculator.html"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onclick="openCalorieCalculator(event)"
-                    class="text-[10px] font-extrabold text-[#111214] underline underline-offset-2 hover:text-zinc-600 transition-colors"
-                  >
-                    calcular
-                  </a>
-                </div>
+          <div class="bg-[#F4F5F7] p-3.5 rounded-2xl border border-[#E2E5EA] flex items-center justify-between gap-2">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500">Dias Trabalhados / Ano</span>
+              <span class="text-[10px] font-medium text-zinc-400">divisor do custo diário</span>
+            </div>
+            <div class="flex items-baseline gap-1 bg-white px-3 py-1.5 rounded-full border border-[#E2E5EA] shadow-2xs">
+              <input
+                id="profileWorkDaysInput"
+                type="number"
+                step="1"
+                min="1"
+                max="365"
+                placeholder="250"
+                class="w-16 bg-transparent text-center font-display font-extrabold text-sm text-[#111214] placeholder-zinc-400 focus:outline-none tabular-nums"
+              />
+              <span class="text-[11px] font-bold text-zinc-400">dias</span>
+            </div>
+          </div>
+
+          <div class="bg-[#F4F5F7] p-3.5 rounded-2xl border border-[#E2E5EA] space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500">Peso-Alvo & Calorias</span>
+                <span id="targetWeightLabel" class="text-xs font-extrabold text-[#111214] tabular-nums">100 kg</span>
               </div>
-              <div class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-full border border-[#E2E5EA] shadow-2xs shrink-0">
-                <button type="button" onclick="changeDailyCalories(-10)" aria-label="Diminuir 10 calorias" class="w-6 h-6 rounded-full bg-[#F4F5F7] text-xs font-extrabold text-[#111214] flex items-center justify-center active:scale-90">◀</button>
-                <div class="flex items-baseline gap-0.5 px-1">
-                  <input
-                    id="inputDailyCalories"
-                    type="text"
-                    inputmode="numeric"
-                    placeholder="2540"
-                    oninput="onBodyMetricsChange()"
-                    class="w-14 bg-transparent text-center font-display font-extrabold text-sm text-[#111214] placeholder-zinc-400 leading-none focus:outline-none tabular-nums"
-                  />
-                  <span class="text-[11px] font-extrabold text-zinc-500">kcal</span>
-                </div>
-                <button type="button" onclick="changeDailyCalories(10)" aria-label="Aumentar 10 calorias" class="w-6 h-6 rounded-full bg-[#F4F5F7] text-xs font-extrabold text-[#111214] flex items-center justify-center active:scale-90">▶</button>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="changeTargetWeight(-1)" class="w-7 h-7 rounded-full bg-white border border-[#E2E5EA] text-xs font-extrabold text-[#111214]">−1</button>
+                <button type="button" onclick="changeTargetWeight(1)" class="w-7 h-7 rounded-full bg-white border border-[#E2E5EA] text-xs font-extrabold text-[#111214]">+1</button>
               </div>
             </div>
 
-            <div class="bg-[#F4F5F7] p-3 rounded-2xl border border-[#E2E5EA] flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Peso</span>
-              <div class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-full border border-[#E2E5EA] shadow-2xs">
-                <button type="button" onclick="changeTargetWeight(-1)" aria-label="Diminuir peso" class="w-6 h-6 rounded-full bg-[#F4F5F7] text-xs font-extrabold text-[#111214] flex items-center justify-center active:scale-90">◀</button>
-                <span id="targetWeightLabel" class="font-display font-extrabold text-sm text-[#111214] px-1.5 tabular-nums">100 kg</span>
-                <button type="button" onclick="changeTargetWeight(1)" aria-label="Aumentar peso" class="w-6 h-6 rounded-full bg-[#F4F5F7] text-xs font-extrabold text-[#111214] flex items-center justify-center active:scale-90">▶</button>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#E2E5EA]">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Calorias Diárias</span>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="changeDailyCalories(-10)" class="px-2 py-1 rounded-full bg-white border border-[#E2E5EA] text-[10px] font-extrabold text-[#111214]">−10</button>
+                <input
+                  id="inputDailyCalories"
+                  type="number"
+                  inputmode="numeric"
+                  oninput="onBodyMetricsChange()"
+                  class="w-16 bg-white px-2 py-1 rounded-full border border-[#E2E5EA] text-center font-display font-extrabold text-xs text-[#111214] tabular-nums focus:outline-none"
+                />
+                <button type="button" onclick="changeDailyCalories(10)" class="px-2 py-1 rounded-full bg-white border border-[#E2E5EA] text-[10px] font-extrabold text-[#111214]">+10</button>
               </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-2">
-              <div onclick="document.getElementById('inputMacroProtein').focus()" class="bg-[#F4F5F7] rounded-2xl p-3 flex flex-col items-center justify-center text-center cursor-pointer">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Proteína</span>
-                <div class="flex items-baseline justify-center gap-0.5">
-                  <input
-                    id="inputMacroProtein"
-                    type="text"
-                    inputmode="numeric"
-                    placeholder="200"
-                    oninput="onBodyMetricsChange()"
-                    class="w-12 bg-transparent text-center font-display font-extrabold text-xl text-[#111214] placeholder-zinc-400 focus:outline-none tabular-nums"
-                  />
-                  <span class="text-xs font-bold text-zinc-500">g</span>
-                </div>
+            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[#E2E5EA] text-center">
+              <div class="bg-white rounded-2xl p-2 border border-[#E2E5EA]">
+                <label class="block text-[10px] font-extrabold text-zinc-400">Proteína (g)</label>
+                <input id="inputMacroProtein" type="number" inputmode="numeric" oninput="onBodyMetricsChange()" class="w-full text-center font-display font-extrabold text-sm text-[#111214] tabular-nums focus:outline-none mt-0.5" />
               </div>
-
-              <div onclick="document.getElementById('inputMacroCarbs').focus()" class="bg-[#F4F5F7] rounded-2xl p-3 flex flex-col items-center justify-center text-center cursor-pointer">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Carboidrato</span>
-                <div class="flex items-baseline justify-center gap-0.5">
-                  <input
-                    id="inputMacroCarbs"
-                    type="text"
-                    inputmode="numeric"
-                    placeholder="300"
-                    oninput="onBodyMetricsChange()"
-                    class="w-12 bg-transparent text-center font-display font-extrabold text-xl text-[#111214] placeholder-zinc-400 focus:outline-none tabular-nums"
-                  />
-                  <span class="text-xs font-bold text-zinc-500">g</span>
-                </div>
+              <div class="bg-white rounded-2xl p-2 border border-[#E2E5EA]">
+                <label class="block text-[10px] font-extrabold text-zinc-400">Carbo (g)</label>
+                <input id="inputMacroCarbs" type="number" inputmode="numeric" oninput="onBodyMetricsChange()" class="w-full text-center font-display font-extrabold text-sm text-[#111214] tabular-nums focus:outline-none mt-0.5" />
               </div>
-
-              <div onclick="document.getElementById('inputMacroFat').focus()" class="bg-[#F4F5F7] rounded-2xl p-3 flex flex-col items-center justify-center text-center cursor-pointer">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Gordura</span>
-                <div class="flex items-baseline justify-center gap-0.5">
-                  <input
-                    id="inputMacroFat"
-                    type="text"
-                    inputmode="numeric"
-                    placeholder="60"
-                    oninput="onBodyMetricsChange()"
-                    class="w-12 bg-transparent text-center font-display font-extrabold text-xl text-[#111214] placeholder-zinc-400 focus:outline-none tabular-nums"
-                  />
-                  <span class="text-xs font-bold text-zinc-500">g</span>
-                </div>
+              <div class="bg-white rounded-2xl p-2 border border-[#E2E5EA]">
+                <label class="block text-[10px] font-extrabold text-zinc-400">Gordura (g)</label>
+                <input id="inputMacroFat" type="number" inputmode="numeric" oninput="onBodyMetricsChange()" class="w-full text-center font-display font-extrabold text-sm text-[#111214] tabular-nums focus:outline-none mt-0.5" />
               </div>
             </div>
           </div>
@@ -1365,6 +1337,7 @@
         photo: "",
         birthDate: "1995-03-04",
         expectancy: 100,
+        workDaysPerYear: 250,
         dailyCalories: "2540",
         targetWeight: 100,
         macroProtein: "200",
@@ -1822,14 +1795,20 @@
 
       // Daily Cost & Cash Balance
       const dailyCostBRL = calcDailyCostBRL("all");
+      const yearlyCostBRL = dailyCostBRL * 365;
+      const workDays = Math.max(1, Math.min(365, Number(state.profile.workDaysPerYear) || 250));
+      const workDailyCostBRL = yearlyCostBRL / workDays;
+
       const dailyCostEl = document.getElementById("homeDailyCostValue");
-      if (dailyCostEl) dailyCostEl.textContent = formatMoney(dailyCostBRL, true);
+      const dailyCostSubEl = document.getElementById("homeDailyCostSub");
+      if (dailyCostEl) dailyCostEl.textContent = formatMoney(workDailyCostBRL, true);
+      if (dailyCostSubEl) dailyCostSubEl.textContent = `${workDays} dias trab./ano`;
 
       const cash = calcCashBalances();
-      const cashEl = document.getElementById("homeCashBalanceValue");
-      const netSubEl = document.getElementById("homeCashNetSub");
-      if (cashEl) cashEl.textContent = formatMoney(cash.totalAccounts, true);
-      if (netSubEl) netSubEl.textContent = `líquido: ${formatMoney(cash.netCash, true)}`;
+      const cashBalEl = document.getElementById("homeCashBalanceValue");
+      const cashNetEl = document.getElementById("homeCashNetSub");
+      if (cashBalEl) cashBalEl.textContent = formatMoney(cash.totalAccounts, true);
+      if (cashNetEl) cashNetEl.textContent = `líquido: ${formatMoney(cash.netCash, true)}`;
 
       // Next Pending Banner
       const sortedPendings = (state.pendings || []).slice().sort((a, b) => (a.dueDate || "9999-12-31").localeCompare(b.dueDate || "9999-12-31"));
@@ -1852,8 +1831,8 @@
       // Runway
       const runwayEl = document.getElementById("homeRunwayCashDays");
       if (runwayEl) {
-        if (dailyCostBRL > 0) {
-          const days = Math.max(0, Math.floor(cash.totalAccounts / dailyCostBRL));
+        if (workDailyCostBRL > 0) {
+          const days = Math.max(0, Math.floor(netWorthBRL / workDailyCostBRL));
           runwayEl.textContent = `${days.toLocaleString("pt-BR")} dias`;
         } else {
           runwayEl.textContent = "∞ dias";
@@ -1986,8 +1965,13 @@
       const dailyBRL = calcDailyCostBRL("all");
       const monthlyBRL = dailyBRL * 30;
       const yearlyBRL = dailyBRL * 365;
+      const workDays = Math.max(1, Math.min(365, Number(state.profile.workDaysPerYear) || 250));
+      const workDailyBRL = yearlyBRL / workDays;
 
-      const dailyParts = formatMoneyParts(dailyBRL, false);
+      const workDaysEl = document.getElementById("heroWorkDaysLabel");
+      if (workDaysEl) workDaysEl.textContent = `${workDays} dias trab./ano`;
+
+      const dailyParts = formatMoneyParts(workDailyBRL, false);
       const pEl = document.getElementById("heroPrefix");
       const vEl = document.getElementById("heroDailyValue");
       const sEl = document.getElementById("heroSuffix");
@@ -2063,10 +2047,7 @@
             maintainAspectRatio: false,
             cutout: "62%",
             plugins: {
-              legend: {
-                position: "right",
-                labels: { boxWidth: 10, font: { size: 10, weight: "bold" } }
-              }
+              legend: { display: false }
             }
           }
         });
@@ -2093,7 +2074,7 @@
             backgroundColor: [
               "#111214",
               "#E11D48",
-              realGainPct >= 0 ? "#10B981" : "#2563EB"
+              "#2563EB"
             ],
             borderRadius: 10,
             barPercentage: 0.45
@@ -3061,10 +3042,15 @@
       document.getElementById("profileNameInput").value = state.profile.name || "";
       document.getElementById("profileBirthDateInput").value = state.profile.birthDate || "1995-03-04";
       document.getElementById("profileUsdRateInput").value = state.rates.USD || 5.75;
-      document.getElementById("inputDailyCalories").value = state.profile.dailyCalories || "2540";
-      document.getElementById("inputMacroProtein").value = state.profile.macroProtein || "200";
-      document.getElementById("inputMacroCarbs").value = state.profile.macroCarbs || "300";
-      document.getElementById("inputMacroFat").value = state.profile.macroFat || "60";
+      document.getElementById("profileWorkDaysInput").value = state.profile.workDaysPerYear || 250;
+      const calEl = document.getElementById("inputDailyCalories");
+      if (calEl) calEl.value = state.profile.dailyCalories || "2540";
+      const protEl = document.getElementById("inputMacroProtein");
+      if (protEl) protEl.value = state.profile.macroProtein || "200";
+      const carbEl = document.getElementById("inputMacroCarbs");
+      if (carbEl) carbEl.value = state.profile.macroCarbs || "300";
+      const fatEl = document.getElementById("inputMacroFat");
+      if (fatEl) fatEl.value = state.profile.macroFat || "60";
       setLifeExpectancy(state.profile.expectancy || 100);
       updateDietUI();
       renderProfileAvatar();
@@ -3177,10 +3163,18 @@
       if (!isNaN(parsedUsd) && parsedUsd > 0) {
         state.rates.USD = parsedUsd;
       }
-      state.profile.dailyCalories = document.getElementById("inputDailyCalories").value || "2540";
-      state.profile.macroProtein = document.getElementById("inputMacroProtein").value || "200";
-      state.profile.macroCarbs = document.getElementById("inputMacroCarbs").value || "300";
-      state.profile.macroFat = document.getElementById("inputMacroFat").value || "60";
+      const parsedWorkDays = parseInt(document.getElementById("profileWorkDaysInput").value, 10);
+      if (!isNaN(parsedWorkDays) && parsedWorkDays >= 1 && parsedWorkDays <= 365) {
+        state.profile.workDaysPerYear = parsedWorkDays;
+      }
+      const calEl = document.getElementById("inputDailyCalories");
+      if (calEl) state.profile.dailyCalories = calEl.value || "2540";
+      const protEl = document.getElementById("inputMacroProtein");
+      if (protEl) state.profile.macroProtein = protEl.value || "200";
+      const carbEl = document.getElementById("inputMacroCarbs");
+      if (carbEl) state.profile.macroCarbs = carbEl.value || "300";
+      const fatEl = document.getElementById("inputMacroFat");
+      if (fatEl) state.profile.macroFat = fatEl.value || "60";
       saveState();
       closeModal("profileModal");
       renderAll();
