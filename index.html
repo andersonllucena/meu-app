@@ -1541,10 +1541,10 @@
         if (nav) {
           if (t === target) {
             nav.classList.add("bg-[#111214]", "text-white");
-            nav.classList.remove("text-zinc-400");
+            nav.classList.remove("text-zinc-400", "hover:text-[#111214]");
           } else {
             nav.classList.remove("bg-[#111214]", "text-white");
-            nav.classList.add("text-zinc-400");
+            nav.classList.add("text-zinc-400", "hover:text-[#111214]");
           }
         }
       });
@@ -2529,17 +2529,17 @@
         const val = (Number(a.qty) || 0) * priceBRL;
         const actualPct = totalBRL > 0 ? (val / totalBRL) * 100 : 0;
         const retPct = basePriceBRL > 0 ? (((priceBRL - basePriceBRL) / basePriceBRL) * 100) : 0;
-        const usdBadge = a.currency === "USD" ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-600">US$</span>` : "";
+        const usdBadge = a.currency === "USD" ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-600 whitespace-nowrap shrink-0">US$</span>` : "";
 
         return `
           <div onclick="openEditAssetModal('${a.id}')" class="glass-card p-3.5 flex items-center justify-between gap-2.5 cursor-pointer active:scale-[0.99] transition-transform">
             <div class="flex items-center gap-3 min-w-0">
               <span class="w-10 h-10 rounded-2xl bg-[#F4F5F7] flex items-center justify-center text-lg shrink-0">${a.icon || "📈"}</span>
               <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-display font-extrabold text-sm text-[#111214]">${a.ticker}</span>
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="font-display font-extrabold text-sm text-[#111214] truncate">${a.ticker}</span>
                   ${usdBadge}
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${actualPct.toFixed(1)}% / ${a.targetPct || 0}%</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600 whitespace-nowrap shrink-0">${actualPct.toFixed(1)}% / ${a.targetPct || 0}%</span>
                 </div>
                 <div class="text-[11px] font-medium text-zinc-400 truncate mt-0.5">${a.name}</div>
               </div>
