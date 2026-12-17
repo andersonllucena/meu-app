@@ -727,11 +727,14 @@
             <span id="keypadCurrencySymbol" class="text-sm font-bold text-zinc-400">R$</span>
             <span id="keypadDisplay" class="font-display font-extrabold text-3xl text-zinc-900 tabular-nums">0,00</span>
           </div>
-          <div id="keypadDailyPreview" class="text-[11px] text-zinc-600 mt-1 tabular-nums">Impacto diário: R$ 0 / dia</div>
-          <div class="mt-1.5 flex items-center justify-center gap-2 text-[10px] font-bold tabular-nums">
-            <span class="text-zinc-400">Base: <strong id="itemLastPriceSummary" class="text-zinc-700">R$ 0</strong></span>
-            <span id="itemHistoryPctBadge" class="px-2 py-0.5 rounded-full bg-white text-zinc-700 border border-[#E2E5EA]">0%</span>
-            <span class="text-zinc-400">Atual: <strong id="itemCurrentPriceSummary" class="text-zinc-700">R$ 0</strong></span>
+          <div id="keypadDailyPreview" class="text-[11px] text-zinc-600 mt-1.5 tabular-nums">
+            Total: R$ 0,00 • R$ 0,00 / dia
+          </div>
+          <div class="flex items-center justify-center gap-2 mt-2 pt-2 border-t border-[#E2E5EA] text-[10px] font-bold tabular-nums">
+            <span class="text-zinc-500">Base: <strong id="itemLastPriceSummary" class="text-zinc-800">R$ 0,00</strong></span>
+            <span class="text-zinc-300">|</span>
+            <span class="text-zinc-500">Atual: <strong id="itemCurrentPriceSummary" class="text-zinc-800">R$ 0,00</strong></span>
+            <span id="itemHistoryPctBadge" class="px-1.5 py-0.5 rounded-full bg-white border border-[#E2E5EA] text-zinc-700">+0.0%</span>
           </div>
         </div>
 
@@ -754,7 +757,7 @@
           <button type="button" id="deleteItemBtn" onclick="deleteEditingItem()" class="hidden px-4 py-3.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs">
             Excluir
           </button>
-          <button type="button" onclick="saveKeypadItem()" class="flex-1 py-3.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white font-extrabold text-sm">
+          <button type="button" onclick="saveKeypadItem()" class="flex-1 py-3.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white font-extrabold text-sm transition-colors">
             Salvar Item
           </button>
         </div>
@@ -762,7 +765,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 2: ADD / EDIT ASSET                                             -->
+    <!-- MODAL 2: ASSET EDITOR (PATRIMÔNIO)                                    -->
     <!-- ===================================================================== -->
     <div id="assetEditModal" class="hidden fixed inset-0 z-50 flex items-end justify-center">
       <div onclick="closeModal('assetEditModal')" class="fixed inset-0 bg-zinc-950/40 backdrop-blur-xs"></div>
@@ -770,40 +773,38 @@
         <div class="w-10 h-1 bg-zinc-300 rounded-full mx-auto mb-4"></div>
 
         <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span id="editAssetIcon" class="w-9 h-9 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] flex items-center justify-center text-base shrink-0">📈</span>
-            <div class="min-w-0">
+          <div class="flex items-center gap-2.5">
+            <span id="editAssetIcon" class="w-9 h-9 rounded-2xl bg-[#F4F5F7] flex items-center justify-center text-lg">📈</span>
+            <div>
               <div class="flex items-center gap-1.5">
-                <h3 id="editAssetTicker" class="font-display font-extrabold text-base text-zinc-900">Novo Ativo</h3>
-                <span id="editAssetJurBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Brasil</span>
+                <h3 id="editAssetTicker" class="font-display font-extrabold text-lg text-zinc-900 leading-none">Novo Ativo</h3>
+                <span id="editAssetJurBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">Brasil</span>
               </div>
             </div>
           </div>
-          <button type="button" onclick="closeModal('assetEditModal')" class="w-8 h-8 rounded-full bg-zinc-100 text-zinc-600 flex items-center justify-center text-sm font-bold shrink-0">✕</button>
+          <button type="button" onclick="closeModal('assetEditModal')" class="w-8 h-8 rounded-full bg-zinc-100 text-zinc-600 flex items-center justify-center text-sm font-bold">✕</button>
         </div>
 
-        <!-- Metadados Editáveis do Ativo -->
-        <div class="space-y-2 mb-3">
+        <div class="space-y-2.5 mb-3">
           <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Ticker</label>
+              <input id="assetTickerInput" type="text" placeholder="Ex.: BTC" oninput="syncAssetModalHeaderPreview()" class="w-full px-3 py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-extrabold uppercase text-zinc-900 focus:outline-none" />
+            </div>
             <div class="col-span-2">
-              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Ticker / Código</label>
-              <input id="assetTickerInput" type="text" placeholder="Ex.: IVVB11, BTC" oninput="syncAssetModalHeaderPreview()" class="w-full px-3 py-2 rounded-xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-extrabold uppercase text-zinc-900 focus:outline-none" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Alvo (%)</label>
-              <input id="assetTargetInput" type="number" min="0" max="100" placeholder="20" class="w-full px-3 py-2 rounded-xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-extrabold text-center text-zinc-900 tabular-nums focus:outline-none" />
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Nome do Ativo</label>
+              <input id="assetNameInput" type="text" placeholder="Ex.: Bitcoin, V3AA..." class="w-full px-3.5 py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-bold text-zinc-900 focus:outline-none" />
             </div>
           </div>
 
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Nome do Ativo</label>
-            <input id="assetNameInput" type="text" placeholder="Ex.: iShares S&P 500 FIC" class="w-full px-3 py-2 rounded-xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-3 gap-2">
             <div>
-              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Jurisdição</label>
-              <select id="assetJurSelect" onchange="syncAssetModalHeaderPreview()" class="w-full px-3 py-2 rounded-xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-bold text-zinc-900 focus:outline-none">
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Meta (%)</label>
+              <input id="assetTargetInput" type="number" step="1" min="0" max="100" value="10" class="w-full px-3 py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-extrabold text-center text-zinc-900 tabular-nums focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Região</label>
+              <select id="assetJurSelect" onchange="syncAssetModalHeaderPreview()" class="w-full px-2.5 py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-bold text-zinc-900 focus:outline-none">
                 <option value="Brasil">Brasil</option>
                 <option value="Exterior">Exterior</option>
                 <option value="Cripto">Cripto</option>
@@ -811,33 +812,33 @@
             </div>
             <div>
               <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Ícone</label>
-              <select id="assetIconSelect" onchange="syncAssetModalHeaderPreview()" class="w-full px-3 py-2 rounded-xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-bold text-zinc-900 focus:outline-none">
-                <option value="📈">📈 Ações / ETF</option>
+              <select id="assetIconSelect" onchange="syncAssetModalHeaderPreview()" class="w-full px-2.5 py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-bold text-zinc-900 focus:outline-none">
+                <option value="📈">📈 Ação</option>
                 <option value="🌍">🌍 Global</option>
                 <option value="🏛️">🏛️ Renda Fixa</option>
-                <option value="🇺🇸">🇺🇸 Dólar / EUA</option>
                 <option value="₿">₿ Cripto</option>
-                <option value="🏢">🏢 FIIs / Imóveis</option>
-                <option value="🥇">🥇 Ouro / Reserva</option>
+                <option value="🏢">🏢 FII</option>
+                <option value="💵">💵 Dólar</option>
               </select>
             </div>
           </div>
         </div>
 
         <div class="grid grid-cols-3 gap-1.5 bg-[#F4F5F7] border border-[#E2E5EA] p-1 rounded-2xl mb-2.5 text-[11px] font-bold">
-          <button type="button" id="fieldBtn-price" onclick="selectAssetEditField('price')" class="py-2 px-2 rounded-xl bg-zinc-900 text-white text-center transition-all">
-            Preço Atual
-          </button>
-          <button type="button" id="fieldBtn-qty" onclick="selectAssetEditField('qty')" class="py-2 px-2 rounded-xl text-zinc-500 hover:text-zinc-900 text-center transition-all">
-            Cotas
-          </button>
-          <button type="button" id="fieldBtn-basePrice" onclick="selectAssetEditField('basePrice')" class="py-2 px-2 rounded-xl text-zinc-500 hover:text-zinc-900 text-center transition-all">
-            Preço Base
-          </button>
+          <button type="button" id="fieldBtn-price" onclick="selectAssetEditField('price')" class="py-2 px-1 rounded-xl bg-zinc-900 text-white transition-all">Preço Atual</button>
+          <button type="button" id="fieldBtn-qty" onclick="selectAssetEditField('qty')" class="py-2 px-1 rounded-xl text-zinc-500 hover:text-zinc-900 transition-all">Cotas</button>
+          <button type="button" id="fieldBtn-basePrice" onclick="selectAssetEditField('basePrice')" class="py-2 px-1 rounded-xl text-zinc-500 hover:text-zinc-900 transition-all">Base</button>
         </div>
 
         <div class="bg-[#F4F5F7] border border-[#E2E5EA] rounded-2xl p-3.5 text-center mb-2">
-          <span id="editAssetFieldLabel" class="text-[10px] font-bold uppercase text-zinc-500 block">Preço Atualizado</span>
+          <div class="flex items-center justify-between mb-1">
+            <span class="w-16"></span>
+            <span id="editAssetFieldLabel" class="text-[10px] font-bold uppercase text-zinc-500">Preço Atualizado</span>
+            <div class="inline-flex bg-white border border-[#E2E5EA] rounded-full p-0.5 text-[10px] font-extrabold">
+              <button type="button" id="assetCurBtn-BRL" onclick="setAssetCurrency('BRL')" class="px-2 py-0.5 rounded-full bg-zinc-900 text-white transition-all">R$</button>
+              <button type="button" id="assetCurBtn-USD" onclick="setAssetCurrency('USD')" class="px-2 py-0.5 rounded-full text-zinc-500 transition-all">US$</button>
+            </div>
+          </div>
           <div class="inline-flex items-baseline justify-center gap-1 mt-1">
             <span id="editAssetPrefix" class="text-sm font-bold text-zinc-400">R$</span>
             <span id="editAssetValueDisplay" class="font-display font-extrabold text-3xl text-zinc-900 tabular-nums">0,00</span>
@@ -1291,24 +1292,28 @@
 
         <div class="space-y-3">
           <div>
-            <label class="block text-xs font-semibold text-zinc-700 mb-1">Título / Foco do Dia</label>
-            <input id="dietDayTitleInput" type="text" placeholder="Ex.: Frango & Arroz Clássico" class="w-full px-4 py-2.5 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-sm font-bold text-zinc-900 focus:outline-none" />
-          </div>
-          <div>
             <label class="block text-xs font-semibold text-zinc-700 mb-1">Café da Manhã</label>
             <textarea id="dietMeal1Input" rows="2" class="w-full px-3.5 py-2 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none"></textarea>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-zinc-700 mb-1">Almoço</label>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Lanche da Manhã</label>
             <textarea id="dietMeal2Input" rows="2" class="w-full px-3.5 py-2 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none"></textarea>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-zinc-700 mb-1">Pré-Treino / Lanche</label>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Almoço</label>
             <textarea id="dietMeal3Input" rows="2" class="w-full px-3.5 py-2 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none"></textarea>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-zinc-700 mb-1">Jantar</label>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Lanche da Tarde</label>
             <textarea id="dietMeal4Input" rows="2" class="w-full px-3.5 py-2 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Jantar</label>
+            <textarea id="dietMeal5Input" rows="2" class="w-full px-3.5 py-2 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Ceia</label>
+            <textarea id="dietMeal6Input" rows="2" class="w-full px-3.5 py-2 rounded-2xl bg-[#F4F5F7] border border-[#E2E5EA] text-xs font-semibold text-zinc-900 focus:outline-none"></textarea>
           </div>
         </div>
 
@@ -1668,22 +1673,35 @@
         if (catFilter !== "all" && item.category !== catFilter) return;
         const days = Math.max(1, Number(item.days) || 30);
         const qty = Math.max(0.001, Number(item.qty) || 1);
-        const factor = 365 / days;
         const { priceBRL, lastPriceBRL } = getItemUnitPricesBRL(item);
-        const cur = priceBRL * qty;
-        const base = lastPriceBRL * qty;
-        if (cur > 0 && base > 0) {
-          currentYearly += cur * factor;
-          baseYearly += base * factor;
-        }
+        const factor = 365 / days;
+        currentYearly += priceBRL * qty * factor;
+        baseYearly += lastPriceBRL * qty * factor;
       });
       if (baseYearly <= 0) return 0;
       return ((currentYearly - baseYearly) / baseYearly) * 100;
     }
 
+    function getAssetUnitPricesBRL(asset) {
+      const rawPrice = Number(asset.price) || 0;
+      const rawBase = Number(asset.basePrice) || rawPrice;
+      if (asset.currency === "USD") {
+        const curUsd = Number(state.rates.USD) || 5.75;
+        return {
+          priceBRL: rawPrice * curUsd,
+          basePriceBRL: rawBase * BASE_USD_RATE_2025_10_10
+        };
+      }
+      return {
+        priceBRL: rawPrice,
+        basePriceBRL: rawBase
+      };
+    }
+
     function calcTotalPortfolioBRL() {
       return (state.assets || []).reduce((sum, a) => {
-        return sum + (Number(a.qty) || 0) * (Number(a.price) || 0);
+        const { priceBRL } = getAssetUnitPricesBRL(a);
+        return sum + (Number(a.qty) || 0) * priceBRL;
       }, 0);
     }
 
@@ -1692,11 +1710,10 @@
       let baseTotal = 0;
       (state.assets || []).forEach(a => {
         const qty = Number(a.qty) || 0;
-        const curPrice = Number(a.price) || 0;
-        const basePrice = Number(a.basePrice) || 0;
-        if (qty > 0 && curPrice > 0 && basePrice > 0) {
-          currentTotal += qty * curPrice;
-          baseTotal += qty * basePrice;
+        const { priceBRL, basePriceBRL } = getAssetUnitPricesBRL(a);
+        if (qty > 0 && priceBRL > 0 && basePriceBRL > 0) {
+          currentTotal += qty * priceBRL;
+          baseTotal += qty * basePriceBRL;
         }
       });
       if (baseTotal <= 0) return 0;
@@ -2508,9 +2525,11 @@
       }
 
       listEl.innerHTML = assets.map(a => {
-        const val = (Number(a.qty) || 0) * (Number(a.price) || 0);
+        const { priceBRL, basePriceBRL } = getAssetUnitPricesBRL(a);
+        const val = (Number(a.qty) || 0) * priceBRL;
         const actualPct = totalBRL > 0 ? (val / totalBRL) * 100 : 0;
-        const retPct = a.basePrice > 0 ? (((a.price - a.basePrice) / a.basePrice) * 100) : 0;
+        const retPct = basePriceBRL > 0 ? (((priceBRL - basePriceBRL) / basePriceBRL) * 100) : 0;
+        const usdBadge = a.currency === "USD" ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-600">US$</span>` : "";
 
         return `
           <div onclick="openEditAssetModal('${a.id}')" class="glass-card p-3.5 flex items-center justify-between gap-2.5 cursor-pointer active:scale-[0.99] transition-transform">
@@ -2519,6 +2538,7 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <span class="font-display font-extrabold text-sm text-[#111214]">${a.ticker}</span>
+                  ${usdBadge}
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F4F5F7] text-zinc-600">${actualPct.toFixed(1)}% / ${a.targetPct || 0}%</span>
                 </div>
                 <div class="text-[11px] font-medium text-zinc-400 truncate mt-0.5">${a.name}</div>
@@ -2537,11 +2557,33 @@
 
     let editingAssetId = null;
     let activeAssetField = "price";
+    let assetCurrency = "BRL";
     let assetDraft = { priceCents: 0, qtyScaled: 0, basePriceCents: 0 };
+
+    function setAssetCurrency(cur) {
+      assetCurrency = cur === "USD" ? "USD" : "BRL";
+      const btnBrl = document.getElementById("assetCurBtn-BRL");
+      const btnUsd = document.getElementById("assetCurBtn-USD");
+      if (btnBrl && btnUsd) {
+        if (assetCurrency === "BRL") {
+          btnBrl.classList.add("bg-zinc-900", "text-white");
+          btnBrl.classList.remove("text-zinc-500");
+          btnUsd.classList.remove("bg-zinc-900", "text-white");
+          btnUsd.classList.add("text-zinc-500");
+        } else {
+          btnUsd.classList.add("bg-zinc-900", "text-white");
+          btnUsd.classList.remove("text-zinc-500");
+          btnBrl.classList.remove("bg-zinc-900", "text-white");
+          btnBrl.classList.add("text-zinc-500");
+        }
+      }
+      updateAssetModalDisplay();
+    }
 
     function openNewAssetModal() {
       editingAssetId = null;
       activeAssetField = "price";
+      assetCurrency = "BRL";
       assetDraft = { priceCents: 0, qtyScaled: 100, basePriceCents: 0 };
 
       document.getElementById("assetTickerInput").value = "";
@@ -2552,6 +2594,7 @@
       document.getElementById("deleteAssetBtn").classList.add("hidden");
 
       syncAssetModalHeaderPreview();
+      setAssetCurrency("BRL");
       selectAssetEditField("price");
       document.getElementById("assetEditModal").classList.remove("hidden");
     }
@@ -2562,6 +2605,7 @@
 
       editingAssetId = asset.id;
       activeAssetField = "price";
+      assetCurrency = asset.currency === "USD" ? "USD" : "BRL";
       assetDraft = {
         priceCents: Math.round((Number(asset.price) || 0) * 100),
         qtyScaled: Math.round((Number(asset.qty) || 0) * 1000),
@@ -2576,6 +2620,7 @@
       document.getElementById("deleteAssetBtn").classList.remove("hidden");
 
       syncAssetModalHeaderPreview();
+      setAssetCurrency(assetCurrency);
       selectAssetEditField("price");
       document.getElementById("assetEditModal").classList.remove("hidden");
     }
@@ -2636,9 +2681,11 @@
       const price = assetDraft.priceCents / 100;
       const qty = assetDraft.qtyScaled / 1000;
       const basePrice = assetDraft.basePriceCents / 100;
+      const sym = assetCurrency === "USD" ? "US$" : "R$";
 
       if (activeAssetField === "price") {
         labelEl.textContent = "Preço Atualizado";
+        prefixEl.textContent = sym;
         prefixEl.classList.remove("hidden");
         valEl.textContent = price.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       } else if (activeAssetField === "qty") {
@@ -2646,13 +2693,15 @@
         prefixEl.classList.add("hidden");
         valEl.textContent = qty.toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
       } else {
-        labelEl.textContent = "Preço Base (Custo)";
+        labelEl.textContent = assetCurrency === "USD" ? "Preço Base (Dólar R$ 5,50)" : "Preço Base (Custo)";
+        prefixEl.textContent = sym;
         prefixEl.classList.remove("hidden");
         valEl.textContent = basePrice.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
 
-      const totalVal = price * qty;
-      subEl.textContent = `Saldo: R$ ${totalVal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} • ${qty.toLocaleString("pt-BR", { maximumFractionDigits: 3 })} cotas`;
+      const curRate = assetCurrency === "USD" ? (Number(state.rates.USD) || 5.75) : 1;
+      const totalValBRL = price * curRate * qty;
+      subEl.textContent = `Saldo: R$ ${totalValBRL.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} • ${qty.toLocaleString("pt-BR", { maximumFractionDigits: 3 })} cotas`;
     }
 
     function saveAssetEdits() {
@@ -2668,11 +2717,12 @@
       const price = assetDraft.priceCents / 100;
       const qty = assetDraft.qtyScaled / 1000;
       const basePrice = assetDraft.basePriceCents > 0 ? assetDraft.basePriceCents / 100 : price;
+      const currency = assetCurrency;
 
       if (editingAssetId) {
         const idx = state.assets.findIndex(a => a.id === editingAssetId);
         if (idx >= 0) {
-          state.assets[idx] = { ...state.assets[idx], ticker, name, targetPct, jur, icon, price, qty, basePrice };
+          state.assets[idx] = { ...state.assets[idx], ticker, name, targetPct, jur, icon, price, qty, basePrice, currency };
         }
       } else {
         state.assets.push({
@@ -2684,7 +2734,8 @@
           icon,
           price,
           qty,
-          basePrice
+          basePrice,
+          currency
         });
       }
 
@@ -3262,48 +3313,53 @@
     function getDefaultDietDays() {
       const templates = [
         {
-          title: "Dia 1 • Frango & Arroz Clássico",
           meals: [
-            { name: "Café da Manhã", items: "4 ovos inteiros + 3 fatias de pão integral + 1 banana + café preto", macros: "34g P • 58g C • 20g G" },
-            { name: "Almoço", items: "220g peito de frango grelhado + 250g arroz branco + 100g feijão + salada verde", macros: "74g P • 92g C • 10g G" },
-            { name: "Pré-Treino / Lanche", items: "40g Whey Protein + 80g aveia em flocos + 1 maçã", macros: "42g P • 68g C • 8g G" },
-            { name: "Jantar", items: "200g patinho moído + 220g batata inglesa assada + legumes no vapor", macros: "50g P • 82g C • 22g G" }
+            { name: "Café da Manhã", items: "4 ovos inteiros + 3 fatias de pão integral + 1 banana + café preto" },
+            { name: "Lanche da Manhã", items: "1 maçã + 150g iogurte natural" },
+            { name: "Almoço", items: "220g peito de frango grelhado + 250g arroz branco + 100g feijão + salada verde" },
+            { name: "Lanche da Tarde", items: "40g Whey Protein + 80g aveia em flocos + 1 banana" },
+            { name: "Jantar", items: "200g patinho moído + 220g batata inglesa assada + legumes no vapor" },
+            { name: "Ceia", items: "2 ovos cozidos ou 170g iogurte natural + canela" }
           ]
         },
         {
-          title: "Dia 2 • Carne Vermelha & Mandioca",
           meals: [
-            { name: "Café da Manhã", items: "3 ovos mexidos + 100g tapioca + 150g mamão papaia", macros: "24g P • 72g C • 16g G" },
-            { name: "Almoço", items: "220g alcatra magra grelhada + 240g arroz parboilizado + brócolis", macros: "70g P • 75g C • 22g G" },
-            { name: "Pré-Treino / Lanche", items: "200g iogurte natural desnatado + 30g Whey + 60g granola sem açúcar", macros: "42g P • 56g C • 9g G" },
-            { name: "Jantar", items: "220g filé de tilápia + 250g mandioca cozida + azeite 1 colher chá", macros: "64g P • 97g C • 13g G" }
+            { name: "Café da Manhã", items: "3 ovos mexidos + 100g tapioca + 150g mamão papaia" },
+            { name: "Lanche da Manhã", items: "1 banana + 30g castanhas ou amendoim" },
+            { name: "Almoço", items: "220g alcatra magra grelhada + 240g arroz parboilizado + brócolis" },
+            { name: "Lanche da Tarde", items: "200g iogurte natural desnatado + 30g Whey + 60g granola sem açúcar" },
+            { name: "Jantar", items: "220g filé de tilápia + 250g mandioca cozida + azeite 1 colher chá" },
+            { name: "Ceia", items: "1 copo de leite desnatado ou queijo cottage" }
           ]
         },
         {
-          title: "Dia 3 • Peixe & Batata Doce",
           meals: [
-            { name: "Café da Manhã", items: "Panqueca: 3 ovos + 60g aveia + 1 banana amassada + canela", macros: "28g P • 64g C • 18g G" },
-            { name: "Almoço", items: "240g filé de merluza/tilápia + 280g batata doce + 100g feijão preto", macros: "68g P • 88g C • 9g G" },
-            { name: "Pré-Treino / Lanche", items: "2 fatias pão de forma + 120g frango desfiado + 1 copo suco de uva integral", macros: "40g P • 66g C • 7g G" },
-            { name: "Jantar", items: "200g coxão mole + 230g arroz branco + abobrinha grelhada", macros: "64g P • 82g C • 26g G" }
+            { name: "Café da Manhã", items: "Panqueca: 3 ovos + 60g aveia + 1 banana amassada + canela" },
+            { name: "Lanche da Manhã", items: "1 pera + 1 punhado de nozes" },
+            { name: "Almoço", items: "240g filé de merluza/tilápia + 280g batata doce + 100g feijão preto" },
+            { name: "Lanche da Tarde", items: "2 fatias pão de forma + 120g frango desfiado + 1 copo suco de uva integral" },
+            { name: "Jantar", items: "200g coxão mole + 230g arroz branco + abobrinha grelhada" },
+            { name: "Ceia", items: "2 ovos mexidos ou chá de camomila + iogurte" }
           ]
         },
         {
-          title: "Dia 4 • Macarrão & Frango",
           meals: [
-            { name: "Café da Manhã", items: "4 ovos cozidos + 2 pães franceses sem miolo + café com leite desnatado", macros: "34g P • 62g C • 20g G" },
-            { name: "Almoço", items: "220g peito de frango + 260g macarrão integral cozido ao molho de tomate natural", macros: "74g P • 94g C • 11g G" },
-            { name: "Pré-Treino / Lanche", items: "40g Whey + 2 bananas prata + 30g aveia", macros: "38g P • 72g C • 5g G" },
-            { name: "Jantar", items: "180g carne moída magra + 200g arroz + salada de tomate e pepino", macros: "54g P • 72g C • 24g G" }
+            { name: "Café da Manhã", items: "4 ovos cozidos + 2 pães franceses sem miolo + café com leite desnatado" },
+            { name: "Lanche da Manhã", items: "150g melão ou melancia + 15g pasta de amendoim" },
+            { name: "Almoço", items: "220g peito de frango + 260g macarrão integral cozido ao molho de tomate natural" },
+            { name: "Lanche da Tarde", items: "40g Whey + 2 bananas prata + 30g aveia" },
+            { name: "Jantar", items: "180g carne moída magra + 200g arroz + salada de tomate e pepino" },
+            { name: "Ceia", items: "170g iogurte grego natural sem açúcar" }
           ]
         },
         {
-          title: "Dia 5 • Fígado & Tubérculos",
           meals: [
-            { name: "Café da Manhã", items: "3 ovos mexidos + 3 fatias pão integral + 1 fatia queijo minas frescal", macros: "32g P • 48g C • 22g G" },
-            { name: "Almoço", items: "200g fígado bovino acebolado + 250g arroz branco + 120g feijão carioca", macros: "66g P • 96g C • 14g G" },
-            { name: "Pré-Treino / Lanche", items: "35g Whey Protein + 70g flocos de milho (cuscuz) hidratado", macros: "36g P • 62g C • 4g G" },
-            { name: "Jantar", items: "220g peito de frango + 260g purê de batata + aspargos/vagem", macros: "66g P • 94g C • 20g G" }
+            { name: "Café da Manhã", items: "3 ovos mexidos + 3 fatias pão integral + 1 fatia queijo minas frescal" },
+            { name: "Lanche da Manhã", items: "1 maçã + 2 fatias de queijo branco" },
+            { name: "Almoço", items: "200g fígado bovino acebolado + 250g arroz branco + 120g feijão carioca" },
+            { name: "Lanche da Tarde", items: "35g Whey Protein + 70g flocos de milho (cuscuz) hidratado" },
+            { name: "Jantar", items: "220g peito de frango + 260g purê de batata + aspargos/vagem" },
+            { name: "Ceia", items: "2 ovos cozidos + chá sem cafeína" }
           ]
         }
       ];
@@ -3312,7 +3368,6 @@
         const base = templates[idx % templates.length];
         return {
           day: idx + 1,
-          title: base.title.replace(/^Dia \d+/, `Dia ${idx + 1}`),
           meals: base.meals.map(m => ({ ...m }))
         };
       });
@@ -3321,6 +3376,17 @@
     function ensureDietDays() {
       if (!Array.isArray(state.dietDays) || state.dietDays.length !== 15) {
         state.dietDays = getDefaultDietDays();
+      } else {
+        const defaults = getDefaultDietDays();
+        state.dietDays = state.dietDays.map((d, idx) => {
+          if (!Array.isArray(d.meals) || d.meals.length !== 6) {
+            return {
+              day: d.day || idx + 1,
+              meals: defaults[idx].meals.map(m => ({ ...m }))
+            };
+          }
+          return d;
+        });
       }
       return state.dietDays;
     }
@@ -3407,21 +3473,17 @@
         <article class="glass-card p-4 w-[88%] shrink-0 snap-center flex flex-col justify-between space-y-3">
           <div>
             <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-zinc-100">
-              <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#111214] text-white">Dia ${d.day} / 15</span>
-                <h2 class="font-display font-extrabold text-sm text-[#111214] mt-1.5">${d.title}</h2>
-              </div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#111214] text-white">Dia ${d.day} / 15</span>
               <button type="button" onclick="openDietDayModal(${idx})" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-zinc-200 text-[10px] font-extrabold text-[#111214] shrink-0">
                 Editar
               </button>
             </div>
 
-            <div class="space-y-2.5 mt-3">
+            <div class="space-y-2 mt-3">
               ${(d.meals || []).map(m => `
                 <div class="bg-[#F4F5F7] rounded-2xl p-3 space-y-1">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-[11px] font-extrabold text-[#111214]">${m.name}</span>
-                    <span class="text-[10px] font-bold text-zinc-500 tabular-nums">${m.macros || ""}</span>
                   </div>
                   <p class="text-xs font-medium text-zinc-700 leading-relaxed">${m.items}</p>
                 </div>
@@ -3445,11 +3507,12 @@
       if (!d) return;
       editingDietDayIndex = dayIdx;
       document.getElementById("dietModalDayBadge").textContent = `Dia ${d.day} de 15`;
-      document.getElementById("dietDayTitleInput").value = d.title || "";
       document.getElementById("dietMeal1Input").value = (d.meals[0] && d.meals[0].items) || "";
       document.getElementById("dietMeal2Input").value = (d.meals[1] && d.meals[1].items) || "";
       document.getElementById("dietMeal3Input").value = (d.meals[2] && d.meals[2].items) || "";
       document.getElementById("dietMeal4Input").value = (d.meals[3] && d.meals[3].items) || "";
+      document.getElementById("dietMeal5Input").value = (d.meals[4] && d.meals[4].items) || "";
+      document.getElementById("dietMeal6Input").value = (d.meals[5] && d.meals[5].items) || "";
       document.getElementById("dietDayModal").classList.remove("hidden");
     }
 
@@ -3457,11 +3520,12 @@
       const days = ensureDietDays();
       const d = days[editingDietDayIndex];
       if (!d) return;
-      d.title = (document.getElementById("dietDayTitleInput").value || "").trim() || `Dia ${d.day}`;
       if (d.meals[0]) d.meals[0].items = document.getElementById("dietMeal1Input").value.trim();
       if (d.meals[1]) d.meals[1].items = document.getElementById("dietMeal2Input").value.trim();
       if (d.meals[2]) d.meals[2].items = document.getElementById("dietMeal3Input").value.trim();
       if (d.meals[3]) d.meals[3].items = document.getElementById("dietMeal4Input").value.trim();
+      if (d.meals[4]) d.meals[4].items = document.getElementById("dietMeal5Input").value.trim();
+      if (d.meals[5]) d.meals[5].items = document.getElementById("dietMeal6Input").value.trim();
       saveState();
       closeModal("dietDayModal");
       renderDiet();
